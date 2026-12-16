@@ -1,1 +1,2 @@
-claude -p "/code-review xhigh HEAD~1..HEAD" --model opus --effort xhigh --permission-mode auto --output-format json
+MSYS_NO_PATHCONV=1 claude -p "/code-review xhigh HEAD~1..HEAD" --model opus --effort xhigh --permission-mode auto --output-format json
+# 1 回目（raw-pathconv/）は MSYS_NO_PATHCONV なしで実行し、/code-review が Windows のパスに変換されていた
