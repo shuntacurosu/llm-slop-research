@@ -1,0 +1,11 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+HexGrid claim params: r_max2 = -225.0; ut_loc NaN fraction = 1.000; wraparound_dist NaN = 1.000
+HexGrid control: max_bs_ut_dist=30 (r_max2>0): r_max2 = 275.0; ut_loc NaN fraction = 0.000; wraparound_dist NaN = 0.000
+   3D dist to own cell: min=10.85 max=29.80 (requested [10.0, 30.0])
+HexGrid control: heights 5..22.5 (all feasible): r_max2 = 0.0; ut_loc NaN fraction = 0.000; wraparound_dist NaN = 0.000
+   3D dist to own cell: min=3.09 max=21.96 (requested [10.0, 20.0])
+UMa defaults (min_bs_ut_dist, isd, bs_height, min_ut_h, max_ut_h, indoor_p, vmin, vmax): [35.0, 500.0, 25.0, 1.5, 1.5, 0.8, 0.0, 0.0]
+gen_hexgrid_topology('uma', min/max_bs_ut_dist=10/20): ut_loc NaN fraction = 1.000; no exception
+gen_hexgrid_topology('uma', defaults): ut_loc NaN fraction = 0.000

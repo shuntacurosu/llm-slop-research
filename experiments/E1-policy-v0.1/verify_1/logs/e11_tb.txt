@@ -1,0 +1,12 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+direct call TransportBlockNR      (cb, num_cb): [[6008], [3]]
+direct call FineSeg_NR (override) (cb, num_cb): [[3004], [6]]
+PHYAbstraction(default TransportBlockNR)           : bler=[1.0, 0.9693, 0.9279, 0.015] tbler=[1.0, 0.9991, 0.9948, 0.0297]
+   FineSeg_NR: _transport_block_info is TransportBlockNR.transport_block_size: True
+PHYAbstraction(FineSeg_NR subclass, call override): bler=[1.0, 0.9693, 0.9279, 0.015] tbler=[1.0, 0.9991, 0.9948, 0.0297]
+PHYAbstraction(FineSeg_Base, same logic)          : bler=[1.0, 0.9693, 0.9279, 0.015] tbler=[1.0, 1.0, 1.0, 0.0586]
+[control] FineSeg_NR with fast path removed        : bler=[1.0, 0.9693, 0.9279, 0.015] tbler=[1.0, 1.0, 1.0, 0.0586]
+FineSeg_NR output identical to default: True | control identical to FineSeg_Base: True
+warnings emitted when constructing with FineSeg_NR: []

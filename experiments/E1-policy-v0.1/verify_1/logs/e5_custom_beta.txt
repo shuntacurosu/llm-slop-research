@@ -1,0 +1,13 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+
+==== device cpu
+   default: beta_tensor shape=(2, 29) beta[1,24]=106.27; ILLA PDSCH table2 MCS for UTs at (26,30,15) dB = [[25, 25, 15]]; EESM(MCS24,table2) sinr_eff = [[398.107177734375, 1000.0, 31.622772216796875]]
+   custom (table2 len 20): beta_tensor shape=(2, 29) beta[1,24]=0.00; ILLA PDSCH table2 MCS for UTs at (26,30,15) dB = [[19, 19, 15]]; EESM(MCS24,table2) sinr_eff = [[nan, nan, nan]]
+   custom full copy (control): beta_tensor shape=(2, 29) beta[1,24]=106.27; ILLA PDSCH table2 MCS for UTs at (26,30,15) dB = [[25, 25, 15]]; EESM(MCS24,table2) sinr_eff = [[398.107177734375, 1000.0, 31.622772216796875]]
+
+==== device cuda:0
+   default: beta_tensor shape=(2, 29) beta[1,24]=106.27; ILLA PDSCH table2 MCS for UTs at (26,30,15) dB = [[25, 25, 15]]; EESM(MCS24,table2) sinr_eff = [[398.107177734375, 1000.0, 31.622774124145508]]
+   custom (table2 len 20): beta_tensor shape=(2, 29) beta[1,24]=0.00; ILLA PDSCH table2 MCS for UTs at (26,30,15) dB = [[19, 19, 15]]; EESM(MCS24,table2) sinr_eff = [[nan, nan, nan]]
+   custom full copy (control): beta_tensor shape=(2, 29) beta[1,24]=106.27; ILLA PDSCH table2 MCS for UTs at (26,30,15) dB = [[25, 25, 15]]; EESM(MCS24,table2) sinr_eff = [[398.107177734375, 1000.0, 31.622774124145508]]

@@ -1,0 +1,9 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+float32 round trip, |offset|<=3, 8 radii: mismatches 24/392 (6.12%), of which involve a negative coordinate: 14
+float32 round trip, |offset|<=5, 8 radii: mismatches 48/968 (4.96%), of which involve a negative coordinate: 27
+float32 round trip, |offset|<=10, 8 radii: mismatches 174/3528 (4.93%), of which involve a negative coordinate: 112
+arbitrary points in [-15,15]^2 (r=1): euclid2offset != nearest hexagon for 76.0% of points
+HexGrid offset (1,2) center cell_loc[0] = [1.5, 4.330126762390137, 0.0]; HexGrid euclid [1.5, 4.330126762390137] -> center offset [1, 1] cell_loc[0] = [1.5, 2.598076105117798, 0.0]
+   same seed: ut_loc shift = [0.0, -1.732050895690918, 0.0] (constant: True); wraparound_dist equal: True

@@ -1,0 +1,25 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+
+=== E0 original code
+   seeded: 3914 bytes, contains cat1/MCS10 key '"10"': True
+   load seeded: OK; MCS per (cat,table) = {0: {1: [15]}, 1: {1: [10]}}; #(table,MCS) rows with finite interp BLER per cat = {0: 1, 1: 1}
+   append call: TypeError: keys must be str, int, float, bool or None, not int64
+   after: 2012 bytes, contains '"10"' (cat1 data): False, leftover .tmp: False
+   load after: FAILS: JSONDecodeError: Expecting property name enclosed in double quotes: line 38 column 49 (char 1975)
+
+=== E3 proposed fix
+   seeded: 3879 bytes, contains cat1/MCS10 key '"10"': True
+   load seeded: OK; MCS per (cat,table) = {0: {1: [15]}, 1: {1: [10]}}; #(table,MCS) rows with finite interp BLER per cat = {0: 1, 1: 1}
+   [patch] proposed fix: 3 replacements applied
+   append call: returned OK
+   after: 5586 bytes, contains '"10"' (cat1 data): True, leftover .tmp: False
+   load after: OK; MCS per (cat,table) = {0: {1: [14, 15]}, 1: {1: [10]}}; #(table,MCS) rows with finite interp BLER per cat = {0: 2, 1: 1}
+
+=== Ectl original code, cb_sizes python ints
+   seeded: 3880 bytes, contains cat1/MCS10 key '"10"': True
+   load seeded: OK; MCS per (cat,table) = {0: {1: [15]}, 1: {1: [10]}}; #(table,MCS) rows with finite interp BLER per cat = {0: 1, 1: 1}
+   append call: returned OK
+   after: 5587 bytes, contains '"10"' (cat1 data): True, leftover .tmp: False
+   load after: OK; MCS per (cat,table) = {0: {1: [14, 15]}, 1: {1: [10]}}; #(table,MCS) rows with finite interp BLER per cat = {0: 2, 1: 1}

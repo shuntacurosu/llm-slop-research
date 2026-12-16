@@ -1,0 +1,39 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+
+==== device cpu ====
+bler_table_interp shape (2, 4, 29, 85, 351) -> ILLA num_mcs = 29
+  cat=0 table=1: MCS 28 BLER row all-inf = True; MCS 27 all-inf = False
+  cat=0 table=2: MCS 28 BLER row all-inf = True; MCS 27 all-inf = False
+  cat=0 table=3: MCS 28 BLER row all-inf = True; MCS 27 all-inf = True
+  cat=0 table=4: MCS 28 BLER row all-inf = True; MCS 27 all-inf = True
+  cat=1 table=1: MCS 28 BLER row all-inf = False; MCS 27 all-inf = False
+  cat=1 table=2: MCS 28 BLER row all-inf = True; MCS 27 all-inf = False
+  cat=1 table=3: MCS 28 BLER row all-inf = False; MCS 27 all-inf = False
+  cat=1 table=4: MCS 28 BLER row all-inf = True; MCS 27 all-inf = True
+[cat=0, table=2] trials=200: trials with NaN sinr_eff at candidate MCS28 = 200; trials with NaN at MCS<28 = 0; TBLER at candidate 28: unique = [-1.0, inf]
+   selected MCS histogram (baseline): [8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 2, 29, 1558, 0]
+[cat=1, table=2] trials=200: trials with NaN sinr_eff at candidate MCS28 = 200; trials with NaN at MCS<28 = 0; TBLER at candidate 28: unique = [-1.0, inf]
+   selected MCS histogram (baseline): [8, 0, 1, 12, 0, 6, 78, 11, 32, 3, 0, 26, 91, 87, 106, 140, 52, 56, 0, 0, 0, 130, 0, 92, 149, 520, 0, 0, 0]
+[control] patched beta_tensor[1,28] = 132.5399932861328
+[control cat=0] trials with any NaN sinr_eff = 0; #UT entries whose selected MCS differs from baseline = 0; lowest_available differs = 0
+[control cat=1] trials with any NaN sinr_eff = 0; #UT entries whose selected MCS differs from baseline = 0; lowest_available differs = 0
+
+==== device cuda:0 ====
+bler_table_interp shape (2, 4, 29, 85, 351) -> ILLA num_mcs = 29
+  cat=0 table=1: MCS 28 BLER row all-inf = True; MCS 27 all-inf = False
+  cat=0 table=2: MCS 28 BLER row all-inf = True; MCS 27 all-inf = False
+  cat=0 table=3: MCS 28 BLER row all-inf = True; MCS 27 all-inf = True
+  cat=0 table=4: MCS 28 BLER row all-inf = True; MCS 27 all-inf = True
+  cat=1 table=1: MCS 28 BLER row all-inf = False; MCS 27 all-inf = False
+  cat=1 table=2: MCS 28 BLER row all-inf = True; MCS 27 all-inf = False
+  cat=1 table=3: MCS 28 BLER row all-inf = False; MCS 27 all-inf = False
+  cat=1 table=4: MCS 28 BLER row all-inf = True; MCS 27 all-inf = True
+[cat=0, table=2] trials=200: trials with NaN sinr_eff at candidate MCS28 = 200; trials with NaN at MCS<28 = 0; TBLER at candidate 28: unique = [-1.0, inf]
+   selected MCS histogram (baseline): [8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 2, 29, 1558, 0]
+[cat=1, table=2] trials=200: trials with NaN sinr_eff at candidate MCS28 = 200; trials with NaN at MCS<28 = 0; TBLER at candidate 28: unique = [-1.0, inf]
+   selected MCS histogram (baseline): [8, 0, 1, 12, 0, 6, 78, 11, 32, 3, 0, 26, 91, 87, 106, 140, 52, 56, 0, 0, 0, 130, 0, 92, 149, 520, 0, 0, 0]
+[control] patched beta_tensor[1,28] = 132.5399932861328
+[control cat=0] trials with any NaN sinr_eff = 0; #UT entries whose selected MCS differs from baseline = 0; lowest_available differs = 0
+[control cat=1] trials with any NaN sinr_eff = 0; #UT entries whose selected MCS differs from baseline = 0; lowest_available differs = 0

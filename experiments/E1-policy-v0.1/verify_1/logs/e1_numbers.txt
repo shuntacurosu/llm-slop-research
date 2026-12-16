@@ -1,0 +1,21 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+num_rings=1: per-site nearest wrapped image [ISD] (sorted, unique) = [0.7795, 1.6745]
+   median per-site = 0.7795; mean = 0.9074
+   outermost-ring sites nearest image: min=0.7795 max=0.7795
+   cluster copy k=1: min distance to real cluster = 0.7795
+   cluster copy k=2: min distance to real cluster = 0.7795
+   cluster copy k=3: min distance to real cluster = 0.7795
+   cluster copy k=4: min distance to real cluster = 0.7795
+   cluster copy k=5: min distance to real cluster = 0.7795
+   cluster copy k=6: min distance to real cluster = 0.7795
+num_rings=2: per-site nearest wrapped image [ISD] (sorted, unique) = [0.5992, 0.9072, 1.421, 2.3832]
+   median per-site = 0.9072; mean = 1.0499
+   outermost-ring sites nearest image: min=0.5992 max=0.9072
+   cluster copy k=1: min distance to real cluster = 0.5992
+   cluster copy k=2: min distance to real cluster = 0.5992
+   cluster copy k=3: min distance to real cluster = 0.5992
+   cluster copy k=4: min distance to real cluster = 0.5992
+   cluster copy k=5: min distance to real cluster = 0.5992
+   cluster copy k=6: min distance to real cluster = 0.5992

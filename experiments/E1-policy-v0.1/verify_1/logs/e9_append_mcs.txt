@@ -1,0 +1,12 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+
+=== original: seeded file MCS15 CBS = ['24', '500']
+   after write_mode='a' with CBS [1000, 2000]: file MCS15 CBS = ['1000', '2000']; returned CBS = [1000, 2000]
+   PHYAbstraction(load_bler_tables_from=file): MCS15 CBS = [1000, 2000]
+
+=== patched(control): seeded file MCS15 CBS = ['24', '500']
+   [patch] keep existing MCS entry when SNR grid matches: 1 replacement applied
+   after write_mode='a' with CBS [1000, 2000]: file MCS15 CBS = ['24', '500', '1000', '2000']; returned CBS = [24, 500, 1000, 2000]
+   PHYAbstraction(load_bler_tables_from=file): MCS15 CBS = [24, 500, 1000, 2000]

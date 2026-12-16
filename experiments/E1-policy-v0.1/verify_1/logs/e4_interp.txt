@@ -1,0 +1,18 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+query: cat0/table1/MCS10/CBS1000 at 2.5 dB; default BLER = 0.4140; default tbler = [0.37404584884643555]
+(a) after reassigning bler_table_filenames: bler_table MCS10 SNR_db[:3] = [-2.0, -0.2142857142857144, 1.5714285714285716] (default [-5.0, -3.2142857142857144, -1.4285714285714284])
+    bler_table_interp unchanged: True; get_bler = 0.4140; phy(...) tbler = [0.37404584884643555]
+    [control A] fresh PHYAbstraction(load_bler_tables_from=modified): get_bler = 1.0000; tbler = [1.0]
+    [control B] same object after _interpolate_bler/_interpolate_snr: get_bler = 1.0000; tbler = [1.0]
+(b) interp shape with PUSCH_table1 only = (1, 1, 28, 85, 351); default shape = (2, 4, 29, 85, 351)
+    after reassigning to all default files: categories in bler_table = [0, 1]; interp shape = (1, 1, 28, 85, 351)
+    phy(cat1, table2) -> ValueError: `indices` are out of bounds for `shape`
+    [control] fresh default PHYAbstraction(cat1, table2) tbler = [0.0]
+    large->small: categories in bler_table = [0]; interp shape = (2, 4, 29, 85, 351); get_bler(cat1,t1,MCS10, 10 dB) = 0.0000
+    [control] fresh PUSCH_table1-only get_bler(cat1) -> ValueError: `indices` are out of bounds for `shape`
+(c) before new_bler_table: get_bler(cat0/t1/MCS15/CBS24) at [0.0, 2.0, 4.0, 6.0, 8.0] dB = [1.0, 0.9969, 0.9849, 0.8044, 0.4098]
+    after: bler_table MCS15 CBS keys = [24, 500]; interp identical to before: True
+    get_bler after (same object)               = [1.0, 0.9969, 0.9849, 0.8044, 0.4098]
+    [control] fresh PHYAbstraction(default + new file) = [1.0, 0.998, 0.983, 0.851, 0.425]

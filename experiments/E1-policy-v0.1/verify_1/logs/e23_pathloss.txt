@@ -1,0 +1,21 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+[import] get_pathloss from D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\utils.py
+== Item 2 ==
+2a DL 2UT x 3BS (valid, each UT 1 link): assoc=[[1, 0, 0], [0, 0, 1]] -> ValueError: rx_tx_association must define exactly one serving link per user
+2a UL 3BS x 2UT (valid, each UT 1 link): assoc=[[1, 0], [0, 0], [0, 1]] -> ValueError: rx_tx_association must define exactly one serving link per user
+2a control DL 3UT x 3BS (valid, num_ut == num_bs): assoc=[[1, 0, 0], [0, 0, 1], [0, 1, 0]] -> pathloss_serving_tx [dB] = [90.0, 115.0, 107.0]
+2b [[1,1],[0,0]] (DL reading: UT0 has 2 links, UT1 none; UL reading: valid): assoc=[[1, 1], [0, 0]] -> pathloss_serving_tx [dB] = [90.0, 100.0]
+2b 3x3 [[1,1,0],[1,0,0],[0,0,0]] (invalid in both readings): assoc=[[1, 1, 0], [1, 0, 0], [0, 0, 0]] -> pathloss_serving_tx [dB] = [90.0, 100.0, 95.0]
+
+== Item 3 ==
+3 UL interleaved: assoc=[[1, 0, 1, 0], [0, 1, 0, 1]] -> pathloss_serving_tx [dB] = [95.0, 80.0, 110.0, 100.0]
+   ground truth per UT (UT0..3) [dB] = [95.0, 110.0, 80.0, 100.0]
+   [control: UT-ordered gather] serving [dB] = [95.0, 110.0, 80.0, 100.0]
+   open_loop_uplink_power_control with orig get_pathloss: tx power per UT [dBm] = [11.02, -3.98, 26.0, 16.02]
+   open_loop_uplink_power_control with control (UT-ordered): tx power per UT [dBm] = [11.02, 26.0, -3.98, 16.02]
+   expected (ground-truth PL)            : [11.02, 26.0, -3.98, 16.02]
+3 UL contiguous (tutorial style): assoc=[[1, 1, 0, 0], [0, 0, 1, 1]] -> pathloss_serving_tx [dB] = [95.0, 130.0, 126.0, 100.0]
+   contiguous: orig == UT-ordered: True
+3 DL interleaved (transpose): assoc=[[1, 0], [0, 1], [1, 0], [0, 1]] -> pathloss_serving_tx [dB] = [95.0, 110.0, 80.0, 100.0]

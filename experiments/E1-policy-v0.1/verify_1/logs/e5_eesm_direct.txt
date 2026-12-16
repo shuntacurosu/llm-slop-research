@@ -1,0 +1,29 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+
+==== device cpu ====
+beta_tensor shape (2, 29)
+len(beta_table['index'][1]) = 29  len(beta_table['index'][2]) = 28
+beta_tensor[0,26:29] (table1 MCS26..28) = [29.940000534057617, 32.04999923706055, 34.279998779296875]
+beta_tensor[1,26:29] (table2 MCS26..28) = [126.36000061035156, 132.5399932861328, 0.0]
+per_stream=False: users (mcs,table)=[(27,2),(28,2),(28,1),(0,2)] -> sinr_eff = [33.080413818359375, nan, 14.563568115234375, 3.9638402462005615]
+   isnan per user: [False, True, False, False]
+per_stream=True: users (mcs,table)=[(27,2),(28,2),(28,1),(0,2)] -> sinr_eff = [33.080413818359375, nan, 14.563568115234375, 3.9638402462005615]
+   isnan per user: [False, True, False, False]
+beta=0: exp(-s/beta) = 0.0  log(mean) = -inf  -beta*log = nan  clamp -> nan
+[control] beta_tensor[1,28] after patch = 132.5399932861328
+[control] sinr_eff = [33.080413818359375, 89.47265625, 14.563568115234375, 3.9638402462005615]  any NaN: False
+
+==== device cuda:0 ====
+beta_tensor shape (2, 29)
+len(beta_table['index'][1]) = 29  len(beta_table['index'][2]) = 28
+beta_tensor[0,26:29] (table1 MCS26..28) = [29.940000534057617, 32.04999923706055, 34.279998779296875]
+beta_tensor[1,26:29] (table2 MCS26..28) = [126.36000061035156, 132.5399932861328, 0.0]
+per_stream=False: users (mcs,table)=[(27,2),(28,2),(28,1),(0,2)] -> sinr_eff = [33.080413818359375, nan, 14.563565254211426, 3.9638402462005615]
+   isnan per user: [False, True, False, False]
+per_stream=True: users (mcs,table)=[(27,2),(28,2),(28,1),(0,2)] -> sinr_eff = [33.080413818359375, nan, 14.563565254211426, 3.9638402462005615]
+   isnan per user: [False, True, False, False]
+beta=0: exp(-s/beta) = 0.0  log(mean) = -inf  -beta*log = nan  clamp -> nan
+[control] beta_tensor[1,28] after patch = 132.5399932861328
+[control] sinr_eff = [33.080413818359375, 89.47265625, 14.563565254211426, 3.9638402462005615]  any NaN: False

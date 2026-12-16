@@ -1,0 +1,35 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+[original] num_rings=1: |w|/ISD = [2.6458]
+   lattice coeffs (basis (ISD,0),(ISD/2,ISD*sqrt3/2)) = [[0.577, 2.309], [2.887, -0.577], [2.309, -2.887], [-0.577, -2.309], [-2.887, 0.577], [-2.309, 2.887]]  max|coef-round| = 0.423
+   min dist real site -> any wrapped image = 0.7795 ISD
+   per-site nearest neighbour (real+images): min=0.7795 max=1.0000; 6th-nearest: min=1.0000 max=1.1575; #sites with 6 neighbours at 1.000 ISD = 1/7
+   min distance over all distinct points (real+images) = 0.7795 ISD
+[proposed fix] num_rings=1: |w|/ISD = [2.6458]
+   lattice coeffs (basis (ISD,0),(ISD/2,ISD*sqrt3/2)) = [[-3.0, 2.0], [-1.0, 3.0], [2.0, 1.0], [3.0, -2.0], [1.0, -3.0], [-2.0, -1.0]]  max|coef-round| = 0.000
+   min dist real site -> any wrapped image = 1.0000 ISD
+   per-site nearest neighbour (real+images): min=1.0000 max=1.0000; 6th-nearest: min=1.0000 max=1.0000; #sites with 6 neighbours at 1.000 ISD = 7/7
+   min distance over all distinct points (real+images) = 1.0000 ISD
+[original] num_rings=2: |w|/ISD = [4.3589]
+   lattice coeffs (basis (ISD,0),(ISD/2,ISD*sqrt3/2)) = [[-4.619, 0.577], [-4.041, 4.619], [0.577, 4.041], [4.619, -0.577], [4.041, -4.619], [-0.577, -4.041]]  max|coef-round| = 0.423
+   min dist real site -> any wrapped image = 0.5992 ISD
+   per-site nearest neighbour (real+images): min=0.5992 max=1.0000; 6th-nearest: min=1.0000 max=1.4210; #sites with 6 neighbours at 1.000 ISD = 7/19
+   min distance over all distinct points (real+images) = 0.5992 ISD
+[proposed fix] num_rings=2: |w|/ISD = [4.3589]
+   lattice coeffs (basis (ISD,0),(ISD/2,ISD*sqrt3/2)) = [[-2.0, 5.0], [3.0, 2.0], [5.0, -3.0], [2.0, -5.0], [-3.0, -2.0], [-5.0, 3.0]]  max|coef-round| = 0.000
+   min dist real site -> any wrapped image = 1.0000 ISD
+   per-site nearest neighbour (real+images): min=1.0000 max=1.0000; 6th-nearest: min=1.0000 max=1.0000; #sites with 6 neighbours at 1.000 ISD = 19/19
+   min distance over all distinct points (real+images) = 1.0000 ISD
+
+[L3 num_rings=1] UT drops identical: True; #(BS,UT) virtual locations differing = 7461/17640 (42.3%)
+   distance UT->home site (2D, m): max |orig-fix| = 0.000e+00
+   distance UT->nearest non-home site (2D, m) 5/50/95%: orig [198.55, 317.48, 421.87] | fix [266.52, 329.91, 428.0]; UTs with different value: 386/840
+   serving basic PL (min over sites, NLOS forced, dB) 5/50/95%: orig [94.11, 109.17, 117.68] | fix [94.11, 109.52, 117.72]
+   geometric SIR (site-level, NLOS basic PL only, dB) 5/50/95%: orig [-0.98, 6.4, 23.05] | fix [-1.38, 6.48, 23.13]; mean diff = -0.09 dB; max |diff| = 10.48 dB
+
+[L3 num_rings=2] UT drops identical: True; #(BS,UT) virtual locations differing = 57213/129960 (44.0%)
+   distance UT->home site (2D, m): max |orig-fix| = 0.000e+00
+   distance UT->nearest non-home site (2D, m) 5/50/95%: orig [174.67, 316.93, 425.1] | fix [262.87, 327.34, 429.78]; UTs with different value: 802/2280
+   serving basic PL (min over sites, NLOS forced, dB) 5/50/95%: orig [93.15, 108.6, 117.8] | fix [93.37, 109.16, 117.93]
+   geometric SIR (site-level, NLOS basic PL only, dB) 5/50/95%: orig [-1.39, 5.7, 22.16] | fix [-1.51, 5.64, 23.06]; mean diff = -0.06 dB; max |diff| = 26.26 dB

@@ -1,0 +1,19 @@
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+
+==== device cpu ====
+cat=0 default (check_mcs_index_validity=True): ValueError: Invalid MCS index for the selected table and configuration
+cat=0 check_mcs_index_validity=False: users (mcs)=[28,27]
+   num_decoded_bits=[[0, 112]] harq=[[0, 1]] sinr_eff=[[nan, 80.48033142089844]] tbler=[[inf, 0.0]] bler=[[inf, 0.0]]
+cat=1 default (check_mcs_index_validity=True): ValueError: Invalid MCS index for the selected table and configuration
+cat=1 check_mcs_index_validity=False: users (mcs)=[28,27]
+   num_decoded_bits=[[0, 0]] harq=[[0, 0]] sinr_eff=[[nan, 80.48033142089844]] tbler=[[inf, 1.0]] bler=[[inf, 1.0]]
+
+==== device cuda:0 ====
+cat=0 default (check_mcs_index_validity=True): ValueError: Invalid MCS index for the selected table and configuration
+cat=0 check_mcs_index_validity=False: users (mcs)=[28,27]
+   num_decoded_bits=[[0, 112]] harq=[[0, 1]] sinr_eff=[[nan, 80.48033142089844]] tbler=[[inf, 0.0]] bler=[[inf, 0.0]]
+cat=1 default (check_mcs_index_validity=True): ValueError: Invalid MCS index for the selected table and configuration
+cat=1 check_mcs_index_validity=False: users (mcs)=[28,27]
+   num_decoded_bits=[[0, 0]] harq=[[0, 0]] sinr_eff=[[nan, 80.48033142089844]] tbler=[[inf, 1.0]] bler=[[inf, 1.0]]

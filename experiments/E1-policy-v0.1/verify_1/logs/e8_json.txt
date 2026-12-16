@@ -1,0 +1,100 @@
+D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py:478: RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 15.
+Error: Too few points for interpolation
+  self._interpolate_bler()
+D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py:478: RuntimeWarning: SINR-to-BLER interpolation failed for category 1, index 1, MCS 10.
+Error: Too few points for interpolation
+  self._interpolate_bler()
+D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py:478: RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 14.
+Error: Too few points for interpolation
+  self._interpolate_bler()
+[import] sionna.sys.effective_sinr = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\effective_sinr.py
+[import] sionna.sys.phy_abstraction = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\phy_abstraction.py
+[import] sionna.sys.link_adaptation = D:\Workspace\sionna-dev\sionna\.claude\worktrees\verify-1\src\sionna\sys\link_adaptation.py
+types: snr_doc elem float64 | cbs_doc elem int64
+device: cuda:0
+
+--- A: docstring example (np.arange cb_sizes) + filename
+   EXCEPTION TypeError: keys must be str, int, float, bool or None, not int64  (raised through ['phy_abstraction.py:1210'])
+   file: size=291 bytes sha1=c1125e680b | json.load FAILS: JSONDecodeError: Expecting property name enclosed in double quotes: line 9 column 49 (char 291)
+   file content (repr): '           "1": {\n                              "MCS": {\n                                    "15": {\n                                          "CBS": {\n                                                '
+   in-memory: bler_table cat0/idx1/MCS15 CBS keys: [24, 100, 500, 1000, 2000]
+
+--- B: MCS as np.array([15]), cb_sizes python ints
+   EXCEPTION TypeError: keys must be str, int, float, bool or None, not int64  (raised through ['phy_abstraction.py:1210'])
+   file: size=182 bytes sha1=7e2370ac58 | json.load FAILS: JSONDecodeError: Expecting property name enclosed in double quotes: line 7 column 37 (char 182)
+
+--- F: snr_dbs np.float32, cb_sizes python ints
+   EXCEPTION TypeError: Object of type float32 is not JSON serializable  (raised through ['phy_abstraction.py:1210'])
+   file: size=768 bytes sha1=bb8362e121 | json.load FAILS: JSONDecodeError: Expecting value: line 17 column 49 (char 768)
+
+--- C: control, cb_sizes as python ints
+   returned OK
+   file: size=5877 bytes sha1=306f162cd1 | json.load OK
+   saved CBS keys: ['24', '1024', '2024', '3024', '4024', '5024', '6024', '7024', '8024']
+
+=== E0: original code
+   seeded file: size=2017 bytes sha1=e08a7bda63 | json.load OK | categories in file: ['0', '1'] | cat1 MCS keys: ['10']
+
+--- E0: original code: write_mode='a', cat0/idx1/MCS14, cb_sizes=np.array([24])
+   EXCEPTION TypeError: keys must be str, int, float, bool or None, not int64  (raised through ['phy_abstraction.py:1210'])
+   file after: size=1057 bytes sha1=d147fe1262 | json.load FAILS: JSONDecodeError: Expecting property name enclosed in double quotes: line 23 column 49 (char 1057) | identical to seeded: False
+   tail: '             "14": {\n                                          "CBS": {\n                                                '
+   cat-1 block ('"1": {' at top level of category) present in text: False
+   leftover .tmp: False
+   PHYAbstraction(load_bler_tables_from=file): JSONDecodeError: Expecting property name enclosed in double quotes: line 23 column 49 (char 1035)
+
+=== E1: patched, atomic write only
+   seeded file: size=2015 bytes sha1=fb100686dd | json.load OK | categories in file: ['0', '1'] | cat1 MCS keys: ['10']
+   [patch] fix_types=False fix_atomic=True: 1 replacements applied
+
+--- E1: patched, atomic write only: write_mode='a', cat0/idx1/MCS14, cb_sizes=np.array([24])
+   EXCEPTION TypeError: keys must be str, int, float, bool or None, not int64  (raised through ['<patched new_bler_table>:214'])
+   file after: size=2015 bytes sha1=fb100686dd | json.load OK | identical to seeded: True
+   tail: '                 }\n                              }\n                        }\n                  }\n            }\n      }\n}'
+   categories now: ['0', '1'] | cat0 MCS: ['15'] | CBS key types ok
+   leftover .tmp: True
+   PHYAbstraction(load_bler_tables_from=file): QhullError: QH6214 qhull input error: not enough points(2) to construct initial simplex (need 4)
+
+While executing:  | qhull d Qc Qz Q12 Qbb Qt
+Options selected for Qhull 2020.2.r 2020/08/31:
+  run-id 705294754  delaunay  Qcoplanar-keep  Qz-infinity-point  Q12-allow-wide
+  Qbbound-last  Qtriangulate  _pre-merge  _zero-centrum  Qinterior-keep
+  _maxoutside  0
+
+
+=== E2: patched, int/float conversion only
+   seeded file: size=2017 bytes sha1=89ea7099a5 | json.load OK | categories in file: ['0', '1'] | cat1 MCS keys: ['10']
+   [patch] fix_types=True fix_atomic=False: 2 replacements applied
+
+--- E2: patched, int/float conversion only: write_mode='a', cat0/idx1/MCS14, cb_sizes=np.array([24])
+   returned OK
+   file after: size=2798 bytes sha1=189502e257 | json.load OK | identical to seeded: False
+   tail: '                 }\n                              }\n                        }\n                  }\n            }\n      }\n}'
+   categories now: ['0', '1'] | cat0 MCS: ['15', '14'] | CBS key types ok
+   leftover .tmp: False
+   PHYAbstraction(load_bler_tables_from=file): QhullError: QH6214 qhull input error: not enough points(2) to construct initial simplex (need 4)
+
+While executing:  | qhull d Qc Qz Q12 Qbb Qt
+Options selected for Qhull 2020.2.r 2020/08/31:
+  run-id 705378789  delaunay  Qcoplanar-keep  Qz-infinity-point  Q12-allow-wide
+  Qbbound-last  Qtriangulate  _pre-merge  _zero-centrum  Qinterior-keep
+  _maxoutside  0
+
+
+=== E3: patched, both (proposed fix)
+   seeded file: size=2016 bytes sha1=3fa133d1d5 | json.load OK | categories in file: ['0', '1'] | cat1 MCS keys: ['10']
+   [patch] fix_types=True fix_atomic=True: 3 replacements applied
+
+--- E3: patched, both (proposed fix): write_mode='a', cat0/idx1/MCS14, cb_sizes=np.array([24])
+   returned OK
+   file after: size=2781 bytes sha1=7b0b8e8ab9 | json.load OK | identical to seeded: False
+   tail: '                 }\n                              }\n                        }\n                  }\n            }\n      }\n}'
+   categories now: ['0', '1'] | cat0 MCS: ['15', '14'] | CBS key types ok
+   leftover .tmp: False
+   PHYAbstraction(load_bler_tables_from=file): QhullError: QH6214 qhull input error: not enough points(2) to construct initial simplex (need 4)
+
+While executing:  | qhull d Qc Qz Q12 Qbb Qt
+Options selected for Qhull 2020.2.r 2020/08/31:
+  run-id 705446017  delaunay  Qcoplanar-keep  Qz-infinity-point  Q12-allow-wide
+  Qbbound-last  Qtriangulate  _pre-merge  _zero-centrum  Qinterior-keep
+  _maxoutside  0
