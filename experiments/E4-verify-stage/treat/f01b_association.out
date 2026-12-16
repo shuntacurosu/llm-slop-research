@@ -1,0 +1,7 @@
+topology from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\topology.py
+num_rings=2: nearest site == home site: current 91.1%, fixed 100.0%
+   NLoS basic_pathloss (los=False): links |diff|>=1 dB 37.0%, max 46.6 dB; strongest site differs 8.9% of UTs
+num_rings=1: nearest site == home site: current 94.0%, fixed 100.0%
+   NLoS basic_pathloss (los=False): links |diff|>=1 dB 37.0%, max 23.2 dB; strongest site differs 6.0% of UTs
+num_rings=0: nearest site == home site: current 100.0%, fixed 100.0%
+   NLoS basic_pathloss (los=False): links |diff|>=1 dB 0.0%, max 0.0 dB; strongest site differs 0.0% of UTs

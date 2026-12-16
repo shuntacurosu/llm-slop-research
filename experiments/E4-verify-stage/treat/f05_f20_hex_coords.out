@@ -1,0 +1,33 @@
+topology from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\topology.py
+== Finding 5
+[single] Hexagon(R=288.675, coord=(1299.03, 250.0), 'euclid') -> offset [2, 0], euclid [866.03, 0.0]
+   exact centre of offset (3,0): [1299.0380859375, 250.0]
+[double] Hexagon(R=288.675, coord=(1299.03, 250.0), 'euclid') -> offset [2, 0], euclid [866.03, 0.0]
+   exact centre of offset (3,0): [1299.038105676658, 250.0]
+HexGrid(center_loc=(1299.03,250), 'euclid') -> cell_loc[0] = [866.03, 0.0, 0.0]
+[single, R=1.000] exact-centre round trip mismatches: 12/169; examples [[-5, 1], [-5, 2], [-3, 1], [-3, 2]] -> [[-5, 0], [-5, 1], [-3, 0], [-3, 1]]
+[single, R=288.675] exact-centre round trip mismatches: 0/169; examples []
+[single, R=100.000] exact-centre round trip mismatches: 0/169; examples []
+[double, R=1.000] exact-centre round trip mismatches: 0/169; examples []
+[double, R=288.675] exact-centre round trip mismatches: 0/169; examples []
+[double, R=100.000] exact-centre round trip mismatches: 0/169; examples []
+control (cube rounding) for (1299.03, 250.0): [3, 0]
+control round-trip mismatches (single): 0
+points at 0.1R from a centre snapped to a different cell: 73.6% (current), 0.0% (control)
+== Finding 20
+{'center_loc': (0, 0)}: base centre (0.0, 0.0)
+    drawn mirror-grid centres: [(4.5, 0.866), (1.5, 4.33), (-3.0, 3.464), (-4.5, -0.866), (-1.5, -4.33), (3.0, -3.464)]
+    mirror_cell_loc (used in computation): [(4.5, 0.866), (1.5, 4.33), (-3.0, 3.464), (-4.5, -0.866), (-1.5, -4.33), (3.0, -3.464)]
+    match: True
+{'center_loc': (1, 0)}: base centre (1.5, 0.866)
+    drawn mirror-grid centres: [(6.0, 0.0), (3.0, 3.464), (-1.5, 4.33), (-3.0, -1.732), (0.0, -5.196), (4.5, -2.598)]
+    mirror_cell_loc (used in computation): [(6.0, 1.732), (3.0, 5.196), (-1.5, 4.33), (-3.0, 0.0), (0.0, -3.464), (4.5, -2.598)]
+    match: False
+{'center_loc': (1.5, 0.8660254), 'center_loc_type': 'euclid'}: base centre (1.5, 0.866)
+    drawn mirror-grid centres: [(6.0, 0.0), (3.0, 3.464), (0.0, 3.464), (-1.5, 0.866), (0.0, -3.464), (4.5, -0.866)]
+    mirror_cell_loc (used in computation): [(6.0, 1.732), (3.0, 5.196), (-1.5, 4.33), (-3.0, 0.0), (0.0, -3.464), (4.5, -2.598)]
+    match: False
+{'center_loc': (1, 0), 'center_loc_type': 'axial'}: base centre (1.5, 0.866)
+    drawn mirror-grid centres: [(6.0, 0.0), (3.0, 3.464), (-1.5, 4.33), (-3.0, -1.732), (0.0, -5.196), (4.5, -2.598)]
+    mirror_cell_loc (used in computation): [(6.0, 1.732), (3.0, 5.196), (-1.5, 4.33), (-3.0, 0.0), (0.0, -3.464), (4.5, -2.598)]
+    match: False

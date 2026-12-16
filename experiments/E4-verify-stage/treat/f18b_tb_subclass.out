@@ -1,0 +1,6 @@
+phy_abstraction from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\phy_abstraction.py
+12.0 dB | NR: call x0 bler=0.015 tbler=0.030 | MyTB(NR subclass): call x0 bler=0.015 tbler=0.030 | control MyTBPlain: call x1 bler=0.015 tbler=0.015
+12.5 dB | NR: call x0 bler=0.002 tbler=0.003 | MyTB(NR subclass): call x0 bler=0.002 tbler=0.003 | control MyTBPlain: call x1 bler=0.002 tbler=0.002
+13.0 dB | NR: call x0 bler=0.000 tbler=0.000 | MyTB(NR subclass): call x0 bler=0.000 tbler=0.000 | control MyTBPlain: call x1 bler=0.000 tbler=0.000
+13.5 dB | NR: call x0 bler=0.000 tbler=0.000 | MyTB(NR subclass): call x0 bler=0.000 tbler=0.000 | control MyTBPlain: call x1 bler=0.000 tbler=0.000
+14.0 dB | NR: call x0 bler=0.000 tbler=0.000 | MyTB(NR subclass): call x0 bler=0.000 tbler=0.000 | control MyTBPlain: call x1 bler=0.000 tbler=0.000

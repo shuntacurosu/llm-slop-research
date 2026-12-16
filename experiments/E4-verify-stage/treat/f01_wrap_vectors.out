@@ -1,0 +1,63 @@
+sionna from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\__init__.py
+topology from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\topology.py
+
+== num_rings=2
+current wrap vectors, lattice coords:
+ tensor([[-0.0000,  0.0000],
+        [-4.6188,  0.5774],
+        [-4.0415,  4.6188],
+        [ 0.5774,  4.0415],
+        [ 4.6188, -0.5774],
+        [ 4.0415, -4.6188],
+        [-0.5774, -4.0415]], dtype=torch.float64)
+fixed   wrap vectors, lattice coords:
+ tensor([[ 0.0000,  0.0000],
+        [-2.0000,  5.0000],
+        [ 3.0000,  2.0000],
+        [ 5.0000, -3.0000],
+        [ 2.0000, -5.0000],
+        [-3.0000, -2.0000],
+        [-5.0000,  3.0000]], dtype=torch.float64)
+  current: max |lattice coord - round| of site images = 0.4226; unique lattice pts=133 of 133
+  fixed: max |lattice coord - round| of site images = 0.0000; unique lattice pts=133 of 133
+
+== num_rings=1
+current wrap vectors, lattice coords:
+ tensor([[ 0.0000,  0.0000],
+        [ 0.5774,  2.3094],
+        [ 2.8868, -0.5774],
+        [ 2.3094, -2.8868],
+        [-0.5774, -2.3094],
+        [-2.8868,  0.5774],
+        [-2.3094,  2.8868]], dtype=torch.float64)
+fixed   wrap vectors, lattice coords:
+ tensor([[-0.0000,  0.0000],
+        [-3.0000,  2.0000],
+        [-1.0000,  3.0000],
+        [ 2.0000,  1.0000],
+        [ 3.0000, -2.0000],
+        [ 1.0000, -3.0000],
+        [-2.0000, -1.0000]], dtype=torch.float64)
+  current: max |lattice coord - round| of site images = 0.4226; unique lattice pts=49 of 49
+  fixed: max |lattice coord - round| of site images = 0.0000; unique lattice pts=49 of 49
+
+site 7: [400.0, 0.0]  site 13: [-400.0, 0.0]
+UT xy (0.9R, 300deg from site 7): [451.9615242270663, -90.00000000000001]
+  current: virtual site13 = [466.0254037844387, -100.0, 10.0], 2D dist = 17.23
+  fixed: virtual site13 = [400.0, 346.4101615137755, 10.0], 2D dist = 439.50
+num_rings=2: pairs=8664, fraction |diff|>=1 m = 42.6%
+num_rings=1: pairs=1176, fraction |diff|>=1 m = 41.3%
+
+== public API num_rings=2: UT drops identical: True; bs_virtual_loc identical: False
+  scenario.distance_2d: links with |diff|>=1 m: 43.9%, max diff 412.1 m
+  scenario.basic_pathloss: links with |diff|>=1 dB: 46.8%, max 55.4 dB
+  min distance UT->any virtual BS: current 11.26 m, fixed 11.26 m
+  strongest-site (min basic pathloss) differs for 53.8% of UTs
+  min dist to a NON-home site: current 19.94 m, fixed 100.26 m
+
+== public API num_rings=1: UT drops identical: True; bs_virtual_loc identical: False
+  scenario.distance_2d: links with |diff|>=1 m: 43.0%, max diff 194.2 m
+  scenario.basic_pathloss: links with |diff|>=1 dB: 53.9%, max 38.2 dB
+  min distance UT->any virtual BS: current 17.29 m, fixed 17.29 m
+  strongest-site (min basic pathloss) differs for 44.0% of UTs
+  min dist to a NON-home site: current 50.03 m, fixed 100.36 m

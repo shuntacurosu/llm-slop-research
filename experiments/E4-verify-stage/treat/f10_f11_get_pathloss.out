@@ -1,0 +1,13 @@
+sys.utils from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\utils.py
+== Finding 10
+DL 2UT x 3BS valid association [[1,0,0],[0,1,0]] -> ValueError rx_tx_association must define exactly one serving link per user
+DL 3UT x 2BS INVALID association [[1,1],[0,0],[1,0]] accepted; serving PL dB per output index: [60.0, 61.0, 80.0] (UT1 has no link; index 1 holds PL(UT0,BS1)=61)
+control (row-sum==1 or col-sum==1 rule): 2x3 valid -> True ; 3x2 invalid -> False
+  (still rejected after layout change: ValueError )
+  workaround: pathloss_all[..., mask, :] -> [60.0, 71.0]
+== Finding 11
+UL serving PL (dB) by output index: [60.0, 80.0, 70.0, 90.0]  expected per UT 0..3: [60, 70, 80, 90]
+open_loop_uplink_power_control on that output (dBm, per output index): [-40.0, -20.0, -30.0, -10.0]
+reference (UT order) (dBm): [-40.0, -30.0, -20.0, -10.0]
+control (column-wise, UT order): [60.0, 70.0, 80.0, 90.0]
+contiguous UL association [[1,1,0,0],[0,0,1,1]] -> [60.0, 70.0, 80.0, 90.0]

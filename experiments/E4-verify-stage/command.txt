@@ -1,0 +1,1 @@
+cat prompts/<base|treat>.md | claude -p --model opus --effort xhigh --permission-mode auto --output-format json --max-budget-usd 40

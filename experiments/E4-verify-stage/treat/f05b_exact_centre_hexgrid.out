@@ -1,0 +1,7 @@
+topology from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\topology.py | default precision: single
+offset [-5, 1]: exact centre [-7.5, 2.5981] -> Hexagon offset [-5, 0], euclid [-7.5, 0.866]; HexGrid cell_loc[0] [-7.5, 0.866]
+    same in double precision: HexGrid cell_loc[0] [-7.5, 0.866]
+offset [-3, 2]: exact centre [-4.5, 4.3301] -> Hexagon offset [-3, 1], euclid [-4.5, 2.5981]; HexGrid cell_loc[0] [-4.5, 2.5981]
+    same in double precision: HexGrid cell_loc[0] [-4.5, 2.5981]
+offset [3, 1]: exact centre [4.5, 2.5981] -> Hexagon offset [3, 0], euclid [4.5, 0.866]; HexGrid cell_loc[0] [4.5, 0.866]
+    same in double precision: HexGrid cell_loc[0] [4.5, 0.866]

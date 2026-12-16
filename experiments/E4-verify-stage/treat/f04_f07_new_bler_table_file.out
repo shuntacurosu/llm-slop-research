@@ -1,0 +1,14 @@
+phy_abstraction from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\phy_abstraction.py | numpy 2.5.5
+== Finding 4
+existing file valid, CBS keys: [24, 100] size 1568
+cb_sizes: [  24 1024] int64 -> to_list element type: int64
+EXCEPTION: TypeError keys must be str, int, float, bool or None, not int64
+file after exception: json load fails -> JSONDecodeError Expecting property name enclosed in double quotes: line 9 column 49 (char 283) | size 291 (was 1568 )
+   tail of file: '   "CBS": {\n                                                '
+control (int(cbs)): file valid, CBS keys: [24, 1024]
+docstring-style call without filename: OK, CBS keys [np.int64(24), np.int64(4024), np.int64(8024)]
+== Finding 7
+t.json MCS15 CBS before: [24, 1000]
+t.json MCS15 CBS after write_mode='a', cb_sizes=[2000]: [2000]
+internal bler_table MCS15 CBS after: [2000]
+control (merge when SNR grid equal): patch used: True | t.json MCS15 CBS after: [24, 1000, 2000]

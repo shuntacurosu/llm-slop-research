@@ -1,0 +1,15 @@
+D:\Workspace\tmp\sionna-e4-treat\slop-exp\f03_stale_interp.py:61: RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 15.
+Error: Too few points for interpolation
+  phy._interpolate_bler()
+phy_abstraction from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\phy_abstraction.py
+fresh PHYAbstraction(load_bler_tables_from=my): BLER(MCS15) = 1.0 1.0 1.0 0.0 ; ILLA MCS = [ 3  5 12 17]
+default PHYAbstraction():                       BLER(MCS15) = 1.0 0.0 0.0 0.0 ; ILLA MCS = [12 17 22 27]
+after setter: bler_table SNR_db[MCS15][0] = 5.0 ; categories in bler_table: [0]
+after setter:                                    BLER(MCS15) = 1.0 0.0 0.0 0.0 ; ILLA MCS = [12 17 22 27]
+  bler_table_interp shape: (2, 4, 29, 85, 351)  vs fresh: (1, 1, 28, 85, 351)
+control (after _interpolate_bler/_snr):          BLER(MCS15) = 1.0 1.0 1.0 0.0 ; ILLA MCS = [ 3  5 12 17]
+== new_bler_table path
+simulated BLER for MCS15/CBS500: {'CBS': {500: {'BLER': [1.0, 1.0, 0.0, 0.0]}}, 'SNR_db': [np.float64(-5.0), np.float64(5.0), np.float64(15.0), np.float64(25.0)]}
+bler_table MCS15 CBS keys before: [24, 100, 500, 1000, 2000]  after: [500]  SNR_db after: [np.float64(-5.0), np.float64(5.0), np.float64(15.0), np.float64(25.0)]
+bler_table_interp unchanged after new_bler_table: True
+get_bler(MCS15, CBS500, SINR 5/15/25 dB): stale [1. 0. 0.]  after manual _interpolate_bler [inf inf inf]

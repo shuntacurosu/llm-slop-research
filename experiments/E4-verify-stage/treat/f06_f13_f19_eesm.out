@@ -1,0 +1,32 @@
+D:\Workspace\tmp\sionna-e4-treat\src\sionna\phy\object.py:210: UserWarning: EESM beta parameters file 'D:\Workspace\tmp\sionna-e4-treat\slop-exp\typo.json' does not exist. Skipping...
+  descriptor.fset(self, value)
+effective_sinr from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\effective_sinr.py | default precision: single
+== Finding 6
+EESM(single) MCS0/table1 (beta=1.60), flat SINR 21/22/22.5/23/25 dB -> sinr_eff dB: [21.0, 22.0, 30.0, 30.0, 30.0]
+EESM(double) MCS0/table1 (beta=1.60), flat SINR 21/22/22.5/23/25 dB -> sinr_eff dB: [21.0, 22.0, 22.5, 23.0, 25.0]
+float32 exp(-x) for x=103,103.9,104,104.5: [1.401298464324817e-45, 1.401298464324817e-45, 0.0, 0.0]
+control (logsumexp, single): patch hits 5 -> [21.0, 22.0, 22.5, 23.0, 25.0]
+PHYAbstraction(single) MCS0, flat 23 dB: sinr_eff output = 30.00 dB, tbler=inf
+OLLA loop table1 single, flat 23.0 dB: slot0: mean MCS 3.0, fb 30.0 dB, NACK 0%; slot1: mean MCS 27.0, fb 23.0 dB, NACK 10%; slot2: mean MCS 27.0, fb 23.0 dB, NACK 9%
+OLLA loop table1 double, flat 23.0 dB: slot0: mean MCS 3.0, fb 23.0 dB, NACK 0%; slot1: mean MCS 27.0, fb 23.0 dB, NACK 8%; slot2: mean MCS 27.0, fb 23.0 dB, NACK 9%
+OLLA loop table2 single, flat 23.0 dB: slot0: mean MCS 2.0, fb 30.0 dB, NACK 0%; slot1: mean MCS 25.0, fb 23.0 dB, NACK 35%; slot2: mean MCS 23.7, fb 23.0 dB, NACK 5%
+OLLA loop table2 double, flat 23.0 dB: slot0: mean MCS 2.0, fb 23.0 dB, NACK 0%; slot1: mean MCS 24.0, fb 23.0 dB, NACK 6%; slot2: mean MCS 23.9, fb 23.0 dB, NACK 7%
+OLLA loop table2 single, flat 25.0 dB: slot0: mean MCS 2.0, fb 30.0 dB, NACK 0%; slot1: mean MCS 25.0, fb 25.0 dB, NACK 4%; slot2: mean MCS 25.0, fb 25.0 dB, NACK 3%
+OLLA loop table2 double, flat 25.0 dB: slot0: mean MCS 2.0, fb 25.0 dB, NACK 0%; slot1: mean MCS 25.0, fb 25.0 dB, NACK 2%; slot2: mean MCS 25.0, fb 25.0 dB, NACK 3%
+== Finding 13
+beta_tensor shape (2, 29) ; beta[1,28] (table2 MCS28) = 0.0 ; beta[1,0] = 1.600000023841858 ; beta[0,28] = 34.279998779296875
+eesm(sinr 10 dB, mcs=28, table=2) -> nan
+eesm(mcs=0, table=2) -> 10.0  | eesm(mcs=28, table=1) -> 9.999999046325684
+eesm(sinr 10 dB, mcs=29, table=1) -> ValueError `indices` are out of bounds for `shape`
+eesm(sinr 10 dB, mcs=40, table=2) -> ValueError `indices` are out of bounds for `shape`
+ILLA(sinr 10.0 dB, table 2) -> MCS [10, 10, 10]  (num_mcs = 29)
+ILLA(sinr 25.0 dB, table 2) -> MCS [25, 25, 25]  (num_mcs = 29)
+ILLA(sinr 35.0 dB, table 2) -> MCS [25, 25, 25]  (num_mcs = 29)
+PHYAbstraction MCS28/table2 -> ValueError Invalid MCS index for the selected table and configuration
+== Finding 19 (EESM)
+setter raised: No EESM beta parameter table found.
+after failed setter: beta_table = {} ; beta_table_filenames = ['typo.json']
+next eesm call -> KeyError 'index'
+setter (negative beta) raised: self.beta_table['index'][1] must contain finite positive beta values
+after failed setter: beta_table['index'][1] = [-1.0, 2.0] ; beta_tensor unchanged: True
+next eesm call (MCS 5, table 1): 10.0 dB  (uses old beta_tensor)

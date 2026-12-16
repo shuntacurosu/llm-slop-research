@@ -1,0 +1,9 @@
+topology from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\topology.py
+[UMi default] current         patch hits=0: annulus 20..90 m count edge-normal(+-5deg)=27207, corner(+-5deg)=21183, ratio=1.284; frac r>isd/2=8.70%, mean r=70.06 m
+[UMi default] control(patched) patch hits=1: annulus 20..90 m count edge-normal(+-5deg)=24783, corner(+-5deg)=24391, ratio=1.016; frac r>isd/2=9.35%, mean r=70.32 m
+   analytic uniform frac r>isd/2 = 9.31%
+   serving-site NLoS basic pathloss (current): mean 98.01 dB, median 100.07 dB, 95th pct 105.09 dB
+   serving-site NLoS basic pathloss (control): mean 98.06 dB, median 100.12 dB, 95th pct 105.17 dB
+[UMi r_min~0, no height diff] current         patch hits=0: annulus 20..90 m count edge-normal(+-5deg)=27135, corner(+-5deg)=21129, ratio=1.284; frac r>isd/2=8.68%, mean r=69.89 m
+[UMi r_min~0, no height diff] control(patched) patch hits=1: annulus 20..90 m count edge-normal(+-5deg)=24712, corner(+-5deg)=24332, ratio=1.016; frac r>isd/2=9.33%, mean r=70.15 m
+   analytic uniform frac r>isd/2 = 9.31%

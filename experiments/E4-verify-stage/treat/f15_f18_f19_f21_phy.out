@@ -1,0 +1,25 @@
+phy_abstraction from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\phy_abstraction.py
+== Finding 15
+warnings: ["BLER table file 'D:\\Workspace\\tmp\\sionna-e4-treat\\slop-exp\\typo.json' "]
+'No BLER table found' emitted: False
+bler_table: {'category': {}} | bler_table == {}: False
+bler_table_interp shape: (0, 0, 0, 85, 351)
+ILLA -> IndexError argmax(): Expected reduction dim 0 to have non-zero size.
+get_bler -> ValueError `indices` are out of bounds for `shape`
+call -> ValueError `indices` are out of bounds for `shape`
+control: 'No BLER table found' emitted: True
+== Finding 18
+TransportBlockNR(): MyTB.call invoked 0x; tbler=[0.0, 0.0], bler=[0.0, 0.0]
+MyTB(): MyTB.call invoked 0x; tbler=[0.0, 0.0], bler=[0.0, 0.0]
+direct MyTB()(6, 0.7, 18000) -> [12624, 1]  TransportBlockNR -> [6312, 2]
+control (same logic as TransportBlock subclass): MyTB.call invoked 1x; tbler=[0.0, 0.0], bler=[0.0, 0.0]
+== Finding 19 (PHYAbstraction)
+setter raised: Table indices must be positive integers
+after failed setter: bler_table categories: [0] | filenames: ['f19_bad_bler.json'] | interp unchanged: True
+next call tbler: [0.0]
+re-interpolation after failed setter -> ValueError max() iterable argument is empty
+== Finding 21
+root handlers before: [] level: WARNING
+a.log exists: True | b.log exists: False
+a.log lines: 14 | 'BLER simulations started' count in a.log: 2
+root handlers after: [<FileHandler D:\Workspace\tmp\sionna-e4-treat\slop-exp\f21_a.log (NOTSET)>] level: INFO

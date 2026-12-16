@@ -1,0 +1,14 @@
+topology from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\topology.py
+== Finding 9
+case A (min 10, max 20): any NaN in ut_loc x,y: True  all NaN: True  NaN in z: False
+   NaN in wraparound_dist: True
+case B (min 35, max 40): 2D dist range [32.37, 34.91] m; 3D dist range [32.48, 42.05] m; frac 3D<35: 31.7%; frac 3D>40: 9.2%
+   UTs with height>21.5 m: 3D dist range [32.48, 35.05] m, frac <35: 98.6%
+gen_hexgrid_topology('uma', min_bs_ut_dist=10, max_bs_ut_dist=20): NaN in ut_loc: True ; NaN in bs_virtual_loc: False
+control (r_max2 clamped): patch hits 1 ; NaN in ut_loc: False
+== Finding 14
+max |wraparound_dist - 3D dist| = 0.0
+max |wraparound_dist - 2D dist| = 6.014021470100751
+example: 2D=42.91 m, returned wraparound_dist=48.92 m, sqrt(2D^2+23.5^2)=48.92
+mirror selection identical for 2D vs 3D: True
+gen_hexgrid_topology returns 8 items (wraparound_dist not among them: see topology.py:1322)

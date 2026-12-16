@@ -1,0 +1,31 @@
+link_adaptation from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\link_adaptation.py | scheduling from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\scheduling.py
+== Finding 12
+MCSDecoderNR PUSCH(cat 0) table 1, MCS 5 -> mod [2], rate [0.3701171875]
+MCSDecoderNR PUSCH(cat 0) table 2, MCS 5 -> mod [4], rate [0.369140625]
+MCSDecoderNR PUSCH(cat 0) table 3, MCS 5 -> mod [2], rate [0.0966796875]
+MCSDecoderNR PUSCH(cat 0) table 4, MCS 5 -> mod [4], rate [0.6015625]
+BLER tables available (cat -> tables): {0: [1, 2], 1: [1, 2, 3, 4]}
+ILLA cat 0 table 1: MCS [5, 16, 0] (3rd UT unscheduled)
+ILLA cat 0 table 3: MCS [-1, -1, 0] (3rd UT unscheduled)
+ILLA cat 1 table 3: MCS [11, 22, 0] (3rd UT unscheduled)
+OLLA cat 0 table 3: [-1, -1, 0]
+PHYAbstraction with that MCS -> ValueError MCS index cannot be negative
+== Finding 16
+OLLA batch_size=(2, 3) -> TypeError full(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+OLLA batch_size=torch.Size([2, 3]) -> TypeError full(): argument 'size' (position 1) must be tuple of ints, but found element of type torch.Size at pos 0
+OLLA batch_size=[2, 3]: OK, output shape (2, 3, 4)
+OLLA batch_size=6: OK, output shape (6, 4)
+PF batch_size=(2, 3) -> TypeError can only concatenate tuple (not "list") to tuple
+PF batch_size=torch.Size([2, 3]) -> TypeError can only concatenate tuple (not list) to torch.Size
+PF batch_size=() -> TypeError ones(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+PF batch_size=[2, 3]: OK, output shape (2, 3, 14, 52, 4, 1)
+PF batch_size=6: OK, output shape (6, 14, 52, 4, 1)
+== Finding 17
+constructed sinr_eff_init=0: sinr_eff_db_last [0.0, 0.0] -> first MCS [5, 5]
+after reset():                 sinr_eff_db_last [0.0, 0.0] -> first MCS [5, 5]
+after reset(sinr_eff_init=0):  sinr_eff_db_last [-10.0, -10.0] -> first MCS [3, 3]
+tutorial pattern (defaults, reset()): before [0.0, 0.0] after [0.0, 0.0]
+__init__ fill=0 -> 'sinr_eff_init_fill' must be positive
+reset(0, fill=0): sinr_eff_db_last [-inf, -inf]
+MCS over 3 slots without feedback: [[3, 3], [3, 3], [3, 3]] | lowest available MCS (ILLA, cat0 tbl1): [3, 3]
+after first feedback (20 dB): MCS [27, 27]

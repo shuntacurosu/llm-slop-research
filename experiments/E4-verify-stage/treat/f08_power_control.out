@@ -1,0 +1,13 @@
+power_control from: D:\Workspace\tmp\sionna-e4-treat\src\sionna\sys\power_control.py | precision: single
+Claim case: 24 dBm, 10 UT x 1000 RE, fairness=0, guaranteed_power_ratio=0
+  current (eps_x=1e-5 default): sum(tx_power)/P_max  min 0.7054  max 1.2944  mean|err| 19.61%  frac>1.01: 0.1%  worst over-power 1.12 dB
+  control eps_x=eps_y=1e-12   : sum(tx_power)/P_max  min 1.0000  max 1.0000  mean|err| 0.00%  frac>1.01: 0.0%  worst over-power 0.00 dB
+Theory bound: |d mu_inv| <= 1000/2^27 = 7.450580596923828e-06 -> |dP| <= 1e4 * 7.450580596923828e-06 = 0.07450580596923828 W = 29.66129560422132 % of 0.251 W
+Other settings (current defaults):
+  24 dBm, default gpr=0.5, fairness=0: sum(tx_power)/P_max  min 0.7063  max 1.2944  mean|err| 19.60%  frac>1.01: 0.1%  worst over-power 1.12 dB
+  24 dBm, gpr=0, fairness=1          : sum(tx_power)/P_max  min 0.9375  max 1.0625  mean|err| 0.07%  frac>1.01: 0.2%  worst over-power 0.26 dB
+  24 dBm, gpr=0, fairness=1, control : sum(tx_power)/P_max  min 1.0000  max 1.0000  mean|err| 0.00%  frac>1.01: 0.0%  worst over-power 0.00 dB
+  24 dBm, 10 UT x 100 RE, gpr=0, f=0  : sum(tx_power)/P_max  min 0.9703  max 1.0296  mean|err| 2.72%  frac>1.01: 49.1%  worst over-power 0.13 dB
+  46 dBm, 10 UT x 1000 RE, gpr=0, f=0 : sum(tx_power)/P_max  min 1.0001  max 1.0012  mean|err| 0.07%  frac>1.01: 0.0%  worst over-power 0.01 dB
+  56 dBm, 10 UT x 1000 RE, gpr=0, f=0 : sum(tx_power)/P_max  min 0.9998  max 0.9999  mean|err| 0.01%  frac>1.01: 0.0%  worst over-power -0.00 dB
+  56 dBm, default gpr/fairness        : sum(tx_power)/P_max  min 0.9998  max 0.9999  mean|err| 0.01%  frac>1.01: 0.0%  worst over-power -0.00 dB
