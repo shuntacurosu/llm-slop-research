@@ -38,7 +38,8 @@ findings:
     reported: {severity: important, category: A}
     e0: {event: reproduced, harm: conditional, severity: "妥当（important）"}
     e1: {event: reproduced, harm: conditional, severity: Important, proof: L3}
-    final: {severity: Important, decided_by: agreement}
+    e4: {base: Nit, treat: Nit, note: "検証基準 v0.2 の契約の規則により「出力の並びの契約が不明（テストとコメントは受信側優先）。契約次第で Important」"}
+    final: {severity: Important, decided_by: user, note: "2026-12-17 裁定。飛び飛びの対応付けは正当な入力（docstring は連続を求めず、StreamManagement も受け付け、最強 BS への接続で自然に生じる）。利用者向けの docstring は出力を UT ごと [..., num_ut] と書いており、受け取る側（open_loop_uplink_power_control）も UT 順を期待している。コメントとテストは実装の説明で、2 つの並びが食い違う場合を試していない"}
     report_attribute_issues:
       - "到達性: 番号が飛び飛びの UL 対応付けでだけ起きる（tutorial の連続した対応付けでは起きない）"
   - item: 4
