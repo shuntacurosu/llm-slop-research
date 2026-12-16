@@ -1,0 +1,1 @@
+claude -p "/code-review xhigh HEAD~1..HEAD" --model opus --effort xhigh --permission-mode auto --output-format json
