@@ -1,0 +1,9 @@
+sionna.sys.topology from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+expected 3D for 10 m horizontal, dz=23.5: 25.53918557824427
+horizontal dist UT->own BS: min/max 10.00000229703717 10.000002297037227
+wraparound_dist to own cell: min/max 25.539186477661122 25.539186477661143
+max|wd - 3D norm| = 0.0  max|wd - 2D norm| = 6.628918841859502
+mirror_cell_loc shape (7, 7, 3)  argmin 2D==3D fraction: 1.0
+defaults (cell_height=0, ut height 0): max|wd - 2D| = 0.0
+[patched 2D] wraparound_dist to own cell: min/max 10.00000229703717 10.000002297037227
+gen_hexgrid_topology unpacks: ['ut_loc, bs_virtual_loc, _ = grid(']

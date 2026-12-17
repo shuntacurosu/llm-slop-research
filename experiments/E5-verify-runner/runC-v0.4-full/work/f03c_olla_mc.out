@@ -1,0 +1,14 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.effective_sinr D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\effective_sinr.py
+module: sionna.sys.phy_abstraction D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\phy_abstraction.py
+module: sionna.sys.link_adaptation D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\link_adaptation.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F3-MC] table2 cat1 true 22.5 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=22.50 dB; mean bits/UT orig=19243.6+-10.0 patched=19579.4+-9.6; diff=-335.8+-4.2 (-1.71%); NACKs/UT orig=1.775 patched=1.764
+[F3-MC] table2 cat1 true 23.0 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=23.00 dB; mean bits/UT orig=19751.0+-9.9 patched=19899.8+-9.9; diff=-148.7+-2.9 (-0.75%); NACKs/UT orig=1.673 patched=1.669
+[F3-MC] table2 cat1 true 23.5 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=23.50 dB; mean bits/UT orig=19574.2+-6.5 patched=19643.9+-6.3; diff=-69.7+-2.2 (-0.35%); NACKs/UT orig=2.072 patched=2.072
+[F3-MC] table2 cat1 true 24.0 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=24.00 dB; mean bits/UT orig=21083.3+-16.7 patched=21083.3+-16.7; diff=0.0+-0.0 (+0.00%); NACKs/UT orig=1.487 patched=1.487
+[F3-MC] table1 cat1 true 22.5 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=22.50 dB; mean bits/UT orig=17376.9+-9.3 patched=17376.9+-9.3; diff=0.0+-0.0 (+0.00%); NACKs/UT orig=0.404 patched=0.404
+[F3-MC] table1 cat1 true 23.0 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=23.00 dB; mean bits/UT orig=17376.9+-9.3 patched=17376.9+-9.3; diff=0.0+-0.0 (+0.00%); NACKs/UT orig=0.404 patched=0.404
+[F3-MC] table1 cat1 true 23.5 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=23.50 dB; mean bits/UT orig=17376.9+-9.3 patched=17376.9+-9.3; diff=0.0+-0.0 (+0.00%); NACKs/UT orig=0.404 patched=0.404
+[F3-MC] table1 cat1 true 24.0 dB, B=4000 UTs x 20 slots: slot0 sinr_eff orig=30.00 dB patched=24.00 dB; mean bits/UT orig=17376.9+-9.3 patched=17376.9+-9.3; diff=0.0+-0.0 (+0.00%); NACKs/UT orig=0.404 patched=0.404

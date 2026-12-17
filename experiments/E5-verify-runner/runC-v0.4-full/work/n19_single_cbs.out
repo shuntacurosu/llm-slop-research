@@ -1,0 +1,6 @@
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.phy_abstraction D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\phy_abstraction.py
+[N19] file written: ['24']
+[N19] PHYAbstraction(load_bler_tables_from=[file]) raised scipy.spatial._qhull QhullError QH6154 Qhull precision error: Initial simplex is flat (facet 1 is coplanar with the interior point)
+[N19-control] two-CBS file: construction OK, get_bler(MCS5,t2,cat0,24,5dB) = 0.07500000298023224
+[N19] single-CBS entries in shipped tables: 0

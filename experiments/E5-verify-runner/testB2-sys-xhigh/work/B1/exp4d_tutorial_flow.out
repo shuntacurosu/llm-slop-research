@@ -1,0 +1,5 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sim time 60.4s
+bler_table (merged, = new sim) CBS200 at [8.0, 10.0, 12.0, 14.0, 16.0] : [1.0, 1.0, 1.0, 0.48, 0.027] (nearest SNR grid point)
+get_bler stale  : [1.0, 1.0, 0.981, 0.55, 0.013]
+get_bler re-interp: [1.0, 1.0, 0.997, 0.53, 0.008]

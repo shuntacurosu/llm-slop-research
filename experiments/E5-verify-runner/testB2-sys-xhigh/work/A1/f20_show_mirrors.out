@@ -1,0 +1,23 @@
+topology imported from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+[offset (0,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[offset (1,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: False; plotted centres off by >1e-3: 8, max off 17.32
+[offset (2,0) nr=1 (even col)] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[offset (0,3) nr=2 (even col)] base cells drawn correctly: True; #red centers 114 vs expected 114; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[offset (3,1) nr=2] base cells drawn correctly: True; #red centers 114 vs expected 114; plotted mirrors == mirror_cell_loc: False; plotted centres off by >1e-3: 12, max off 17.32
+[axial (2,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: False; plotted centres off by >1e-3: 12, max off 17.32
+[euclid (30,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: False; plotted centres off by >1e-3: 42, max off 420.00
+
+[example] displacement offset [3, 0] axial [3, -1]
+[example] code mirror centre (offset): [4, 0] | true mirror centre axial [4, -1] = offset [4, 1]
+[example] euclid: code [60.0, 0.0] | mirror_cell_loc[0,1] [60.0, 17.320507049560547]
+[example euclid] code passes center_loc [33.0, 0.0] as OFFSET; true mirror centre (euclid) [75.0, 8.660253524780273]
+
+[control] fixed show:
+[CONTROL offset (0,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[CONTROL offset (1,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[CONTROL offset (2,0) nr=1 (even col)] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[CONTROL offset (0,3) nr=2 (even col)] base cells drawn correctly: True; #red centers 114 vs expected 114; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[CONTROL offset (3,1) nr=2] base cells drawn correctly: True; #red centers 114 vs expected 114; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[CONTROL axial (2,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+[CONTROL euclid (30,0) nr=1] base cells drawn correctly: True; #red centers 42 vs expected 42; plotted mirrors == mirror_cell_loc: True; plotted centres off by >1e-3: 0, max off 0.00
+HexGrid.show restored: True

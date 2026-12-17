@@ -1,0 +1,9 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F7b] n = 150003
+[F7b] SIR proxy percentiles [5, 50, 95] HexGrid: [-4.594  2.966 17.997] +- [0.028 0.019 0.049]
+[F7b] SIR proxy percentiles [5, 50, 95] uniform: [-4.887  2.829 18.357] +- [0.026 0.021 0.056]
+[F7b] mean SIR HexGrid 4.408 +- 0.018 dB, uniform 4.340 +- 0.018 dB
+[F7b] KS SIR: D=0.0121 p=4.85e-10

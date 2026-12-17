@@ -1,0 +1,25 @@
+topology imported from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+
+=== num_rings=1 (default UMi isd=200) ===
+orig wrap fn restored: True
+same ut_loc across runs: True
+distance_2d orig vs A: links differing >1 m: 0.427, max 193.3 m; orig shorter than A by >1 m: 0.215
+  nearest site per UT differs orig vs A: 0.076
+distance_2d orig vs B: links differing >1 m: 0.407, max 72.0 m; orig shorter than B by >1 m: 0.202
+  nearest site per UT differs orig vs B: 0.076
+distance_2d A vs B (two valid tilings): links differing >1 m: 0.423
+  nearest site per UT differs A vs B: 0.000
+UTs whose min BS 2D distance under orig < min(A,B) - 1 m: 0.0761904761904762
+basic_pathloss shape (2, 21, 210) | mean |PL_orig-PL_A| over links: 2.337777245450182 dB
+
+=== num_rings=2 (default UMi isd=200) ===
+orig wrap fn restored: True
+same ut_loc across runs: True
+distance_2d orig vs A: links differing >1 m: 0.436, max 411.6 m; orig shorter than A by >1 m: 0.217
+  nearest site per UT differs orig vs A: 0.082
+distance_2d orig vs B: links differing >1 m: 0.431, max 255.1 m; orig shorter than B by >1 m: 0.216
+  nearest site per UT differs orig vs B: 0.082
+distance_2d A vs B (two valid tilings): links differing >1 m: 0.424
+  nearest site per UT differs A vs B: 0.000
+UTs whose min BS 2D distance under orig < min(A,B) - 1 m: 0.07982456140350877
+basic_pathloss shape (2, 57, 570) | mean |PL_orig-PL_A| over links: 2.531456856978567 dB

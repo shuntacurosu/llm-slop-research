@@ -1,0 +1,12 @@
+{
+  "1": "両分岐とも6本のwrapベクトルがすべてサイト格子から外れる。既定のnum_rings=2 UMiでbs_virtual_locの41%が格子外、リンクの43%が正しい2通りの敷き詰め(A/B)のどちらとも違い、distance_2dの誤差は最大415m。8%のUTで実在しない像が本当の最寄りサイトより近くに現れる。対照パッチは全リンクで正解と一致(A1/f1_wraparound, f1_channel)",
+  "3": "R=0.7、offset(1,3)でrow=2.999999762が2に切り捨てられ、Hexagon/HexGrid/euclid2axialが隣のセルにずれる。HexGrid(isd=10√3, euclid(30,0))も(15,8.66)に置かれる。ランダムな半径の9.4%で失敗し、丸めると0件。既定の経路はeuclidを通らない。件数84は半径の集合が不明で未証明",
+  "14": "cell_radiusを10→20にするとcell_loc[0]=(60,0)、center_locは(30,0)のまま、新規作成は(30,17.32)。cell_loc・mirror_cell_loc・wraparound距離・call()のUT位置が新規作成と食い違い、center_locのdocstring『グリッド中心』(topology.py:583)とも矛盾。_compute_gridを呼ぶ対照で一致。テストの契約(変更後==新規)はoffset中心だけを検査",
+  "20": "show()が描く鏡像中心は、奇数列のoffset中心・axial(2,0)・euclid(30,0)でmirror_cell_locと食い違う。偶数列のoffset中心は正しく描かれ、『(0,0)以外すべて』は言い過ぎ。誤るのは図だけで数値出力は正しい",
+  "13": "QhullError(RuntimeError)がexcept ValueErrorで捕まらず構築が止まる。CBSが1つの表に加え、tutorialと同じ設定にMCS 2を加えてBLERが全部0になる表でも再現。捕捉を(ValueError, RuntimeError)に広げる対照で構築が通る(B2/v13*.out)",
+  "16": "PUSCH_table1だけを読むとcat1・table2・MCS28でget_bler/call/ILLAがValueError(文書はinfを約束)。既定の読み込みでは有効な226通りすべてで起きない。infで埋める対照で解消。一部の表だけを読む使い方でだけ起き、例外で止まり回避は容易",
+  "17": "昇順でないCBS/SNRで'x/y must be strictly increasing'の警告、BLER=inf、ILLA=-1。並べ替えの対照で解消。既定のearly_stopでは報告の例がQhullErrorになる。構築時に警告が出るので静かではなく、入力も特殊",
+  "19": "DeepUpdateDict({'category':{}})=={}がFalseなので警告は出ない。[]を渡すと警告なしに構築でき、最初のcallが'indices out of bounds'で止まる。条件を直す対照で警告が出る。診断だけの問題",
+  "21": "EbN0_dbを含むJSONはValueError『Keys must be [CBS, SNR_db]』。docstring(396-397)は実際の内容と合わない(new_bler_tableも同梱の表もこのキーを持たない)。契約不明、例外で止まり回避は容易",
+  "new-B2-1": "snr_dbsが降順で既定のearly_stopのとき、シミュレーションしていないSNR点がBLER=0として記録される(0 dB: early_stop=Trueで0.0、Falseで1.0)。SNRの順序はどこにも書かれておらず契約不明(契約次第でImportant)"
+}

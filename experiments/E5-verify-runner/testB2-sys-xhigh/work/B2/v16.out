@@ -1,0 +1,76 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+[construct PUSCH_table1 only] exception: None
+[construct PUSCH_table1 only] warnings (0):
+interp shape (PUSCH_table1 only): (1, 1, 28, 85, 351)
+[construct default] exception: None
+[construct default] warnings (0):
+interp shape (default): (2, 4, 29, 85, 351)
+[get_bler P1only cat1 tab1 mcs10] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[get_bler P1only cat1 tab1 mcs10]   isinstance RuntimeError=False ValueError=True
+[get_bler P1only cat1 tab1 mcs10] warnings (0):
+[get_bler default cat1 tab1 mcs10] exception: None
+[get_bler default cat1 tab1 mcs10] warnings (0):
+     bler = [0.0]
+[get_bler P1only cat0 tab2 mcs10] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[get_bler P1only cat0 tab2 mcs10]   isinstance RuntimeError=False ValueError=True
+[get_bler P1only cat0 tab2 mcs10] warnings (0):
+[get_bler default cat0 tab2 mcs10] exception: None
+[get_bler default cat0 tab2 mcs10] warnings (0):
+     bler = [0.0]
+[get_bler P1only cat0 tab1 mcs28] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[get_bler P1only cat0 tab1 mcs28]   isinstance RuntimeError=False ValueError=True
+[get_bler P1only cat0 tab1 mcs28] warnings (0):
+[get_bler default cat0 tab1 mcs28] exception: None
+[get_bler default cat0 tab1 mcs28] warnings (0):
+     bler = [inf]
+[get_bler P1only cat0 tab1 mcs0 (in extent, not in file)] exception: None
+[get_bler P1only cat0 tab1 mcs0 (in extent, not in file)] warnings (0):
+     bler = [inf]
+[get_bler default cat0 tab1 mcs0 (in extent, not in file)] exception: None
+[get_bler default cat0 tab1 mcs0 (in extent, not in file)] warnings (0):
+     bler = [inf]
+[get_bler P1only cat0 tab1 mcs10 (in file)] exception: None
+[get_bler P1only cat0 tab1 mcs10 (in file)] warnings (0):
+     bler = [0.0]
+[get_bler default cat0 tab1 mcs10 (in file)] exception: None
+[get_bler default cat0 tab1 mcs10 (in file)] warnings (0):
+     bler = [0.0]
+MCSDecoderNR valid for cat1 tab1 mcs10: mod=[4] rate=[0.332]
+MCSDecoderNR valid for cat0 tab2 mcs10: mod=[4] rate=[0.6426]
+MCSDecoderNR valid for cat0 tab1 mcs28: mod=[6] rate=[0.9258]
+[PHYAbs.call P1only cat1 tab1 mcs10] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[PHYAbs.call P1only cat1 tab1 mcs10]   isinstance RuntimeError=False ValueError=True
+[PHYAbs.call P1only cat1 tab1 mcs10] warnings (0):
+[PHYAbs.call P1only cat0 tab2 mcs10] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[PHYAbs.call P1only cat0 tab2 mcs10]   isinstance RuntimeError=False ValueError=True
+[PHYAbs.call P1only cat0 tab2 mcs10] warnings (0):
+[PHYAbs.call P1only cat0 tab1 mcs28] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[PHYAbs.call P1only cat0 tab1 mcs28]   isinstance RuntimeError=False ValueError=True
+[PHYAbs.call P1only cat0 tab1 mcs28] warnings (0):
+[ILLA P1only cat0 tab1] exception: None
+[ILLA P1only cat0 tab1] warnings (0):
+     mcs = [17, 27]
+[ILLA P1only cat1 tab1] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[ILLA P1only cat1 tab1]   isinstance RuntimeError=False ValueError=True
+[ILLA P1only cat1 tab1] warnings (0):
+[ILLA P1only cat0 tab2] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[ILLA P1only cat0 tab2]   isinstance RuntimeError=False ValueError=True
+[ILLA P1only cat0 tab2] warnings (0):
+default: valid (cat,tab,mcs) combos per MCSDecoderNR = 226, get_bler raised = 0, returned inf = 85
+PATCHED interp shape: (2, 4, 29, 85, 351)
+in-file entry unchanged by patch: [0.0] [0.0]
+[PATCHED PHYAbs.call P1only cat1 tab1 mcs10] exception: None
+[PATCHED PHYAbs.call P1only cat1 tab1 mcs10] warnings (0):
+     harq = [0] tbler = [inf] bler = [inf]
+[PATCHED PHYAbs.call P1only cat0 tab2 mcs10] exception: None
+[PATCHED PHYAbs.call P1only cat0 tab2 mcs10] warnings (0):
+     harq = [0] tbler = [inf] bler = [inf]
+[PATCHED PHYAbs.call P1only cat0 tab1 mcs28] exception: None
+[PATCHED PHYAbs.call P1only cat0 tab1 mcs28] warnings (0):
+     harq = [0] tbler = [inf] bler = [inf]
+[PATCHED ILLA P1only cat1 tab1] exception: None
+[PATCHED ILLA P1only cat1 tab1] warnings (0):
+     mcs = [-1, -1]

@@ -1,0 +1,7 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+before: categories [0, 1] size 2691
+before: number of BLER arrays in text: 4
+append raised: TypeError keys must be str, int, float, bool or None, not int64
+after: size 1374
+after: categories visible in text: ['"0": {', '"1": {']
+after: number of BLER arrays present in text: 2 (before: 4 = 2 categories x 2 CBS)

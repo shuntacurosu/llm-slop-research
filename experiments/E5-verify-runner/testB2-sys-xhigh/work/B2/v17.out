@@ -1,0 +1,61 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+=== (A) reported example, default early_stop=True: snr_dbs=[20,10,0], cb_sizes=[1024,24]
+  t17_desc_es.json MCS5: SNR_db=[20, 10, 0] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 0.0], 24: [0.0, 0.0, 0.0]}
+  t17_desc_es.json MCS10: SNR_db=[20, 10, 0] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 0.0], 24: [0.0, 0.0, 0.0]}
+  t17_desc_es.json MCS15: SNR_db=[20, 10, 0] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 0.0], 24: [0.0, 0.0, 0.0]}
+[PHYAbstraction(load=t17_desc_es)] exception: scipy.spatial._qhull.QhullError: QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordinate    0
+[PHYAbstraction(load=t17_desc_es)]   isinstance RuntimeError=True ValueError=False
+[PHYAbstraction(load=t17_desc_es)] warnings (0):
+=== (B) same, early_stop=False
+  t17_desc_noes.json MCS5: SNR_db=[20, 10, 0] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 0.0], 24: [0.0, 0.0, 0.35]}
+  t17_desc_noes.json MCS10: SNR_db=[20, 10, 0] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 1.0], 24: [0.0, 0.0, 0.97]}
+  t17_desc_noes.json MCS15: SNR_db=[20, 10, 0] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 1.0], 24: [0.0, 0.07, 1.0]}
+[PHYAbstraction(load=t17_desc_noes)] exception: None
+[PHYAbstraction(load=t17_desc_noes)] warnings (3):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 5.
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 15.
+   call MCS5 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[inf, inf, inf, inf] harq=[0, 0, 0, 0]
+   call MCS10 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[inf, inf, inf, inf] harq=[0, 0, 0, 0]
+   call MCS15 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[inf, inf, inf, inf] harq=[0, 0, 0, 0]
+   ILLA mcs @ SINR [0.0, 5.0, 10.0, 20.0] dB: [-1, -1, -1, -1]
+=== (B-ctrl) same data as (B), sorted by CBS and SNR
+[PHYAbstraction(load=t17_desc_noes_sorted)] exception: None
+[PHYAbstraction(load=t17_desc_noes_sorted)] warnings (0):
+   call MCS5 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[0.0, 0.0, 0.0, 0.0] harq=[1, 1, 1, 1]
+   call MCS10 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[1.0, 0.0, 0.0, 0.0] harq=[0, 1, 1, 1]
+   call MCS15 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[1.0, 0.0, 0.0, 0.0] harq=[0, 1, 1, 1]
+   ILLA mcs @ SINR [0.0, 5.0, 10.0, 20.0] dB: [5, 15, 15, 15]
+=== (C) only CBS unsorted: snr_dbs=[0,10,20], cb_sizes=[1024,24] (default early_stop)
+  t17_cbs_unsorted.json MCS5: SNR_db=[0, 10, 20] CBS order=[1024, 24] BLER={1024: [0.0, 0.0, 0.0], 24: [0.23, 0.0, 0.0]}
+  t17_cbs_unsorted.json MCS10: SNR_db=[0, 10, 20] CBS order=[1024, 24] BLER={1024: [1.0, 0.0, 0.0], 24: [0.93, 0.0, 0.0]}
+  t17_cbs_unsorted.json MCS15: SNR_db=[0, 10, 20] CBS order=[1024, 24] BLER={1024: [1.0, 0.0, 0.0], 24: [1.0, 0.07, 0.0]}
+[PHYAbstraction(load=t17_cbs_unsorted)] exception: None
+[PHYAbstraction(load=t17_cbs_unsorted)] warnings (3):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 5.
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 15.
+   call MCS5 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[inf, inf, inf, inf] harq=[0, 0, 0, 0]
+   call MCS10 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[inf, inf, inf, inf] harq=[0, 0, 0, 0]
+   call MCS15 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[inf, inf, inf, inf] harq=[0, 0, 0, 0]
+   ILLA mcs @ SINR [0.0, 5.0, 10.0, 20.0] dB: [-1, -1, -1, -1]
+=== (C-ctrl) same data sorted
+[PHYAbstraction(load=t17_cbs_sorted)] exception: None
+[PHYAbstraction(load=t17_cbs_sorted)] warnings (0):
+   call MCS5 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[0.0, 0.0, 0.0, 0.0] harq=[1, 1, 1, 1]
+   call MCS10 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[1.0, 0.0, 0.0, 0.0] harq=[0, 1, 1, 1]
+   call MCS15 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[1.0, 0.0, 0.0, 0.0] harq=[0, 1, 1, 1]
+   ILLA mcs @ SINR [0.0, 5.0, 10.0, 20.0] dB: [5, 15, 15, 15]
+=== (D) increasing order (generated): snr_dbs=[0,10,20], cb_sizes=[24,1024]
+  t17_inc.json MCS5: SNR_db=[0, 10, 20] CBS order=[24, 1024] BLER={24: [0.22, 0.0, 0.0], 1024: [0.0, 0.0, 0.0]}
+  t17_inc.json MCS10: SNR_db=[0, 10, 20] CBS order=[24, 1024] BLER={24: [0.95, 0.0, 0.0], 1024: [1.0, 0.0, 0.0]}
+  t17_inc.json MCS15: SNR_db=[0, 10, 20] CBS order=[24, 1024] BLER={24: [1.0, 0.08, 0.0], 1024: [1.0, 0.0, 0.0]}
+[PHYAbstraction(load=t17_inc)] exception: None
+[PHYAbstraction(load=t17_inc)] warnings (0):
+   call MCS5 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[0.0, 0.0, 0.0, 0.0] harq=[1, 1, 1, 1]
+   call MCS10 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[1.0, 0.0, 0.0, 0.0] harq=[0, 1, 1, 1]
+   call MCS15 @ SINR [0.0, 5.0, 10.0, 20.0] dB: bler=[1.0, 0.0, 0.0, 0.0] harq=[0, 1, 1, 1]
+   ILLA mcs @ SINR [0.0, 5.0, 10.0, 20.0] dB: [5, 15, 15, 15]

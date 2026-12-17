@@ -1,0 +1,7 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+MCS validity (PDSCH table3 MCS0/1): [(2.0, 0.029296875), (2.0, 0.0390625)]
+returned: {3: [], 1: [10]}
+file: {3: [], 1: [10]}
+reload single file raised: ValueError max() iterable argument is empty
+reload default+file: OK (table3 placeholder merged into existing table3)
+grid setter on original (default-based) object: OK

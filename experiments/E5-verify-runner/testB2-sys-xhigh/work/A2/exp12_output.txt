@@ -1,0 +1,21 @@
+sionna.sys.topology from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+expected P(|a|<pi/12): code(uniform alpha)=0.5, uniform-area= 0.4641016151377546
+expected point density ratio (r_min=0): code= 1.3333333333333333  uniform=1
+expected binned ratio for code with this bin width: 0.6567378096721471
+expected P(r>isd/2): uniform-area= 0.09310031788289119  code= 0.08650332843365593
+expected E[r]/isd: code= 0.3496991525660598  uniform-area= 0.3510211148792662
+[as-is] N=4200000
+   P(|alpha|<pi/12) = 0.50040 +- 0.00024
+   density ratio alpha~0 / |alpha|~pi/6 (bin 0.0524 rad) = 1.3169 +- 0.0041
+   P(r > isd/2) = 0.08646 +- 0.00014;  E[r]/isd = 0.34963 +- 0.00006;  q95(r)/isd = 0.51471
+patch active: True
+[patched tan-uniform] N=4200000
+   P(|alpha|<pi/12) = 0.46401 +- 0.00024
+   density ratio alpha~0 / |alpha|~pi/6 (bin 0.0524 rad) = 1.0002 +- 0.0030
+   P(r > isd/2) = 0.09322 +- 0.00014;  E[r]/isd = 0.35099 +- 0.00006;  q95(r)/isd = 0.51761
+diff P(|alpha|<pi/12) as-is - patched = 0.03639, combined SE = 0.00034, z = 105.6
+[reference rejection-uniform] N=7794232
+   P(|alpha|<pi/12) = 0.46414 +- 0.00018
+   density ratio alpha~0 / |alpha|~pi/6 (bin 0.0524 rad) = 0.9994 +- 0.0022
+   P(r > isd/2) = 0.09293 +- 0.00010;  E[r]/isd = 0.35100 +- 0.00004;  q95(r)/isd = 0.51745
+[gen_hexgrid_topology uma defaults] N=1260000 P(|alpha|<pi/12) = 0.49962 +- 0.00045 (uniform-area expects ~0.46410 for r_min->0)

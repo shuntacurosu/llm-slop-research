@@ -1,0 +1,29 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+
+=== 4a: default tables + new_bler_table(PUSCH t1 MCS28) ===
+interp shape: (2, 4, 29, 85, 351)
+MCS28 in bler_table before: False
+new table BLER: {100: [1.0, 0.18000000715255737, 0.0], 500: [1.0, 0.009999999776482582, 0.0]}
+MCS28 in bler_table after merge: True
+interp tensor identical object/values after new_bler_table: True
+interp[0,0,28] all inf: True
+[4a stale] MCS28@30dB: bler=[inf, inf, inf, inf] tbler=[inf, inf, inf, inf]
+[4a stale]   harq x5 = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]  num_decoded_bits=[0, 0, 0, 0]
+[4a stale]   ILLA MCS = [27, 27, 27, 27]  OLLA MCS = [27, 27, 27, 27]
+after re-interp: interp[0,0,28] all inf: False
+[4a control(re-interp)] MCS28@30dB: bler=[0.0, 0.0, 0.0, 0.0] tbler=[0.0, 0.0, 0.0, 0.0]
+[4a control(re-interp)]   harq x5 = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]  num_decoded_bits=[5504, 5504, 5504, 5504]
+[4a control(re-interp)]   ILLA MCS = [28, 28, 28, 28]  OLLA MCS = [28, 28, 28, 28]
+
+=== 4b: load_bler_tables_from='' + new_bler_table -> call ===
+bler_table categories: [0] interp shape: (0, 0, 0, 85, 351)
+call raised: ValueError `indices` are out of bounds for `shape`
+control(re-interp) call ok: bler [[0.0]] harq [[1]] interp shape (1, 1, 29, 85, 351)
+
+=== 4c: bler_table_filenames setter ===
+(i) categories: [0] interp shape: (0, 0, 0, 85, 351)
+(i) call raised: ValueError `indices` are out of bounds for `shape`
+(ii) bler_table now: MCS10 BLER row = [1.0, 0.9991666674613953, 0.9983333349227905, 0.9658333361148834, 0.8431249856948853] categories: [0]
+(ii) get_bler MCS10@30dB before setter: [[0.0]] after setter (stale): [[0.0]] harq: [[1]]
+(ii) category 1 no longer in bler_table, but call with mcs_category=1 returns bler [[0.0]]
+(ii) control(re-interp): bler [[0.5]] harq [[0]]

@@ -1,0 +1,21 @@
+2026-12-17 20:37:27,693 - INFO - 
+BLER simulations started. 
+Total # (category, index, MCS, SINR) points to simulate: 2
+
+2026-12-17 20:37:27,693 - INFO - 
+Simulating category=0, index=1, CBS=50, MCS=11...
+
+2026-12-17 20:37:27,739 - INFO - 
+PROGRESS: 50.00%
+Estimated remaining time: 0:00:00 [h:m:s]
+
+2026-12-17 20:37:27,739 - INFO - 
+Simulating category=0, index=1, CBS=100, MCS=11...
+
+2026-12-17 20:37:27,795 - INFO - 
+PROGRESS: 100.00%
+Estimated remaining time: 0:00:00 [h:m:s]
+
+2026-12-17 20:37:27,795 - INFO - 
+Simulations completed!
+

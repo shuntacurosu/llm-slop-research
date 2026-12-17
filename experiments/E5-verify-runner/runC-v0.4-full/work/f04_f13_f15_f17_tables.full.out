@@ -1,0 +1,41 @@
+D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\slop-exp\f04_f13_f15_f17_tables.py:41: RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 2, MCS 6.
+Error: Too few points for interpolation
+  pa_single._interpolate_bler(); print("[F4-fixnote] _interpolate_bler with single-CBS MCS6 OK")
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.phy_abstraction D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\phy_abstraction.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F4] interp tensor shape before: (2, 4, 29, 85, 351)
+[F4] get_bler(cat0,t2,MCS5,cbs24,15dB) before: inf
+[F4] reviewer example cat1/t3/MCS5 -> new table: {'category': {1: {'index': {3: {'MCS': {}}}}}}
+[F4] new_bler_table done in 0.9s; new table BLER: [1.0, 0.15000000596046448, 0.0, 0.0]
+[F4] MCS5 present in pa.bler_table now? True
+[F4] get_bler after new_bler_table: inf
+[F4] PHYAbstraction call (MCS5,t2,cat0) after: harq [0] tbler [inf]
+[F4] MCSDecoderNR accepts cat0/table3
+[F4] MCSDecoderNR accepts cat0/table4
+[F4] MCSDecoderNR rejects cat1/table5: ValueError table_index must contain values in [1, 2, 3, 4]
+[F4] MCSDecoderNR rejects cat2/table1: ValueError mcs_category must contain values in {0, 1}
+[F4-fixnote] _interpolate_bler with single-CBS MCS6 OK
+[F4-fixnote] re-interpolation with single-CBS table raised QhullError
+[F4-control] after re-setting interp grids, get_bler: 0.0 interp shape (2, 4, 29, 85, 351)
+[F4] setter path: new file shifts MCS15 curve by +10 dB; get_bler(MCS15,10dB) before=0.000e+00 after-setter=0.000e+00
+[F4] setter path: pa4.bler_table MCS15 SNR_db[0] = 5.0
+[F4-control] same file at construction: get_bler(MCS15,10dB)=1.000e+00
+[F4] new (cat0, table3) merged: True -> get_bler: inf
+[F17] warnings: ["BLER table file 'D:\\Workspace\\tmp\\slop-verify-20261217-195034-3eeb\\slo"]
+[F17] bler_table: {'category': {}} == {} ? False interp shape (0, 0, 0, 85, 351)
+[F17] ILLA raised IndexError argmax(): Expected reduction dim 0 to have non-zero size.
+[F17] get_bler raised ValueError `indices` are out of bounds for `shape`
+[F15] run1 file CBS keys: ['24', '1024']
+[F15] run2 (append, same SNR grid, cbs [2048]) file CBS keys: ['2048']
+[F15] run2 in-memory pa8.bler_table MCS15 CBS keys: [2048]
+[F15-control] append different MCS 16 -> file MCS keys: ['15', '16'] MCS15 CBS: ['2048']
+[F13] stored file after run1: 1259 bytes; valid JSON MCS keys: ['14']
+[F13] cb_sizes element type: <class 'numpy.int64'> isinstance int: False
+[F13] new_bler_table raised TypeError keys must be str, int, float, bool or None, not int64
+[F13] file now 1299 bytes, invalid JSON: JSONDecodeError: Expecting property name enclosed in double quotes: line 27 column 49 (char 1273)
+[F13] tail of file: '                       "CBS": {\n                                                '
+[F13] loading file afterwards raised JSONDecodeError Expecting property name enclosed in double quotes: line 27 column 49 (char 1273)
+[F13-control] same np.arange cb_sizes without filename: OK, CBS keys [np.int64(24), np.int64(1024), np.int64(2024)]
+[F13-control] python-int cb_sizes with filename: file valid, CBS keys ['24', '1024', '2024']

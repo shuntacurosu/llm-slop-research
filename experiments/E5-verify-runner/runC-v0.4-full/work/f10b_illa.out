@@ -1,0 +1,5 @@
+[F10b] bler_table_interp[cat, table2, MCS28] all inf? cat0: True cat1: True
+[F10b] ILLA table2 MCS with zero-pad beta: [22, 21, 21, 22, 22, 22, 22, 22, 21, 22, 22, 22]
+[F10b] ILLA table2 MCS with finite pad   : [22, 21, 21, 22, 22, 22, 22, 22, 21, 22, 22, 22] identical: True
+[F10b] custom beta table (t1 has 20 entries), MCS 22 table 1 -> nan
+[F10b] PHYAbstraction with that table, MCS22 t1 @20 dB flat: sinr_eff [[nan]] tbler [[1.0]] harq [[0]]

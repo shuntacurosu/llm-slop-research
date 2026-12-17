@@ -1,0 +1,4 @@
+sionna.sys.topology from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+uma: N=42000 min d2D=26.004  min d3D=35.049  frac d2D<35.0=0.0085
+umi: N=42000 min d2D=5.320  min d3D=10.028  frac d2D<10.0=0.0068
+rma: N=42000 min d2D=21.264  min d3D=39.679  frac d2D<35.0=0.0001

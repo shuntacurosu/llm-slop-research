@@ -1,0 +1,90 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.effective_sinr D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\effective_sinr.py
+module: sionna.sys.phy_abstraction D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\phy_abstraction.py
+module: sionna.sys.link_adaptation D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\link_adaptation.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F3-loop] table1 cat1 true 22.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 22.5, 0.0, 120), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928), (28, 22.5, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table1 cat1 true 23.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 23.0, 0.0, 120), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928), (28, 23.0, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table1 cat1 true 23.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 23.5, 0.0, 120), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928), (28, 23.5, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table1 cat1 true 24.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 24.0, 0.0, 120), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928), (28, 24.0, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table1 cat1 true 25.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 25.0, 0.0, 120), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928), (28, 25.0, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table1 cat1 true 26.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 26.5, 0.0, 120), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928), (28, 26.5, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table1 cat1 true 27.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 27.5, 0.0, 120), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928), (28, 27.5, 0.021, 928)]
+    total decoded bits original/patched: 4760 4760
+[F3-loop] table2 cat1 true 22.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 22.5, 0.886, 0), (23, 22.5, 0.0, 1064), (23, 22.5, 0.0, 1064), (23, 22.5, 0.0, 1064), (23, 22.5, 0.0, 1064)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 22.5, 0.0, 96), (24, 22.5, 0.019, 1128), (24, 22.5, 0.019, 1128), (24, 22.5, 0.019, 1128), (24, 22.5, 0.019, 1128), (24, 22.5, 0.019, 1128)]
+    total decoded bits original/patched: 4352 5736
+[F3-loop] table2 cat1 true 23.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 23.0, 0.808, 0), (23, 23.0, 0.0, 1064), (24, 23.0, 0.002, 1128), (24, 23.0, 0.002, 1128), (24, 23.0, 0.002, 1128)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 23.0, 0.0, 96), (24, 23.0, 0.002, 1128), (24, 23.0, 0.002, 1128), (25, 23.0, 0.147, 0), (24, 23.0, 0.002, 1128), (24, 23.0, 0.002, 1128)]
+    total decoded bits original/patched: 4544 4608
+[F3-loop] table2 cat1 true 23.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 23.5, 0.584, 1224), (25, 23.5, 0.052, 1160), (25, 23.5, 0.052, 1160), (25, 23.5, 0.052, 1160), (26, 23.5, 0.584, 1224)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 23.5, 0.0, 96), (25, 23.5, 0.052, 1160), (25, 23.5, 0.052, 1160), (25, 23.5, 0.052, 1160), (25, 23.5, 0.052, 1160), (26, 23.5, 0.584, 1224)]
+    total decoded bits original/patched: 6024 5960
+[F3-loop] table2 cat1 true 24.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 24.0, 0.0, 96), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224), (26, 24.0, 0.122, 1224)]
+    total decoded bits original/patched: 6216 6216
+[F3-loop] table2 cat1 true 25.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 25.0, 0.0, 96), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224), (26, 25.0, 0.005, 1224)]
+    total decoded bits original/patched: 6216 6216
+[F3-loop] table2 cat1 true 26.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 26.5, 0.0, 96), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224), (26, 26.5, 0.005, 1224)]
+    total decoded bits original/patched: 6216 6216
+[F3-loop] table2 cat1 true 27.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(2, 30.0, 0.0, 96), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(2, 27.5, 0.0, 96), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224), (26, 27.5, 0.005, 1224)]
+    total decoded bits original/patched: 6216 6216
+[F3-loop] table1 cat0 true 22.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 22.5, 0.0, 120), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888), (27, 22.5, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560
+[F3-loop] table1 cat0 true 23.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 23.0, 0.0, 120), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888), (27, 23.0, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560
+[F3-loop] table1 cat0 true 23.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 23.5, 0.0, 120), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888), (27, 23.5, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560
+[F3-loop] table1 cat0 true 24.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 24.0, 0.0, 120), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888), (27, 24.0, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560
+[F3-loop] table1 cat0 true 25.0 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 25.0, 0.0, 120), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888), (27, 25.0, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560
+[F3-loop] table1 cat0 true 26.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 26.5, 0.0, 120), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888), (27, 26.5, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560
+[F3-loop] table1 cat0 true 27.5 dB DIFFERS
+    original (mcs, sinr_eff dB, tbler, bits): [(5, 30.0, 0.0, 120), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888)]
+    patched  (mcs, sinr_eff dB, tbler, bits): [(5, 27.5, 0.0, 120), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888), (27, 27.5, 0.022, 888)]
+    total decoded bits original/patched: 4560 4560

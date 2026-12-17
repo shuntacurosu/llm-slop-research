@@ -1,0 +1,35 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.phy_abstraction D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\phy_abstraction.py
+module: sionna.sys.link_adaptation D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\link_adaptation.py
+module: sionna.sys.link_adaptation D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\link_adaptation.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F6] cpu: get_bler(MCS10,t1,cat1,cbs1000, [inf, 1e3, nan, 1e30]) = [1.0, 0.0, 1.0, 0.0]
+[F6] cpu: snr idx from grid: [0, 350, 0, 350] len grid 351
+[F6] cpu: raw float idx [inf, 350.0, nan, 3050.0] -> int32 cast [-2147483648, 350, -2147483648, 3050]
+[F6] cpu: PHYAbstraction bypass sinr_eff=[inf,1e3]: tbler=[1.0, 0.0] harq=[0, 1] bits=[0, 672]
+[F6] cpu: ILLA sinr_eff=[inf,1e3] -> MCS [3, 28]
+[F6] cpu: OLLA feedback sinr_eff=[inf,1e3] -> MCS [3, 28]
+[F6] cpu: sinr path with per-RE inf -> sinr_eff [30.0] dB, tbler [[0.0]]
+[F6] cuda:0: get_bler(MCS10,t1,cat1,cbs1000, [inf, 1e3, nan, 1e30]) = [0.0, 0.0, 1.0, 0.0]
+[F6] cuda:0: snr idx from grid: [350, 350, 0, 350] len grid 351
+[F6] cuda:0: raw float idx [inf, 350.0, nan, 3050.0] -> int32 cast [2147483647, 350, 0, 3050]
+[F6] cuda:0: PHYAbstraction bypass sinr_eff=[inf,1e3]: tbler=[0.0, 0.0] harq=[1, 1] bits=[672, 672]
+[F6] cuda:0: ILLA sinr_eff=[inf,1e3] -> MCS [28, 28]
+[F6] cuda:0: OLLA feedback sinr_eff=[inf,1e3] -> MCS [28, 28]
+[F6] cuda:0: sinr path with per-RE inf -> sinr_eff [30.0] dB, tbler [[0.0]]
+[F6-control] cpu, nan_to_num before cast: get_bler([inf,1e3]) = [0.0, 0.0]
+[F14] ILLA(fill_mcs_value=-1) -> [27, -1]
+[F14] pa(mcs, check=True) raised ValueError MCS index cannot be negative
+[F14] pa(mcs, check=False) raised ValueError `indices` must be non-negative
+[F14] sinr path raised ValueError MCS index cannot be negative
+[F14] OLLA internal ILLA fill value: 0
+[F14-control] fill 0 -> [27, 0] harq [1, -1]
+[F14] workaround mcs.clamp_min(0) -> harq [1, -1] bits [2664, 0]
+[F16] __init__(sinr_eff_init=0): sinr_eff_db_last = [0.0, 0.0]
+[F16] reset(sinr_eff_init=0): sinr_eff_db_last = [-10.0, -10.0]
+[F16] reset(0, fill=0): sinr_eff_db_last = [-inf, -inf]
+[F16] after reset(0, fill=0) and no feedback -> MCS [3, 3]
+[F16] __init__(fill=0) raised ValueError 'sinr_eff_init_fill' must be positive
+[F16] MCS right after __init__(sinr_eff_init=0): [5, 5]  after reset(sinr_eff_init=0): [3, 3]
+[F16] default reset() equals init state: True

@@ -20,7 +20,8 @@ node bin/verify-findings.mjs --repo <リポジトリ> --findings <指摘の JSON
   - `reuse`: `--repo` の `.venv` を流用し、PYTHONPATH で worktree の `src` を読ませる。
   - `sync`: worktree で `uv sync` を実行する。
   - `auto`（既定）: 検証するコードとロックファイル（profile の `lockFiles`）が `--repo` と同じなら `reuse`。違えば止まり、どちらかを選ぶよう求める。
-- `--policy`: 検証基準のファイル。既定は `policy/REVIEW.md`（v0.3）。
+- `--policy`: 検証基準のファイル。既定は `policy/REVIEW.md`（v0.4）。
+- `--idle-min`（既定 10）、`--max-min`（既定 120）: 見張り。検証役が判定と報告書を書き終えたあと `--idle-min` 分たってもプロセスが終わらないとき、または全体で `--max-min` 分を過ぎたときに止める。前者は記録したうえで通常の終了として扱う。
 - `--keep`: 終わった後も一時的な worktree を残す。失敗したとき、または点検を通らなかったときは、指定しなくても残す。
 - `--dry-run`: worktree の作成とプロンプトの組み立てまでを行い、検証役は起動しない。
 
@@ -67,6 +68,7 @@ claude --plugin-dir <このリポジトリ>/plugins/slop-verify
    - 出力先（`slop-exp/`）の外で、ファイルが変わっていないこと。
    - `verdicts.json` の形式が正しく、全部の id に判定があること。
 8. 結果を出力先に集め、worktree を消す。
+9. `delivery.md`（セッションに返す文）を書く。節は「証明された Important」「Important（実害未証明・実行環境）」「未証明・契約不明（人の判断が必要）」「Nit」の 4 つ。
 
 ## 出力
 
@@ -89,7 +91,7 @@ claude --plugin-dir <このリポジトリ>/plugins/slop-verify
 
 ## 版
 
-- 外枠: v0.3（`templates/wrapper.md`）
-- 検証基準: v0.3（`policy/REVIEW.md`。元は `policies/REVIEW-v0.3.md`）
+- 外枠: v0.4（`templates/wrapper.md`）
+- 検証基準: v0.4（`policy/REVIEW.md`。元は `policies/REVIEW-v0.4.md`）
 
 試験の記録は [experiments/E5-verify-runner](../../experiments/E5-verify-runner/) にある。

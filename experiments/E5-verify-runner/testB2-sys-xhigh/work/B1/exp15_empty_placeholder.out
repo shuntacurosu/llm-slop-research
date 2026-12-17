@@ -1,0 +1,14 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+[a_review_example] returned table index entries: {2: [], 1: [10]}
+[a_review_example] file index entries: {2: [], 1: [10]}
+[a_review_example] reload raised: ValueError: max() iterable argument is empty
+[a_review_example] grid setter on original object raised: ValueError: max() iterable argument is empty
+[b_pusch_t2_mcs28] returned table index entries: {1: [10], 2: []}
+[b_pusch_t2_mcs28] file index entries: {1: [10]}
+[b_pusch_t2_mcs28] reload: OK
+[b_pusch_t2_mcs28] grid setter on original object raised: ValueError: max() iterable argument is empty
+[c_default_base] returned table index entries: {1: [10], 2: []}
+[c_default_base] file index entries: {1: [10]}
+[c_default_base] reload: OK
+[c_default_base] grid setter on original object: OK
+[control stripped] reload OK; call MCS10@20dB bler [[0.0]] harq [[1]]

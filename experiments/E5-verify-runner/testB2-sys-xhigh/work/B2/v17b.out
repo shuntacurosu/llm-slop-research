@@ -1,0 +1,6 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+['SINR-to-BLER interpolation failed for category 0, index 1, MCS 5. | Error: y must be strictly increasing', 'SINR-to-BLER interpolation failed for category 0, index 1, MCS 10. | Error: y must be strictly increasing', 'SINR-to-BLER interpolation failed for category 0, index 1, MCS 15. | Error: y must be strictly increasing']
+call MCS10 @ [0,20] dB: bler [inf, inf] harq [0, 0]

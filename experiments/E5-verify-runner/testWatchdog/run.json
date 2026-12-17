@@ -1,0 +1,67 @@
+{
+  "runId": "20261217-230803-d584",
+  "startedAt": "2026-12-17T14:08:03.457Z",
+  "repo": "D:/Workspace/sionna-dev/sionna",
+  "worktree": "D:/Workspace/tmp/slop-verify-20261217-230803-d584",
+  "out": "<scratchpad>/dogtest",
+  "args": {
+    "rev": "HEAD",
+    "profile": "sionna",
+    "budget": "40",
+    "model": "opus",
+    "effort": "xhigh",
+    "venv": "reuse",
+    "idle-min": "0.2",
+    "max-min": "120",
+    "repo": "D:/Workspace/sionna-dev/sionna",
+    "findings": "D:/Workspace/llm-slop-research/experiments/E5-verify-runner/testB1-mod-smoke/attempt2-spawn-ok/input.txt",
+    "scope": "test",
+    "out": "<scratchpad>/dogtest"
+  },
+  "status": "ok",
+  "checks": {
+    "claudeJson": "unreadable: Unexpected end of JSON input",
+    "head": true,
+    "changedOutsideOutdir": [],
+    "verdictProblems": [],
+    "missingIds": []
+  },
+  "baseCommit": "0fd21f835c1784abe0d112b09dd26ed890f63662",
+  "commit": "0fd21f835c1784abe0d112b09dd26ed890f63662",
+  "snapshot": false,
+  "python": {
+    "venv": "reuse",
+    "python": "D:/Workspace/sionna-dev/sionna/.venv/Scripts/python.exe",
+    "pythonpath": "D:/Workspace/tmp/slop-verify-20261217-230803-d584/src",
+    "lockDiff": ""
+  },
+  "policyPath": "D:/Workspace/llm-slop-research/plugins/slop-verify/policy/REVIEW.md",
+  "policy": "検証基準 v0.3",
+  "wrapper": "検証の外枠 v0.4（slop-verify、claude -p 用）",
+  "claudeArgs": [
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "xhigh",
+    "--permission-mode",
+    "auto",
+    "--output-format",
+    "json",
+    "--max-budget-usd",
+    "40"
+  ],
+  "watchdog": {
+    "kind": "idle",
+    "reason": "検証役は判定と報告書を書き終えたが、0.2 分たってもプロセスが終わらなかったので止めた（費用の記録は取れていない）。"
+  },
+  "claudeExit": 1,
+  "summary": {
+    "Important": 2,
+    "Important-env": 1,
+    "Nit": 5,
+    "new": 1
+  },
+  "durationMin": 0.3,
+  "finishedAt": "2026-12-17T14:08:20.937Z"
+}

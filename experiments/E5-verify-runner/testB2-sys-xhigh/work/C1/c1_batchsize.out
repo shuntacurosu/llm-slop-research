@@ -1,0 +1,38 @@
+sionna from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\__init__.py
+PFSchedulerSUMIMO from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\scheduling.py
+OuterLoopLinkAdaptation from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\link_adaptation.py
+type hint PF  batch_size: typing.Union[typing.List[int], int, NoneType]
+type hint OLLA batch_size: typing.Union[int, list, NoneType]
+
+=== original code ===
+  PF  list [2,3] (tutorial style)       : OK, output shape (2, 3, 14, 52, 4, 1)
+  OLLA list [2,3] (tutorial style)      : OK, output shape (2, 3, 4)
+  PF  int 2 (docstring example style)   : OK, output shape (2, 14, 52, 4, 1)
+  OLLA int 2 (docstring example style)  : OK, output shape (2, 4)
+  PF  tuple (2,3)                       : call raised TypeError: can only concatenate tuple (not "list") to tuple
+  OLLA tuple (2,3)                      : __init__ raised TypeError: full(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+  PF  torch.Size x.shape[:2]            : call raised TypeError: can only concatenate tuple (not list) to torch.Size
+  OLLA torch.Size x.shape[:2]           : __init__ raised TypeError: full(): argument 'size' (position 1) must be tuple of ints, but found element of type torch.Size at pos 0
+  PF  empty tuple ()                    : __init__ raised TypeError: ones(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+  OLLA empty tuple ()                   : __init__ raised TypeError: full(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+  PF  np.int64(2)                       : __init__ raised TypeError: object of type 'numpy.int64' has no len()
+  OLLA np.int64(2)                      : OK, output shape (2, 4)
+  PF  0-d tensor torch.tensor(2)        : __init__ raised TypeError: len() of a 0-d tensor
+  OLLA 0-d tensor torch.tensor(2)       : OK, output shape (2, 4)
+
+=== control: batch_size normalized (scalar -> [int], sequence -> list) ===
+patch active: True True
+  PF  list [2,3] (tutorial style)       : OK, output shape (2, 3, 14, 52, 4, 1)
+  OLLA list [2,3] (tutorial style)      : OK, output shape (2, 3, 4)
+  PF  int 2 (docstring example style)   : OK, output shape (2, 14, 52, 4, 1)
+  OLLA int 2 (docstring example style)  : OK, output shape (2, 4)
+  PF  tuple (2,3)                       : OK, output shape (2, 3, 14, 52, 4, 1)
+  OLLA tuple (2,3)                      : OK, output shape (2, 3, 4)
+  PF  torch.Size x.shape[:2]            : OK, output shape (2, 3, 14, 52, 4, 1)
+  OLLA torch.Size x.shape[:2]           : OK, output shape (2, 3, 4)
+  PF  empty tuple ()                    : OK, output shape (14, 52, 4, 1)
+  OLLA empty tuple ()                   : OK, output shape (4,)
+  PF  np.int64(2)                       : OK, output shape (2, 14, 52, 4, 1)
+  OLLA np.int64(2)                      : OK, output shape (2, 4)
+  PF  0-d tensor torch.tensor(2)        : OK, output shape (2, 14, 52, 4, 1)
+  OLLA 0-d tensor torch.tensor(2)       : OK, output shape (2, 4)

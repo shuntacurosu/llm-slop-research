@@ -1,0 +1,28 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+device: cpu
+raw float->int32 cast of [inf,-inf,nan,1e10,3e9]: [-2147483648, -2147483648, -2147483648, -2147483648, -2147483648]
+snr grid len 351 min/max -5.0 29.999999999999872
+get_idx_from_grid([inf,nan,-inf,30,100,-50] dB): [0, 0, 0, 350, 350, 0]
+[orig] get_bler(mcs10,t1,c0,cbs1000, sinr_eff=inf) = [1.0]
+[orig] get_bler(mcs10,t1,c0,cbs1000, sinr_eff=1e+06) = [0.0]
+[orig] get_bler(mcs10,t1,c0,cbs1000, sinr_eff=1000) = [0.0]
+[orig] PHYAbs(mcs=10, sinr_eff=inf) N=1000: mean HARQ ACK=0.000, tbler=1.0000, bler=1.0000, mean decoded bits=0.0
+[orig] PHYAbs(mcs=10, sinr_eff=1e+06) N=1000: mean HARQ ACK=1.000, tbler=0.0000, bler=0.0000, mean decoded bits=672.0
+[orig] ILLA(sinr_eff=inf) -> MCS [3]
+[orig] ILLA(sinr_eff=1000000.0) -> MCS [27]
+[orig] ILLA(sinr_eff=1000.0) -> MCS [27]
+[orig] ILLA(sinr_eff=nan) -> MCS [3]
+EESM(sinr=inf all) -> [[1000.0]] (30 dB clamp = 1000)
+PHYAbs(sinr=inf grid) -> sinr_eff [[1000.0]] bler [[0.0]] harq [[1]]
+PHYAbs(sinr=nan grid) -> sinr_eff [[0.0]] bler [[-1.0]] harq [[-1]]
+patched get_idx_from_grid([inf,nan,-inf,30,100,-50]): [350, 0, 0, 350, 350, 0]
+[patched] get_bler(mcs10,t1,c0,cbs1000, sinr_eff=inf) = [0.0]
+[patched] get_bler(mcs10,t1,c0,cbs1000, sinr_eff=1e+06) = [0.0]
+[patched] get_bler(mcs10,t1,c0,cbs1000, sinr_eff=1000) = [0.0]
+[patched] PHYAbs(mcs=10, sinr_eff=inf) N=1000: mean HARQ ACK=1.000, tbler=0.0000, bler=0.0000, mean decoded bits=672.0
+[patched] PHYAbs(mcs=10, sinr_eff=1e+06) N=1000: mean HARQ ACK=1.000, tbler=0.0000, bler=0.0000, mean decoded bits=672.0
+[patched] ILLA(sinr_eff=inf) -> MCS [27]
+[patched] ILLA(sinr_eff=1000000.0) -> MCS [27]
+[patched] ILLA(sinr_eff=1000.0) -> MCS [27]
+[patched] ILLA(sinr_eff=nan) -> MCS [3]
+patched call count: 19

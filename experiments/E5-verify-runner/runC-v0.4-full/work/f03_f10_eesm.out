@@ -1,0 +1,54 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.effective_sinr D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\effective_sinr.py
+module: sionna.sys.phy_abstraction D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\phy_abstraction.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+--- device=cpu, beta(table1, MCS0)=1.600000023841858
+[F3] flat  20.0 dB, MCS0 t1 -> EESM  20.000 dB   (float64 ref  20.000 dB)
+[F3] flat  22.0 dB, MCS0 t1 -> EESM  22.000 dB   (float64 ref  22.000 dB)
+[F3] flat  22.2 dB, MCS0 t1 -> EESM  22.181 dB   (float64 ref  22.200 dB)
+[F3] flat  22.5 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  22.500 dB)
+[F3] flat  25.0 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  25.000 dB)
+[F3] flat  28.0 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  28.000 dB)
+[F3] flat  29.9 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  29.900 dB)
+   exp(-sinr/beta) float32 @ 22.0 dB: 9.529e-44
+   exp(-sinr/beta) float32 @ 22.1 dB: 9.809e-45
+   exp(-sinr/beta) float32 @ 22.2 dB: 1.401e-45
+   exp(-sinr/beta) float32 @ 22.3 dB: 0.000e+00
+[F3-control] double precision, 25 dB MCS0 -> 25.0000 dB
+--- device=cuda:0, beta(table1, MCS0)=1.600000023841858
+[F3] flat  20.0 dB, MCS0 t1 -> EESM  20.000 dB   (float64 ref  20.000 dB)
+[F3] flat  22.0 dB, MCS0 t1 -> EESM  22.000 dB   (float64 ref  22.000 dB)
+[F3] flat  22.2 dB, MCS0 t1 -> EESM  22.181 dB   (float64 ref  22.200 dB)
+[F3] flat  22.5 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  22.500 dB)
+[F3] flat  25.0 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  25.000 dB)
+[F3] flat  28.0 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  28.000 dB)
+[F3] flat  29.9 dB, MCS0 t1 -> EESM  30.000 dB   (float64 ref  29.900 dB)
+   exp(-sinr/beta) float32 @ 22.0 dB: 9.529e-44
+   exp(-sinr/beta) float32 @ 22.1 dB: 9.809e-45
+   exp(-sinr/beta) float32 @ 22.2 dB: 1.401e-45
+   exp(-sinr/beta) float32 @ 22.3 dB: 0.000e+00
+[F3-control] double precision, 25 dB MCS0 -> 25.0000 dB
+[F3-control] patched logsumexp float32, 22.0 dB MCS0 -> 22.0000 dB
+[F3-control] patched logsumexp float32, 25.0 dB MCS0 -> 25.0000 dB
+[F3-control] patched logsumexp float32, 28.0 dB MCS0 -> 28.0000 dB
+[F3] mixed (one RE @20 dB, rest 25 dB) -> 20.234 dB, ref 20.234
+[F3] betas table1 MCS0..5: [1.6, 1.61, 1.63, 1.65, 1.67, 1.7]
+[F3] (table, MCS, underflow threshold dB) with threshold < 30 dB: [(1, 0, 22.21), (1, 1, 22.24), (1, 2, 22.29), (1, 3, 22.34), (1, 4, 22.4), (1, 5, 22.47), (1, 6, 22.55), (1, 7, 22.62), (1, 8, 22.7), (1, 9, 22.77), (1, 10, 26.16), (1, 11, 26.47), (1, 12, 26.9), (1, 13, 27.3), (1, 14, 27.7), (1, 15, 28.06), (1, 16, 28.3), (2, 0, 22.21), (2, 1, 22.29), (2, 2, 22.4), (2, 3, 22.55), (2, 4, 22.7), (2, 5, 26.47), (2, 6, 26.9), (2, 7, 27.3), (2, 8, 27.7), (2, 9, 28.06), (2, 10, 28.3)]
+[F3] PHYAbstraction MCS0 flat 25 dB: sinr_eff=30.00 dB tbler=inf bler=inf
+[F3] get_bler MCS0 @25dB=inf @30dB=inf
+[F3] OLLA table1: feedback 25.0 dB -> MCS 27, TBLER at true 25 dB = 0.022
+[F3] OLLA table1: feedback 30.0 dB -> MCS 27, TBLER at true 25 dB = 0.022
+[F3] OLLA table2: feedback 25.0 dB -> MCS 27, TBLER at true 25 dB = 0.000
+[F3] OLLA table2: feedback 30.0 dB -> MCS 27, TBLER at true 25 dB = 0.000
+[F10] beta_tensor shape (2, 29) beta[t2, 27..28] = [126.36000061035156, 132.5399932861328, 0.0]
+[F10] eesm(mcs=28, table=2) -> nan
+[F10] eesm(mcs=27, table=2) -> 10.0
+[F10] eesm(mcs=29, table=1) -> ValueError `indices` are out of bounds for `shape`
+[F10] MCSDecoderNR(28, table 2, category 0) raised ValueError Invalid MCS index for the selected table and configuration
+[F10] MCSDecoderNR(28, table 2, category 1) raised ValueError Invalid MCS index for the selected table and configuration
+[F10] PHYAbstraction(MCS28,t2) raised ValueError Invalid MCS index for the selected table and configuration
+[F10] ILLA(sinr=5.0 dB, table 2) -> MCS 5  (num_mcs tiled = 29)
+[F10] ILLA(sinr=15.0 dB, table 2) -> MCS 16  (num_mcs tiled = 29)
+[F10] ILLA(sinr=25.0 dB, table 2) -> MCS 26  (num_mcs tiled = 29)
+[F10] ILLA(sinr=29.0 dB, table 2) -> MCS 26  (num_mcs tiled = 29)

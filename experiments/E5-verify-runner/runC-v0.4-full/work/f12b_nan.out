@@ -1,0 +1,2 @@
+[F12b] min=10 max=20: NaN in ut_loc x/y: 100.0%, z NaN: 0.0%, wraparound_dist NaN: 100.0%
+[F12b] existing checks present: min<=max: True ; r_max2>=r_min2 check present: False

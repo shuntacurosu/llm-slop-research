@@ -1,0 +1,13 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+MCS16: nonzero BLER per CBS: {24: 16, 200: 14, 3000: 12} first 3 BLER per CBS: {24: [1.0, 1.0, 0.99], 200: [1.0, 1.0, 1.0], 3000: [1.0, 1.0, 1.0]}
+[PHYAbstraction(load=t13_tutorial.json)] exception: None
+[PHYAbstraction(load=t13_tutorial.json)] warnings (0):
+[same object: bler_interp_delta setter after new_bler_table] exception: None
+[same object: bler_interp_delta setter after new_bler_table] warnings (0):
+[patch] PHYAbstraction._interpolate_snr: replaced 'except ValueError as e:' -> 'except (ValueError, RuntimeError) as e:'; applied=True
+[PATCHED PHYAbstraction(load=t13_tutorial.json)] exception: None
+[PATCHED PHYAbstraction(load=t13_tutorial.json)] warnings (0):
+PATCHED call MCS[0,16] cat1 tab2 @ [10,20] dB: bler [inf, 0.0] harq [0, 1]

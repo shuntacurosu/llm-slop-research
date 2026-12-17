@@ -1,0 +1,18 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+type(to_list(cbs_doc)[0]) = <class 'numpy.int64'>  isinstance int: False
+type(to_list(snr)[0]) = <class 'numpy.float64'>  isinstance float: True
+1) raised: TypeError keys must be str, int, float, bool or None, not int64
+   file size=283 bytes, valid JSON=JSONDecodeError: Expecting property name enclosed in double quotes: line 9 column 49 (char 283)
+   tail: '             "15": {\n                                          "CBS": {\n                                                '
+2) before append: MCS in file = [10] size 1362
+2) raised: TypeError keys must be str, int, float, bool or None, not int64
+   file size=1374 bytes, valid JSON=JSONDecodeError: Expecting property name enclosed in double quotes: line 29 column 49 (char 1374)
+   tail: '             "15": {\n                                          "CBS": {\n                                                '
+2) reload via PHYAbstraction raised: JSONDecodeError Expecting property name enclosed in double quotes: line 29 column 49 (char 1374)
+2) in-memory bler_table MCS keys after failed call: [10]
+3) control list[int]:
+   file size=1889 bytes, valid JSON=True
+   tail: '                 }\n                              }\n                        }\n                  }\n            }\n      }\n}'
+4) patched to_list called 3 times;
+   file size=1902 bytes, valid JSON=True
+   tail: '                 }\n                              }\n                        }\n                  }\n            }\n      }\n}'

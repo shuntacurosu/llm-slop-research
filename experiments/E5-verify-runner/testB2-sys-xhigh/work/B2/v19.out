@@ -1,0 +1,32 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+DeepUpdateDict({'category': {}}) == {} -> False
+[construct missing.json] exception: None
+[construct missing.json] warnings (1):
+     UserWarning: BLER table file 'D:\Workspace\tmp\slop-verify-20261217-113021-d593\slop-exp\B2\missing.json' does not exist. Skipping...
+   'No BLER table found' in warnings: False
+   bler_table: {'category': {}}  interp shape: (0, 0, 0, 85, 351)
+[call missing.json] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[call missing.json]   isinstance RuntimeError=False ValueError=True
+[call missing.json] warnings (0):
+[construct empty list] exception: None
+[construct empty list] warnings (0):
+   'No BLER table found' in warnings: False
+   bler_table: {'category': {}}  interp shape: (0, 0, 0, 85, 351)
+[call empty list] exception: builtins.ValueError: `indices` are out of bounds for `shape`
+[call empty list]   isinstance RuntimeError=False ValueError=True
+[call empty list] warnings (0):
+[PATCHED construct missing.json] exception: None
+[PATCHED construct missing.json] warnings (2):
+     UserWarning: BLER table file 'D:\Workspace\tmp\slop-verify-20261217-113021-d593\slop-exp\B2\missing.json' does not exist. Skipping...
+     UserWarning: No BLER table found (PATCHED). You can generate them via PHYAbstraction.new_bler_table method.
+   'No BLER table found' in warnings: True
+[PATCHED construct empty list] exception: None
+[PATCHED construct empty list] warnings (1):
+     UserWarning: No BLER table found (PATCHED). You can generate them via PHYAbstraction.new_bler_table method.
+   'No BLER table found' in warnings: True
+[PATCHED construct default] exception: None
+[PATCHED construct default] warnings (0):
+   'No BLER table found' in warnings: False

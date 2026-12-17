@@ -134,13 +134,21 @@ new_findings:
     proof: L2（対照あり）
     severity: 保留（不完全な表が契約内か不明）
   - title: HexGrid で r_max2 < r_min2 になると、指定した距離範囲の外に UT を置く
-    found_by: [e1]
-    proof: L2
-    severity: 未判定
+    found_by: [e1, e5-runC, e5-B2]
+    proof: L3（E5）
+    severity: Important
+    decided_by: user（2026-12-17）
+    note: "契約の範囲内で、物理的にも満たせる設定（min 35・max 40 など）で、最小・最大距離を静かに破る。既定の設定では起きない。NaN になる部分は項目 7（Nit）"
   - title: CBS が 1 個だけの BLER 表を読み込むと QhullError で止まる
-    found_by: [e1, e0]
-    proof: L2（対照あり）
-    severity: 未判定
+    found_by: [e1, e0, e5-runA, e5-runC, e5-B2]
+    proof: L3（E5 の B2）
+    severity: Important
+    decided_by: user（2026-12-17）
+    note: "内部のエラー（QhullError）で止まり、原因（CBS が 1 つ）がエラーから分からない。検証役の判定は Nit（試験 A・全件の試験）と Important（B2）に割れた。例外停止の重要度の境目を決める規則は、例が集まるまで保留"
+  - title: center_loc_type='euclid' の HexGrid で cell_radius や isd を変えると、グリッド全体が動く
+    found_by: [e5-B2]
+    proof: L3（検証役 1 本だけ）
+    severity: 未判定（手順 2 の候補。直すときに再現して確かめる）
 e0_addenda_self_assessment:
   - addendum: np.int64 を batch_size に渡すと PFSchedulerSUMIMO が落ちる（#13）
     verdict: "事実。nit。重要度を書かずに問題の数に数えた、軽い過剰報告"

@@ -1,0 +1,13 @@
+### two_calls
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+root handlers: [<FileHandler D:\Workspace\tmp\slop-verify-20261217-113021-d593\slop-exp\B1\exp22\two_calls_a.log (NOTSET)>] root level: INFO
+   a.log: exists, lines=43, has MCS=10 run: True, has MCS=11 run: True, has foreign msg: True
+   b.log: NOT CREATED
+### preconfigured
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+   a.log: NOT CREATED
+### control_force
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+patched basicConfig called 2 times
+   a.log: exists, lines=21, has MCS=10 run: True, has MCS=11 run: False, has foreign msg: False
+   b.log: exists, lines=21, has MCS=10 run: False, has MCS=11 run: True, has foreign msg: False

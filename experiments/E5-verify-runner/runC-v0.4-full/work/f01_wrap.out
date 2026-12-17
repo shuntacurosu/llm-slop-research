@@ -1,0 +1,46 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+
+=== num_rings=1: 7 sites
+[F1] sites are on lattice a1=(1,0), a2=(1/2,sqrt3/2)*isd; max hex distance from origin: 1
+[F1] wrap vector [1.7321 2.    ] -> lattice coords [0.5774 2.3094] integer? False |w|^2/isd^2=7.000
+[F1] wrap vector [ 2.5981 -0.5   ] -> lattice coords [ 2.8868 -0.5774] integer? False |w|^2/isd^2=7.000
+[F1] wrap vector [ 0.866 -2.5  ] -> lattice coords [ 2.3094 -2.8868] integer? False |w|^2/isd^2=7.000
+[F1] wrap vector [-1.7321 -2.    ] -> lattice coords [-0.5774 -2.3094] integer? False |w|^2/isd^2=7.000
+[F1] wrap vector [-2.5981  0.5   ] -> lattice coords [-2.8868  0.5774] integer? False |w|^2/isd^2=7.000
+[F1] wrap vector [-0.866  2.5  ] -> lattice coords [-2.3094  2.8868] integer? False |w|^2/isd^2=7.000
+[F1] code vectors: uncovered ring-neighbour lattice points = 12 of 19
+[F1] proposed fix (swap rotation): uncovered = 0 of 19
+[F1] canonical lattice tiling vectors [(2, 1), (-1, 3), (-3, 2), (-2, -1), (1, -3), (3, -2)] : uncovered = 0 of 19
+[F1] proposed-fix vectors equal canonical set (as sets)? True
+[F1] canonical: max multiplicity of a lattice point among 7 clusters: 1
+
+=== num_rings=2: 19 sites
+[F1] sites are on lattice a1=(1,0), a2=(1/2,sqrt3/2)*isd; max hex distance from origin: 2
+[F1] wrap vector [-4.3301  0.5   ] -> lattice coords [-4.6188  0.5774] integer? False |w|^2/isd^2=19.000
+[F1] wrap vector [-1.7321  4.    ] -> lattice coords [-4.0415  4.6188] integer? False |w|^2/isd^2=19.000
+[F1] wrap vector [2.5981 3.5   ] -> lattice coords [0.5774 4.0415] integer? False |w|^2/isd^2=19.000
+[F1] wrap vector [ 4.3301 -0.5   ] -> lattice coords [ 4.6188 -0.5774] integer? False |w|^2/isd^2=19.000
+[F1] wrap vector [ 1.7321 -4.    ] -> lattice coords [ 4.0415 -4.6188] integer? False |w|^2/isd^2=19.000
+[F1] wrap vector [-2.5981 -3.5   ] -> lattice coords [-0.5774 -4.0415] integer? False |w|^2/isd^2=19.000
+[F1] code vectors: uncovered ring-neighbour lattice points = 18 of 37
+[F1] proposed fix (swap rotation): uncovered = 0 of 37
+[F1] canonical lattice tiling vectors [(3, 2), (-2, 5), (-5, 3), (-3, -2), (2, -5), (5, -3)] : uncovered = 0 of 37
+[F1] proposed-fix vectors equal canonical set (as sets)? True
+[F1] canonical: max multiplicity of a lattice point among 7 clusters: 1
+[F1-api] umi num_rings=1 code: links with wrap distance != exact torus distance: 42.79% (3774/8820); max |error|=191.4 m; virtual sites not at a periodic site image: 39.80%; UTs with >=1 wrong link: 93.5%
+[F1-api] umi num_rings=1 patched: links with wrap distance != exact torus distance: 0.00% (0/8820); max |error|=0.0 m; virtual sites not at a periodic site image: 0.00%; UTs with >=1 wrong link: 0.0%
+[F1-api] umi num_rings=1 SIR proxy percentiles [5, 50, 95] code=[-2.84  4.6  20.27] patched=[-1.43  4.76 20.47]; UTs with |dSIR|>0.1 dB: 56.2%, max |dSIR|=10.39 dB
+[F1-api] umi num_rings=2 code: links with wrap distance != exact torus distance: 43.94% (28552/64980); max |error|=411.6 m; virtual sites not at a periodic site image: 41.41%; UTs with >=1 wrong link: 99.2%
+[F1-api] umi num_rings=2 patched: links with wrap distance != exact torus distance: 0.00% (0/64980); max |error|=0.0 m; virtual sites not at a periodic site image: 0.00%; UTs with >=1 wrong link: 0.0%
+[F1-api] umi num_rings=2 SIR proxy percentiles [5, 50, 95] code=[-4.3   4.07 18.63] patched=[-1.93  4.6  19.35]; UTs with |dSIR|>0.1 dB: 56.5%, max |dSIR|=21.38 dB
+[F1-api] uma num_rings=1 code: links with wrap distance != exact torus distance: 42.69% (3765/8820); max |error|=478.6 m; virtual sites not at a periodic site image: 39.72%; UTs with >=1 wrong link: 93.7%
+[F1-api] uma num_rings=1 patched: links with wrap distance != exact torus distance: 0.00% (0/8820); max |error|=0.0 m; virtual sites not at a periodic site image: 0.00%; UTs with >=1 wrong link: 0.0%
+[F1-api] uma num_rings=1 SIR proxy percentiles [5, 50, 95] code=[-2.79  5.71 24.33] patched=[-1.08  6.01 24.73]; UTs with |dSIR|>0.1 dB: 57.9%, max |dSIR|=11.86 dB
+[F1-api] uma num_rings=2 code: links with wrap distance != exact torus distance: 43.91% (28532/64980); max |error|=1029.0 m; virtual sites not at a periodic site image: 41.41%; UTs with >=1 wrong link: 99.2%
+[F1-api] uma num_rings=2 patched: links with wrap distance != exact torus distance: 0.00% (0/64980); max |error|=0.0 m; virtual sites not at a periodic site image: 0.00%; UTs with >=1 wrong link: 0.0%
+[F1-api] uma num_rings=2 SIR proxy percentiles [5, 50, 95] code=[-4.36  5.56 22.75] patched=[-1.44  6.07 23.49]; UTs with |dSIR|>0.1 dB: 57.3%, max |dSIR|=23.96 dB

@@ -1,0 +1,32 @@
+sionna from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\__init__.py
+OLLA from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\link_adaptation.py
+__init__ signature: (self, phy_abstraction: sionna.sys.phy_abstraction.PHYAbstraction, num_ut: int, bler_target: float = 0.1, delta_up: float = 1.0, batch_size: Union[int, list, NoneType] = None, sinr_eff_init: float = 1.0, sinr_eff_init_fill: float = 1.0, offset_min: float = -20.0, offset_max: float = 20.0, precision: Optional[Literal['single', 'double']] = None, device: Optional[str] = None) -> None
+reset    signature: (self, sinr_eff_init: float = 1.0, sinr_eff_init_fill: float = 0.1) -> None
+
+--- original code ---
+fresh, defaults                     : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+reset() (E2E tutorial path)         : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+fresh, sinr_eff_init=0              : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+reset(sinr_eff_init=0.)             : sinr_eff_db_last [-10.0, -10.0, -10.0, -10.0] MCS [3, 3, 3, 3]
+fresh, sinr_eff_init=[0,2,0,4]      : sinr_eff_db_last [0.0, 3.01, 0.0, 6.021] MCS [5, 10, 5, 12]
+reset(sinr_eff_init=[0,2,0,4])      : sinr_eff_db_last [-10.0, 3.01, -10.0, 6.021] MCS [3, 10, 3, 12]
+reset(sinr_eff_init_fill=0)         : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+reset(init=0, fill=0)               : sinr_eff_db_last [-inf, -inf, -inf, -inf] MCS [3, 3, 3, 3]
+   next slot, sinr_eff=None         : MCS [3, 3, 3, 3]
+   next slot, sinr_eff=10 (10 dB)   : MCS [17, 17, 17, 17] sinr_eff_db_last [10.0, 10.0, 10.0, 10.0]
+ctor(sinr_eff_init_fill=0)          : raised ValueError 'sinr_eff_init_fill' must be positive
+fresh, init=0, fill=0.1 (reference) : sinr_eff_db_last [-10.0, -10.0, -10.0, -10.0] MCS [3, 3, 3, 3]
+
+patch active: True (self, sinr_eff_init=1.0, sinr_eff_init_fill=1.0)
+
+--- control: reset default fill=1.0 + positivity check ---
+fresh, defaults                     : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+reset() (E2E tutorial path)         : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+fresh, sinr_eff_init=0              : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+reset(sinr_eff_init=0.)             : sinr_eff_db_last [0.0, 0.0, 0.0, 0.0] MCS [5, 5, 5, 5]
+fresh, sinr_eff_init=[0,2,0,4]      : sinr_eff_db_last [0.0, 3.01, 0.0, 6.021] MCS [5, 10, 5, 12]
+reset(sinr_eff_init=[0,2,0,4])      : sinr_eff_db_last [0.0, 3.01, 0.0, 6.021] MCS [5, 10, 5, 12]
+reset(sinr_eff_init_fill=0)         : raised ValueError PATCHED: 'sinr_eff_init_fill' must be positive
+reset(init=0, fill=0)               : raised ValueError PATCHED: 'sinr_eff_init_fill' must be positive
+ctor(sinr_eff_init_fill=0)          : raised ValueError 'sinr_eff_init_fill' must be positive
+fresh, init=0, fill=0.1 (reference) : sinr_eff_db_last [-10.0, -10.0, -10.0, -10.0] MCS [3, 3, 3, 3]

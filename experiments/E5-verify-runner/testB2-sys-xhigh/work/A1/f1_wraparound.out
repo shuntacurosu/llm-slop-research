@@ -1,0 +1,38 @@
+topology imported from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+device: cpu dtype: torch.float32
+
+=== A. are wrap vectors on the site lattice? (isd=1) ===
+num_rings=1 orig: coeffs (a1,a2) = [(0.0, 0.0), (0.577, 2.309), (2.887, -0.577), (2.309, -2.887), (-0.577, -2.309), (-2.887, 0.577), (-2.309, 2.887)] max |coef-round| = 0.423
+num_rings=1 fixed: coeffs (a1,a2) = [(-0.0, 0.0), (-3.0, 2.0), (-1.0, 3.0), (2.0, 1.0), (3.0, -2.0), (1.0, -3.0), (-2.0, -1.0)] max |coef-round| = 0.000
+num_rings=2 orig: coeffs (a1,a2) = [(-0.0, 0.0), (-4.619, 0.577), (-4.041, 4.619), (0.577, 4.041), (4.619, -0.577), (4.041, -4.619), (-0.577, -4.041)] max |coef-round| = 0.423
+num_rings=2 fixed: coeffs (a1,a2) = [(0.0, 0.0), (-2.0, 5.0), (3.0, 2.0), (5.0, -3.0), (2.0, -5.0), (-3.0, -2.0), (-5.0, 3.0)] max |coef-round| = 0.000
+cluster[0] unrotated (R units): [0.8660254 7.5      ] coeffs (a1,a2): (np.float64(-2.0000000000000004), np.float64(5.000000000000001))
+cluster[0] rotated   (R units): [-7.5        0.8660254] coeffs (a1,a2): (np.float64(-4.618802153517007), np.float64(0.5773502691896258))
+
+=== B. do the candidate supercell lattices tile the patch? (min,max cover count) ===
+num_rings=1: chirality A (2, 1): (1, 1), chirality B (1, 2): (1, 1)
+  fixed vectors coeffs: [(-3, 2), (-2, -1), (-1, 3), (1, -3), (2, 1), (3, -2)]; rotations of A: [(-3, 2), (-2, -1), (-1, 3), (1, -3), (2, 1), (3, -2)]; of B: [(-3, 1), (-2, 3), (-1, -2), (1, 2), (2, -3), (3, -1)]
+num_rings=2: chirality A (3, 2): (1, 1), chirality B (2, 3): (1, 1)
+  fixed vectors coeffs: [(-5, 3), (-3, -2), (-2, 5), (2, -5), (3, 2), (5, -3)]; rotations of A: [(-5, 3), (-3, -2), (-2, 5), (2, -5), (3, 2), (5, -3)]; of B: [(-5, 2), (-3, 5), (-2, -3), (2, 3), (3, -5), (5, -2)]
+
+=== C. gen_tr38901_multicell_topology('umi', num_rings=1, isd=200.0) ===
+same UT drop with same seed (orig vs patched): True
+wrap fn restored: True
+patch effective (bs_virtual_loc differs): True
+[orig] fraction of (UT,site) virtual BS NOT on site lattice: 0.3957
+[fixed] fraction of (UT,site) virtual BS NOT on site lattice: 0.0000
+[orig vs truth-A] wrong (UT,site) links: 2507/5880 (0.426); UTs with >=1 wrong link: 0.939; 2D-distance error: max 192.7 m, mean|err| over wrong links 57.2 m; code dist shorter than true nearest image (impossible for a true image): 1250
+[fixed vs truth-A] wrong (UT,site) links: 0/5880 (0.000); UTs with >=1 wrong link: 0.000; 2D-distance error: max 0.0 m, mean|err| over wrong links 0.0 m; code dist shorter than true nearest image (impossible for a true image): 0
+[orig vs truth-B] wrong (UT,site) links: 2401/5880 (0.408); UTs with >=1 wrong link: 0.939; 2D-distance error: max 71.9 m, mean|err| over wrong links 28.5 m; code dist shorter than true nearest image (impossible for a true image): 1177
+[fixed vs truth-B] wrong (UT,site) links: 2470/5880 (0.420); UTs with >=1 wrong link: 0.930; 2D-distance error: max 161.9 m, mean|err| over wrong links 52.1 m; code dist shorter than true nearest image (impossible for a true image): 1250
+
+=== C. gen_tr38901_multicell_topology('umi', num_rings=2, isd=200.0) ===
+same UT drop with same seed (orig vs patched): True
+wrap fn restored: True
+patch effective (bs_virtual_loc differs): True
+[orig] fraction of (UT,site) virtual BS NOT on site lattice: 0.4122
+[fixed] fraction of (UT,site) virtual BS NOT on site lattice: 0.0000
+[orig vs truth-A] wrong (UT,site) links: 18996/43320 (0.439); UTs with >=1 wrong link: 0.993; 2D-distance error: max 414.8 m, mean|err| over wrong links 101.0 m; code dist shorter than true nearest image (impossible for a true image): 9416
+[fixed vs truth-A] wrong (UT,site) links: 0/43320 (0.000); UTs with >=1 wrong link: 0.000; 2D-distance error: max 0.0 m, mean|err| over wrong links 0.0 m; code dist shorter than true nearest image (impossible for a true image): 0
+[orig vs truth-B] wrong (UT,site) links: 18754/43320 (0.433); UTs with >=1 wrong link: 0.993; 2D-distance error: max 255.1 m, mean|err| over wrong links 81.6 m; code dist shorter than true nearest image (impossible for a true image): 9390
+[fixed vs truth-B] wrong (UT,site) links: 18450/43320 (0.426); UTs with >=1 wrong link: 0.976; 2D-distance error: max 190.9 m, mean|err| over wrong links 67.8 m; code dist shorter than true nearest image (impossible for a true image): 9197

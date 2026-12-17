@@ -1,0 +1,30 @@
+topology imported from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py | convert_hex_coord from sionna.sys.topology
+default dtype: torch.float32 device: cpu
+
+[example] radius=0.7 offset (1,3): euclid=[1.0499999523162842, 4.243524074554443], col_f=1.000000000, row_f=2.999999762
+[example] euclid2offset -> [1, 2]
+[example] euclid2axial -> [1, 2] | expected axial [1, 3]
+[example] Hexagon(coord_type='euclid'): coord_offset [1, 2] coord_euclid [1.0499999523162842, 3.0310888290405273] (input [1.0499999523162842, 4.243524074554443] )
+[example] HexGrid(center_loc_type='euclid', center_loc=euclid(1,3)): cell_loc[0] = [1.0499999523162842, 3.0310888290405273]  (requested [1.0499999523162842, 4.243524074554443] )
+
+[sweep] float32, offsets col,row in [-6,6]
+  reported-like small radii [0.3,0.7,1.1,1.7,2.3,3.1]: failures 118/1014
+  isd-derived R=isd/sqrt3 for isd in [200,500,5000,20,50,100]: failures 0/1014
+  integer radii [1,2,5,10,25,100]: failures 36/1014
+  radius=0.7000 single: failures 6/169; examples in [[-5, 3], [-3, 3], [-1, 3]] -> out [[-5, 2], [-3, 2], [-1, 2]]
+  radius=0.7000 double: failures 0/169; examples in [] -> out []
+  radius=115.4701 single: failures 0/169; examples in [] -> out []
+  radius=115.4701 double: failures 52/169; examples in [[-6, -6], [-6, -5], [-6, -4]] -> out [[-5, -6], [-5, -5], [-5, -4]]
+  radius=288.6751 single: failures 0/169; examples in [] -> out []
+  radius=288.6751 double: failures 0/169; examples in [] -> out []
+  200 random radii U(0.1,300.1) seed 0 float32: failures 3175/33800 = 0.0939
+
+[control] patched euclid2offset (round):
+  example -> [1, 3]
+  Hexagon coord_offset [1, 3]
+  HexGrid cell_loc[0] [1.0499999523162842, 4.243524074554443]
+  reported-like small radii [0.3,0.7,1.1,1.7,2.3,3.1]: failures 0/1014
+  isd-derived R=isd/sqrt3 for isd in [200,500,5000,20,50,100]: failures 0/1014
+  integer radii [1,2,5,10,25,100]: failures 0/1014
+  200 random radii: failures 0/33800
+  patched function was called 221 times

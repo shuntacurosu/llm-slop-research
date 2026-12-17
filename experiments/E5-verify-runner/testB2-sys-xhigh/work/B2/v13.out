@@ -1,0 +1,57 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+QhullError MRO: ['QhullError', 'RuntimeError', 'Exception', 'BaseException', 'object']
+[construct empty (generator object)] exception: None
+[construct empty (generator object)] warnings (1):
+     UserWarning: BLER table file '' does not exist. Skipping...
+[new_bler_table cb_sizes=[1024]] exception: None
+[new_bler_table cb_sizes=[1024]] warnings (0):
+t13.json content: {"category":{"0":{"index":{"1":{"MCS":{"10":{"CBS":{"1024":{"BLER":[1.0,0.0,0.0,0.0,0.0]}},"SNR_db":[0,5,10,15,20]}}}}}}}
+[PHYAbstraction(load=t13.json)] exception: scipy.spatial._qhull.QhullError: QH6154 Qhull precision error: Initial simplex is flat (facet 1 is coplanar with the interior point)
+[PHYAbstraction(load=t13.json)]   isinstance RuntimeError=True ValueError=False
+[PHYAbstraction(load=t13.json)] warnings (1):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+[new_bler_table cb_sizes=1024 (scalar)] exception: None
+[new_bler_table cb_sizes=1024 (scalar)] warnings (0):
+[PHYAbstraction(load=t13b.json)] exception: scipy.spatial._qhull.QhullError: QH6154 Qhull precision error: Initial simplex is flat (facet 1 is coplanar with the interior point)
+[PHYAbstraction(load=t13b.json)]   isinstance RuntimeError=True ValueError=False
+[PHYAbstraction(load=t13b.json)] warnings (1):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+[PHYAbstraction(defaults + t13.json)] exception: scipy.spatial._qhull.QhullError: QH6154 Qhull precision error: Initial simplex is flat (facet 1 is coplanar with the interior point)
+[PHYAbstraction(defaults + t13.json)]   isinstance RuntimeError=True ValueError=False
+[PHYAbstraction(defaults + t13.json)] warnings (1):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+[phy0.bler_interp_delta = 0.01 after new_bler_table] exception: scipy.spatial._qhull.QhullError: QH6154 Qhull precision error: Initial simplex is flat (facet 1 is coplanar with the interior point)
+[phy0.bler_interp_delta = 0.01 after new_bler_table]   isinstance RuntimeError=True ValueError=False
+[phy0.bler_interp_delta = 0.01 after new_bler_table] warnings (0):
+[construct empty (generator 2)] exception: None
+[construct empty (generator 2)] warnings (1):
+     UserWarning: BLER table file '' does not exist. Skipping...
+[new_bler_table high SNR [20,25], CBS [100,200]] exception: None
+[new_bler_table high SNR [20,25], CBS [100,200]] warnings (0):
+t13e BLERs: {100: [0.0, 0.0], 200: [0.0, 0.0]}
+[PHYAbstraction(load=t13e.json)] exception: scipy.spatial._qhull.QhullError: QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordinate    0
+[PHYAbstraction(load=t13e.json)]   isinstance RuntimeError=True ValueError=False
+[PHYAbstraction(load=t13e.json)] warnings (0):
+[patch] PHYAbstraction._interpolate_snr: replaced 'except ValueError as e:' -> 'except (ValueError, RuntimeError) as e:'; applied=True
+[PATCHED PHYAbstraction(load=t13)] exception: None
+[PATCHED PHYAbstraction(load=t13)] warnings (2):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+     RuntimeWarning: BLER-to-SINR interpolation failed for category 0, index 1, MCS 10.
+   call mcs10 cat0 tab1 sinr=20dB: harq=[0] bler=[inf]  snr_table finite frac(cat0,tab1,mcs10)= 0.0
+[PATCHED PHYAbstraction(load=t13b)] exception: None
+[PATCHED PHYAbstraction(load=t13b)] warnings (2):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+     RuntimeWarning: BLER-to-SINR interpolation failed for category 0, index 1, MCS 10.
+   call mcs10 cat0 tab1 sinr=20dB: harq=[0] bler=[inf]  snr_table finite frac(cat0,tab1,mcs10)= 0.0
+[PATCHED PHYAbstraction(load=defaults+t13)] exception: None
+[PATCHED PHYAbstraction(load=defaults+t13)] warnings (2):
+     RuntimeWarning: SINR-to-BLER interpolation failed for category 0, index 1, MCS 10.
+     RuntimeWarning: BLER-to-SINR interpolation failed for category 0, index 1, MCS 10.
+   call mcs10 cat0 tab1 sinr=20dB: harq=[0] bler=[inf]  snr_table finite frac(cat0,tab1,mcs10)= 0.0
+[PATCHED PHYAbstraction(load=t13e)] exception: None
+[PATCHED PHYAbstraction(load=t13e)] warnings (1):
+     RuntimeWarning: BLER-to-SINR interpolation failed for category 0, index 1, MCS 10.
+   call mcs10 cat0 tab1 sinr=20dB: harq=[1] bler=[0.0]  snr_table finite frac(cat0,tab1,mcs10)= 0.0

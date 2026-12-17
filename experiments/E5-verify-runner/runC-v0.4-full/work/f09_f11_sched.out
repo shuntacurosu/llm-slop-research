@@ -1,0 +1,19 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.scheduling D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\scheduling.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F9] batch_size=(2,): TypeError: can only concatenate tuple (not "list") to tuple
+[F9] batch_size=torch.Size([2]): TypeError: can only concatenate tuple (not list) to torch.Size
+[F9] batch_size=(): TypeError: ones(): argument 'size' (position 1) must be tuple of ints, but found element of type tupl
+[F9] batch_size=[2]: OK out shape (2, 2, 4, 3, 1)
+[F9] batch_size=2: OK out shape (2, 2, 4, 3, 1)
+[F9] batch_size=None: OK out shape (2, 4, 3, 1)
+[F9] OLLA batch_size=(2, 3): TypeError: full(): argument 'size' (position 1) must be tuple of ints, but found element of type tupl
+[F9] OLLA batch_size=[2, 3]: OK internal _batch_size=[2, 3] out (2, 3, 4)
+[F11] cpu single: after 6000 slots, UT0 rate_achieved_past=3.503e-44, first exactly-0 slot=None, first NaN metric slot=None, slots where UT0 got any RE=0
+[F11] cpu double: after 40000 slots, UT0 rate_achieved_past=1.186e-322, first exactly-0 slot=None, first NaN metric slot=None, slots where UT0 got any RE=0
+[F11] cuda:0 single: after 6000 slots, UT0 rate_achieved_past=3.503e-44, first exactly-0 slot=None, first NaN metric slot=None, slots where UT0 got any RE=0
+[F11] cuda:0 double: after 40000 slots, UT0 rate_achieved_past=1.186e-322, first exactly-0 slot=None, first NaN metric slot=None, slots where UT0 got any RE=0
+[F11-control] forced past rate [0,1,1] (beta*0 + 0 = 0): pf_metric UT0 = nan UT0 scheduled on 8 of 8 REs
+[F11] float32 fixed point of x<-0.98*x from 1.0: 3.5032461608120427e-44 = 25.0 x 2^-149;  flush_denormal set? torch.float32
+[F11] with torch.set_flush_denormal(True): 0.0

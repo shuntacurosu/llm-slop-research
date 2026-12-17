@@ -1,0 +1,67 @@
+{
+  "runId": "20261217-113021-d593",
+  "startedAt": "2026-12-17T11:30:21.328Z",
+  "repo": "D:/Workspace/tmp/slop-b2/repo",
+  "worktree": "D:/Workspace/tmp/slop-verify-20261217-113021-d593",
+  "out": "D:/Workspace/tmp/slop-verify-runs/20261217-113021-d593",
+  "args": {
+    "rev": "HEAD",
+    "profile": "sionna",
+    "budget": "40",
+    "model": "opus",
+    "effort": "xhigh",
+    "venv": "auto",
+    "snapshot": true,
+    "repo": ".",
+    "findings": "-",
+    "out": "D:/Workspace/tmp/slop-verify-runs/20261217-113021-d593",
+    "run-id": "20261217-113021-d593",
+    "scope": "直前の /code-review が見た範囲（このコミットは、レビュー終了時の作業ツリーを写したもの）",
+    "policy": "D:/Workspace/llm-slop-research/policies/REVIEW-v0.4.md"
+  },
+  "status": "invalid",
+  "checks": {
+    "claudeJson": "unreadable: Unexpected end of JSON input",
+    "head": true,
+    "changedOutsideOutdir": [],
+    "verdictProblems": [],
+    "missingIds": []
+  },
+  "baseCommit": "e1a72816bfef90e5b9e9f3cf57dd7596ea9bbf14",
+  "commit": "e0e5030c9bff2d0a1f6ea73adb020b2336621338",
+  "snapshot": true,
+  "python": {
+    "venv": "reuse",
+    "python": "D:/Workspace/sionna-dev/sionna/.venv/Scripts/python.exe",
+    "pythonpath": "D:/Workspace/tmp/slop-verify-20261217-113021-d593/src",
+    "lockDiff": "",
+    "fallback": true,
+    "warning": "no .venv in D:/Workspace/tmp/slop-b2/repo; used the fallback interpreter, whose packages were not checked against this lock file"
+  },
+  "policyPath": "D:/Workspace/llm-slop-research/policies/REVIEW-v0.4.md",
+  "policy": "検証基準 v0.4",
+  "wrapper": "検証の外枠 v0.3（slop-verify、claude -p 用）",
+  "claudeArgs": [
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "xhigh",
+    "--permission-mode",
+    "auto",
+    "--output-format",
+    "json",
+    "--max-budget-usd",
+    "40"
+  ],
+  "claudeExit": 1,
+  "summary": {
+    "Important": 9,
+    "Important-env": 0,
+    "Nit": 18,
+    "new": 3
+  },
+  "durationMin": 38.6,
+  "finishedAt": "2026-12-17T12:08:54.884Z",
+  "keptWorktree": "D:/Workspace/tmp/slop-verify-20261217-113021-d593"
+}

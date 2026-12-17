@@ -1,0 +1,10 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+direct MyTBNR()(4,0.5,4800): (tensor(24, dtype=torch.int32), tensor(1, dtype=torch.int32))
+[TransportBlockNR (reference)] num_decoded_bits=[4352, 4352] tbler=[0.0, 0.0] bler=[0.0, 0.0]
+[MyTBNR(TransportBlockNR subclass, call->cbs24,ncb1)] num_decoded_bits=[4352, 4352] tbler=[0.0, 0.0] bler=[0.0, 0.0]
+MyTBNR.call invoked by PHYAbstraction? {'MyTBNR': 1, 'MyTBBase': 0}
+[MyTBBase(TransportBlock subclass, call->cbs24,ncb1)] num_decoded_bits=[24, 24] tbler=[0.1176, 0.1176] bler=[0.1176, 0.1176]
+calls: {'MyTBNR': 1, 'MyTBBase': 1}
+[PATCHED MyTBNR] num_decoded_bits=[24, 24] tbler=[0.1176, 0.1176] bler=[0.1176, 0.1176]
+patch applied: 1 MyTBNR.call invoked: 1
+[PATCHED TransportBlockNR (unchanged path)] num_decoded_bits=[4352, 4352] tbler=[0.0, 0.0] bler=[0.0, 0.0]

@@ -1,0 +1,18 @@
+sionna.sys.topology from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+dz_min 2.5 dz_max 23.5 r_min2 1218.75 r_max2 1047.75 sqrt 34.910600109422354 32.36896661927903
+threshold max for violation (UMa defaults, heights 1.5-22.5): 42.08325082500163
+[A HexGrid min35 max40 h1.5-22.5] N=42000 d2D range=(32.369,34.910) d3D range=(32.484,42.060)
+   frac 2D<min=1.0000  frac 3D<min=0.3146  frac 3D>max=0.0907  frac 3D outside [min,max]=0.4052  NaN=0.0000
+[A-ctrl max45] N=42000 d2D range=(34.911,38.376) d3D range=(35.005,44.982)
+   frac 2D<min=0.0248  frac 3D<min=0.0000  frac 3D>max=0.0000  frac 3D outside [min,max]=0.0000  NaN=0.0000
+per-height feasible annulus exists for all heights: True  min width 5.011198447255929
+[B gen_hexgrid_topology uma max40 maxh22.5] N=21000 d2D range=(32.369,34.910) d3D range=(32.486,42.043)
+   frac 2D<min=1.0000  frac 3D<min=0.3165  frac 3D>max=0.0928  frac 3D outside [min,max]=0.4093  NaN=0.0000
+[B-ctrl uma max40 default heights] N=21000 d2D range=(25.937,32.369) d3D range=(35.000,40.000)
+   frac 2D<min=1.0000  frac 3D<min=0.0000  frac 3D>max=0.0000  frac 3D outside [min,max]=0.0000  NaN=0.0000
+[C patched] raised: PATCHED: r_max2 < r_min2 (infeasible min/max for height range)
+[C patched] feasible max45 still works, shape (10, 7, 3, 10, 3)
+[D HexGrid min10 max20 h1.5-22.5] NaN frac x,y: 1.0  z: 0.0  wraparound_dist NaN: 1.0
+[D boundary max=23.5] NaN frac x,y: 0.0
+[D default-like heights 1.5, max=23.4] NaN frac x,y: 1.0
+[D gen_hexgrid_topology uma min10 max20] ut_loc NaN frac: 0.6666666865348816  bs_virtual_loc NaN frac: 0.0

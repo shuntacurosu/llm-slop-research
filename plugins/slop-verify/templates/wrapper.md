@@ -1,4 +1,4 @@
-# 検証の外枠 v0.3（slop-verify、claude -p 用）
+# 検証の外枠 v0.4（slop-verify、claude -p 用）
 
 この外枠と、下の「検証基準」を合わせて 1 つの指示とする。
 
@@ -26,6 +26,8 @@
 - 追跡されているファイル（src/ など）は変更しない。パッチや差し替えは、スクリプトの中（monkeypatch など）か {{OUTDIR}}/ の下のコピーで行う。
 {{PROFILE_RULES}}
 - パッケージを追加で入れない（pip install、uv add、uv sync をしない）。足りないものがあれば、実行できない理由（実行環境）として書く。
+- サブエージェントを使うときは、バックグラウンド（run_in_background）にしない。並行に使うときは、1 つのメッセージで複数を前景で呼ぶ。
+  （バックグラウンドのサブエージェントを使うと、最終の答えを書いた後もこのセッションが終わらないことがある。）
 - 乱数を使う実験は seed を固定する。モンテカルロで比べるときは、試行回数とばらつき（標準誤差など）を書き、差がばらつきより大きいことを示す。
 
 ## 作業環境
@@ -46,9 +48,10 @@
 - {{OUTDIR}}/verdicts.json に、次の形の JSON 配列を書く。
   対象の指摘すべてについて 1 件ずつ書く。確かめている途中で見つけた別の問題は、id を {{NEXT_ID}} から振り、`"origin": "new"` として加える。
   ```
-  [{"id": 番号, "origin": "review|new", "location": "file:line", "event": "reproduced|not_reproduced|unproven", "harm": "yes|conditional|none|unproven", "proof": "L0|L1|L2|L3", "env_blocked": true|false, "severity": "Important|Important-env|Nit", "reported_severity": "important|nit|pre_existing|null", "note": "根拠を一行で"}]
+  [{"id": 番号, "origin": "review|new", "location": "file:line", "event": "reproduced|not_reproduced|unproven", "harm": "yes|conditional|none|unproven", "proof": "L0|L1|L2|L3", "env_blocked": true|false, "contract_unknown": true|false, "severity": "Important|Important-env|Nit", "reported_severity": "important|nit|pre_existing|null", "note": "根拠を一行で"}]
   ```
   - `env_blocked`: 実行環境の理由（GPU・OS・外部依存・長時間の実行など）で L3 まで確かめられなかったときに true。
+  - `contract_unknown`: 正当な使い方かどうかを契約（docstring など）から判断できず、重要度が契約次第で変わるときに true（検証基準の「契約不明」）。
   - `severity` の `Important-env` は、検証基準の「Important（実害未証明・実行環境）」。
   - `reported_severity`: レビューが付けた重要度。新しい問題は null。
 - 最後の返答には、verdicts.json と同じ内容だけを書く。

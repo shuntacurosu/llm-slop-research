@@ -1,0 +1,39 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F8] single radius=1.0000: round-trip failures 12/169; examples [((-5, 1), (-5, 0)), ((-5, 2), (-5, 1)), ((-3, 1), (-3, 0)), ((-3, 2), (-3, 1))]
+[F8] single radius=0.1000: round-trip failures 12/169; examples [((-5, 3), (-5, 2)), ((-5, 5), (-5, 4)), ((-3, 3), (-3, 2)), ((-3, 5), (-3, 4))]
+[F8] single radius=10.0000: round-trip failures 6/169; examples [((-5, 3), (-5, 2)), ((-3, 3), (-3, 2)), ((-1, 3), (-1, 2)), ((1, 3), (1, 2))]
+[F8] single radius=115.4701: round-trip failures 0/169; examples []
+[F8] single radius=288.6751: round-trip failures 0/169; examples []
+[F8] double radius=1.0000: round-trip failures 0/169; examples []
+[F8] double radius=0.1000: round-trip failures 0/169; examples []
+[F8] double radius=10.0000: round-trip failures 6/169; examples [((-5, -3), (-5, -2)), ((-3, -3), (-3, -2)), ((-1, -3), (-1, -2)), ((1, -3), (1, -2))]
+[F8] double radius=115.4701: round-trip failures 52/169; examples [((-6, -6), (-5, -6)), ((-6, -5), (-5, -5)), ((-6, -4), (-5, -4)), ((-6, -3), (-5, -3))]
+[F8] double radius=288.6751: round-trip failures 0/169; examples []
+[F8] offset (1,1) -> euclid [1.5, 2.598076105117798] ; x/dist_x = 1.0
+[F8] Hexagon(euclid of (1,1)).coord_offset = [1, 0] coord_euclid = [1.5, 0.8660253882408142]
+[F8] HexGrid(center euclid of (1,1)).cell_loc[0] = [1.5, 0.8660253882408142, 0.0]  vs offset (1,1) grid: [1.5, 2.598076105117798, 0.0]
+[F8] cell_loc max abs diff over grid: 1.7320507764816284
+[F8] euclid2offset((1.5, 2.598), r=1) -> [1, 0]
+[F8] euclid2offset((1.45, 2.6), r=1) (near centre of (1,1)) -> [0, 1]
+[F8-control] rounding version on (1,1) float32 radius 1: [1, 1]
+[F12] min=35.0 max=40.0 UT h 1.5-22.5 BS 25: NaN UT locs=0.0%; 3D dist range=[32.49,42.05]; below min=30.9%, above max=9.3%
+[F12] min=10.0 max=20.0: raised RuntimeError: min(): Expected reduction dim to be specified for input.numel() == 0. Specify the reductio
+[F12] min=35.0 max=20.0: raised ValueError: min_bs_ut_dist must not exceed max_bs_ut_dist
+[F12] min=35.0 max=60.0 UT h 1.5-22.5 BS 25: NaN UT locs=0.0%; 3D dist range=[35.08,59.97]; below min=0.0%, above max=0.0%
+[F12] r_min2 = 35^2-2.5^2 = 1218.75 ; r_max2 = 40^2-23.5^2 = 1047.75 ; 20^2-23.5^2 = -152.25
+[F12] (35,40) feasible for every UT height individually: True
+[F12] (10,20) feasible for UT height 1.5 (dz=23.5)? False
+[F12] gen_hexgrid_topology('umi') defaults: NaN UT locs=False
+[F12] gen_hexgrid_topology('uma') defaults: NaN UT locs=False
+[F12] gen_hexgrid_topology('rma') defaults: NaN UT locs=False
+[F18] center=(0, 0) (offset): plotted mirror centres=42, all match mirror_cell_loc? True; plotted mirror centres coinciding with base cells: 0
+[F18] center=(1, 0) (offset): plotted mirror centres=42, all match mirror_cell_loc? False; plotted mirror centres coinciding with base cells: 2
+[F18] center=(2, 0) (offset): plotted mirror centres=42, all match mirror_cell_loc? True; plotted mirror centres coinciding with base cells: 0
+[F18] center=(1, 1) (axial): plotted mirror centres=42, all match mirror_cell_loc? False; plotted mirror centres coinciding with base cells: 2
+[F18] center (1,0) + disp [3, 0] = [4, 0]
+[F18] plotted first mirror centre shift: [4.5, -0.8660254037844386]  expected (mirror_cell_loc): [4.5, 0.8660254037844386]

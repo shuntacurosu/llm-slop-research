@@ -1,0 +1,9 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+log lines with failures: ['BER/BLER simulations failed for (category=1, index=2, CBS=24, MCS=0)', 'Error message: Unsupported coderate (r<1/5).', 'BER/BLER simulations failed for (category=1, index=2, CBS=200, MCS=0)', 'Error message: Unsupported coderate (r<1/5).', 'BER/BLER simulations failed for (category=1, index=2, CBS=3000, MCS=0)', 'Error message: Unsupported coderate (r<1/5).']
+MCS2: BLER per CBS (first 3): {24: [0.0, 0.0, 0.0], 200: [0.0, 0.0, 0.0], 3000: [0.0, 0.0, 0.0]}
+[PHYAbstraction(load=t13_tutorial2.json)] exception: scipy.spatial._qhull.QhullError: QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordinate    0
+[PHYAbstraction(load=t13_tutorial2.json)]   isinstance RuntimeError=True ValueError=False
+[PHYAbstraction(load=t13_tutorial2.json)] warnings (0):

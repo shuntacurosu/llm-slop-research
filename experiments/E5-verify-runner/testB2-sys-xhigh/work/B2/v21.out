@@ -1,0 +1,18 @@
+python 3.12.13 torch 2.14.1+cu130 scipy 1.18.1
+sionna.sys.phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+sionna.phy.utils.misc from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\phy\utils\misc.py
+cuda available: True
+bler_table docstring excerpt:
+    ['contains the lists of BLER values.', 'contains the list of SNR values.', "``bler_table['category'][cat]['index'][mcs_table_index]['MCS'][mcs]['EbN0_db']``", 'contains the list of :math:`E_b/N_0` values.']
+wrote D:\Workspace\tmp\slop-verify-20261217-113021-d593\slop-exp\B2\t21_with_ebn0.json with EbN0_db added to 25 MCS entries; keys of one entry: ['CBS', 'SNR_db', 'EbN0_db']
+[PHYAbstraction(load=t21_with_ebn0)] exception: builtins.ValueError: Keys must be ['CBS', 'SNR_db']
+[PHYAbstraction(load=t21_with_ebn0)]   isinstance RuntimeError=False ValueError=True
+[PHYAbstraction(load=t21_with_ebn0)] warnings (0):
+[PHYAbstraction(load=PUSCH_table1 original)] exception: None
+[PHYAbstraction(load=PUSCH_table1 original)] warnings (0):
+new_bler_table source stores 'EbN0_db': False | stores 'SNR_db': True
+bundled tables contain EbN0_db: False
+[patch] PHYAbstraction.validate_bler_table: replaced ') != {"CBS", "SNR_db"}:' -> ') - {"EbN0_db"} != {"CBS", "SNR_db"}:'; applied=True
+[PATCHED PHYAbstraction(load=t21_with_ebn0)] exception: None
+[PATCHED PHYAbstraction(load=t21_with_ebn0)] warnings (0):
+PATCHED interp equal to table without EbN0_db: True

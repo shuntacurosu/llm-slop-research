@@ -1,0 +1,7 @@
+phy_abstraction from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\phy_abstraction.py
+0 1 24 MCS done: [27, 28] fails: [['BER/BLER simulations failed for (category=0, index=1, CBS=24, MCS=0)', 'Error message: Unsupported coderate (r<1/5).', 'Skipping...']]
+0 1 8448 MCS done: [27, 28] fails: [['BER/BLER simulations failed for (category=0, index=1, CBS=8448, MCS=0)', 'Error message: Unsupported coderate (r<1/5).', 'Skipping...']]
+1 4 24 MCS done: [26] fails: []
+1 4 8448 MCS done: [26] fails: []
+1 3 24 MCS done: [] fails: [['BER/BLER simulations failed for (category=1, index=3, CBS=24, MCS=0)', 'Error message: Unsupported coderate (r<1/5).', 'Skipping...']]
+1 3 8448 MCS done: [] fails: [['BER/BLER simulations failed for (category=1, index=3, CBS=8448, MCS=0)', 'Error message: Unsupported code length (n too large).', 'Skipping...']]

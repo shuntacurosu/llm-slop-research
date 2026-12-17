@@ -1,0 +1,6 @@
+sionna.sys.topology from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+[as-is] 20 seeds x 126000 UTs: SIR p5=-1.222+-0.002 dB, p50=6.236+-0.007 dB, mean=8.597+-0.006 dB
+[patched] 20 seeds x 126000 UTs: SIR p5=-1.278+-0.002 dB, p50=6.180+-0.007 dB, mean=8.549+-0.007 dB
+diff p5: +0.056 dB (SE 0.003, z=20.7)
+diff p50: +0.056 dB (SE 0.010, z=5.3)
+diff mean: +0.048 dB (SE 0.009, z=5.2)

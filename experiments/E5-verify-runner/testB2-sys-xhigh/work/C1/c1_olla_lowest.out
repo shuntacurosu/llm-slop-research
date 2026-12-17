@@ -1,0 +1,5 @@
+sionna from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\__init__.py
+sinr_eff=0: mcs=[3, 3] lowest_available=[3, 3]
+sinr_eff=1e-30: mcs=[3, 3] lowest_available=[3, 3]
+sinr_eff=0.1: mcs=[3, 3] lowest_available=[3, 3]
+sinr_eff=1: mcs=[5, 5] lowest_available=[3, 3]

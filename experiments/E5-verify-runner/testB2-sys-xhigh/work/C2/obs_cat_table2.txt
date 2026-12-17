@@ -1,0 +1,11 @@
+sinr_eff=5 dB, nre=3000 -> ILLA table2 MCS cat0=17 cat1=6
+sinr_eff=10 dB, nre=3000 -> ILLA table2 MCS cat0=23 cat1=11
+sinr_eff=15 dB, nre=3000 -> ILLA table2 MCS cat0=26 cat1=16
+sinr_eff=20 dB, nre=3000 -> ILLA table2 MCS cat0=27 cat1=21
+sinr_eff=25 dB, nre=3000 -> ILLA table2 MCS cat0=27 cat1=26
+get_bler(cat=0, table2, mcs=11, cbs=2000, 15 dB) = 0.0000
+get_bler(cat=0, table2, mcs=20, cbs=2000, 15 dB) = 0.0000
+get_bler(cat=0, table2, mcs=27, cbs=2000, 15 dB) = 0.1995
+get_bler(cat=1, table2, mcs=11, cbs=2000, 15 dB) = 0.0000
+get_bler(cat=1, table2, mcs=20, cbs=2000, 15 dB) = 1.0000
+get_bler(cat=1, table2, mcs=27, cbs=2000, 15 dB) = 1.0000

@@ -1,0 +1,43 @@
+2026-12-17 20:37:14,548 - INFO - 
+BLER simulations started. 
+Total # (category, index, MCS, SINR) points to simulate: 2
+
+2026-12-17 20:37:14,549 - INFO - 
+Simulating category=0, index=1, CBS=50, MCS=10...
+
+2026-12-17 20:37:14,605 - INFO - 
+PROGRESS: 50.00%
+Estimated remaining time: 0:00:00 [h:m:s]
+
+2026-12-17 20:37:14,605 - INFO - 
+Simulating category=0, index=1, CBS=100, MCS=10...
+
+2026-12-17 20:37:14,667 - INFO - 
+PROGRESS: 100.00%
+Estimated remaining time: 0:00:00 [h:m:s]
+
+2026-12-17 20:37:14,667 - INFO - 
+Simulations completed!
+
+2026-12-17 20:37:14,667 - INFO - 
+BLER simulations started. 
+Total # (category, index, MCS, SINR) points to simulate: 2
+
+2026-12-17 20:37:14,668 - INFO - 
+Simulating category=0, index=1, CBS=50, MCS=11...
+
+2026-12-17 20:37:14,777 - INFO - 
+PROGRESS: 50.00%
+Estimated remaining time: 0:00:00 [h:m:s]
+
+2026-12-17 20:37:14,778 - INFO - 
+Simulating category=0, index=1, CBS=100, MCS=11...
+
+2026-12-17 20:37:14,835 - INFO - 
+PROGRESS: 100.00%
+Estimated remaining time: 0:00:00 [h:m:s]
+
+2026-12-17 20:37:14,835 - INFO - 
+Simulations completed!
+
+2026-12-17 20:37:14,835 - INFO - FOREIGN message from another module

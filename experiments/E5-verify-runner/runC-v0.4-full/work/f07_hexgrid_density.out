@@ -1,0 +1,21 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+module: sionna.sys.topology D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\topology.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F7] samples: 200004  local-angle range: 0.001 120.0
+[F7] sector area check: 0.866025 expected hex/3 = 0.866025
+[F7] wedge edge-mid 25-35  : count= 16727 expected(uniform)=  15153.8  density/uniform = 1.1038 +- 0.0085 (1 s.e., Poisson)
+[F7] wedge corner 55-60    : count=  8408 expected(uniform)=   9616.8  density/uniform = 0.8743 +- 0.0095 (1 s.e., Poisson)
+[F7] wedge corner 60-65    : count=  8315 expected(uniform)=   9616.8  density/uniform = 0.8646 +- 0.0095 (1 s.e., Poisson)
+[F7] wedge corner 0-5      : count=  8209 expected(uniform)=   9616.8  density/uniform = 0.8536 +- 0.0094 (1 s.e., Poisson)
+[F7] wedge edge-mid 85-95  : count= 16726 expected(uniform)=  15153.8  density/uniform = 1.1038 +- 0.0085 (1 s.e., Poisson)
+[F7] ratio edge-mid(25-35)/corner(55-60) = 1.263 ; theory for this sampler (r_min=0) = <cos^-2> ratio
+[F7] theoretical pointwise max/min density ratio = 1/cos^2(30deg) = 1.3333
+[F7] mean 2D distance / R: HexGrid=0.6058 +- 0.0005, exact-uniform=0.6079 +- 0.0005
+[F7] KS distance-to-BS HexGrid vs uniform: D=0.0066, p=3.19e-04
+[F7] KS angle HexGrid vs uniform: D=0.0112, p=2.76e-11
+[F7] fraction with d > 0.9*isd/2: HexGrid=0.2602, uniform=0.2642
+[F7-umi] gen_hexgrid_topology('umi'): wedge edge-mid 25-35  density/uniform = 1.1131 +- 0.0084  (n=210000)
+[F7-umi] gen_hexgrid_topology('umi'): wedge corner 55-60    density/uniform = 0.8547 +- 0.0092  (n=210000)
+[F7-umi] gen_hexgrid_topology('umi'): wedge corner 0-5      density/uniform = 0.8678 +- 0.0093  (n=210000)

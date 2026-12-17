@@ -1,0 +1,16 @@
+topology imported from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+initial cell_loc[0]: [30.0, 0.0] center_loc [30.0, 0.0]
+[cell_radius 10->20] mutated: center_loc=[30.0, 0.0] cell_loc[0]=[60.0, 0.0] | fresh: cell_loc[0]=[30.0, 17.32]
+[cell_radius 10->20] cell_loc equal to fresh: False; max |diff| 30.00 m; mirror_cell_loc equal: False; wraparound dist to point equal: False (max diff 34.53 m)
+[cell_radius 10->20] call(): mean UT xy in cell 0 mutated [60.0, -0.6] vs fresh [30.0, 16.7]
+[isd 17.32->34.64] mutated: center_loc=[30.0, 0.0] cell_loc[0]=[30.0, 17.32] | fresh: cell_loc[0]=[0.0, 0.0]
+[isd 17.32->34.64] cell_loc equal to fresh: False; max |diff| 30.00 m; mirror_cell_loc equal: False; wraparound dist to point equal: False (max diff 31.15 m)
+[isd 17.32->34.64] call(): mean UT xy in cell 0 mutated [30.0, 16.7] vs fresh [0.0, -0.6]
+[offset centre] mutated == fresh: True
+[CONTROL cell_radius] mutated: center_loc=[30.0, 0.0] cell_loc[0]=[30.0, 17.32] | fresh: cell_loc[0]=[30.0, 17.32]
+[CONTROL cell_radius] cell_loc equal to fresh: True; max |diff| 0.00 m; mirror_cell_loc equal: True; wraparound dist to point equal: True (max diff 0.00 m)
+[CONTROL cell_radius] call(): mean UT xy in cell 0 mutated [30.0, 16.7] vs fresh [30.0, 16.7]
+[CONTROL isd] mutated: center_loc=[30.0, 0.0] cell_loc[0]=[0.0, 0.0] | fresh: cell_loc[0]=[0.0, 0.0]
+[CONTROL isd] cell_loc equal to fresh: True; max |diff| 0.00 m; mirror_cell_loc equal: True; wraparound dist to point equal: True (max diff 0.00 m)
+[CONTROL isd] call(): mean UT xy in cell 0 mutated [0.0, -0.6] vs fresh [0.0, -0.6]
+patched setters used 6 times

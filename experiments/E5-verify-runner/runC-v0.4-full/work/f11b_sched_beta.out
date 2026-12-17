@@ -1,0 +1,12 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.scheduling D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\scheduling.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F11b] beta=0.98 cpu single flush_denormal=False: first NaN slot=None; REs per UT in last 100 slots=[0.0, 400.0, 400.0]; rate_last_slot=[0.0, 0.0, 8.0]
+[F11b] beta=0.98 cpu single flush_denormal=True: first NaN slot=4323; REs per UT in last 100 slots=[800.0, 0.0, 0.0]; rate_last_slot=[0.0, 0.0, 0.0]
+[F11b] beta=0.6 cpu single flush_denormal=False: first NaN slot=None; REs per UT in last 100 slots=[0.0, 400.0, 400.0]; rate_last_slot=[0.0, 0.0, 8.0]
+[F11b] beta=0.5 cpu single flush_denormal=False: first NaN slot=149; REs per UT in last 100 slots=[800.0, 0.0, 0.0]; rate_last_slot=[0.0, 0.0, 0.0]
+[F11b] beta=0.5 cuda:0 single flush_denormal=False: first NaN slot=149; REs per UT in last 100 slots=[800.0, 0.0, 0.0]; rate_last_slot=[0.0, 0.0, 0.0]
+[F11b] beta=0.3 cpu single flush_denormal=False: first NaN slot=86; REs per UT in last 100 slots=[800.0, 0.0, 0.0]; rate_last_slot=[0.0, 0.0, 0.0]
+[F11b] beta=0.5 cpu double flush_denormal=False: first NaN slot=1074; REs per UT in last 100 slots=[800.0, 0.0, 0.0]; rate_last_slot=[0.0, 0.0, 0.0]
+[F11b-control] beta=0.5 cpu single with NaN-safe argmax: first NaN slot=149; REs per UT in last 100 slots=[0.0, 400.0, 400.0]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "file": "src/sionna/sys/topology.py",
+    "line": 1459,
+    "summary": "`gen_tr38901_multicell_topology` produces wrong wraparound virtual BS locations for both `num_rings=1` and `num_rings=2` (2 is the default). `_tr38901_site_positions` puts neighbouring sites at 0°/60°. The 19-site `cluster` table already fits that lattice, but the code rotates it by 90°. The 7-site table is the one that needs the rotation, and it is used unrotated. Fix: apply `stack([-v[:,1], v[:,0]])` in the `layer_num == 2` branch, use the `layer_num == 3` cluster unrotated, and add a test that `site_positions + wrap_vectors` land on the site lattice.",
+    "failure_scenario": "isd=1, num_rings=2: wrap vector cluster[0]=(0.5√3,7.5)R is the lattice point -2·a1+5·a2. After rotation it becomes (-7.5,0.5√3)R, which solves to n=0.577, not a lattice point. All 6 vectors are off-lattice in both branches. So `site_images` are not real mirror sites, the argmin picks wrong or nonexistent images, and `bs_virtual_loc` and all wraparound pathloss/interference are wrong for edge UTs.",
+    "severity": "important"
+  },
+  {
+    "id": 2,
+    "file": "src/sionna/sys/utils.py",
+    "line": 146,
+    "summary": "In uplink, `get_pathloss` returns `pathloss_serving_tx` in BS order, not UT order. The marked links are ordered by flattened `[num_rx, num_tx]` index, which is BS-major when rx=BS and tx=UT. Fix: when users are on the tx axis, order the selected links by the tx index (flatten the transposed association), or gather per user via argmax over the BS axis.",
+    "failure_scenario": "Uplink association [[0,1],[1,0]] (UT0→BS1, UT1→BS0). The flat indices of the marked links are 1 (BS0,UT1) and 2 (BS1,UT0). So output[0] is UT1's pathloss and output[1] is UT0's. Open-loop power control then gives each UT the other's pathloss.",
+    "severity": "important"
+  },
+  {
+    "id": 3,
+    "file": "src/sionna/sys/topology.py",
+    "line": 155,
+    "summary": "`convert_hex_coord(..., 'euclid2offset')` truncates with `.to(torch.int32)` instead of rounding. Exact hexagon centers computed in float32 can land on the neighbouring cell. This affects `Hexagon(coord_type='euclid')`, `euclid2axial` and `HexGrid(center_loc_type='euclid')`. Fix: round `col` before taking its parity, compute `row` from the rounded col, and round `row` before casting.",
+    "failure_scenario": "radius=0.7, offset (1,3): offset2euclid then euclid2offset in float32 gives row=2.9999998, which truncates to 2. The hexagon snaps to (1,2) instead of (1,3). In a simulation, 84 of 6×169 exact centers failed the round-trip across the radii tried.",
+    "severity": "important"
+  },
+  {
+    "id": 4,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 1243,
+    "summary": "BLER tables that `new_bler_table` merges in, or that are loaded later through the `bler_table_filenames` setter (lines 339-366), are never re-interpolated. `get_bler` and link adaptation keep using the stale `_bler_table_interp`. Only the SNR/CBS/BLER grid setters call `_interpolate_bler` or `_interpolate_snr`. Fix: after merging in `new_bler_table` and at the end of the `bler_table_filenames` setter, call `_interpolate_bler()` and `_interpolate_snr()` when the grids exist.",
+    "failure_scenario": "`PHYAbstraction(load_bler_tables_from='')` followed by `new_bler_table(...)` leaves the interp tensor empty, so a later call crashes on gather. With the default tables, a newly simulated MCS still reads +inf BLER, which gives a deterministic NACK, and ILLA/OLLA never select it.",
+    "severity": "important"
+  },
+  {
+    "id": 5,
+    "file": "src/sionna/sys/scheduling.py",
+    "line": 120,
+    "summary": "`PFSchedulerSUMIMO` crashes for `batch_size` passed as a tuple or `torch.Size`. A non-empty tuple is kept as a tuple, so `self._batch_size + [self._num_ut]` in `call` raises TypeError. An empty tuple becomes `[()]`, and a numpy or 0-d tensor scalar fails on `len()`. `OuterLoopLinkAdaptation` (link_adaptation.py 436-439) has the same problem: it wraps a tuple as `[(2,3)]`, and `torch.full` then fails. Fix: normalize with `[int(batch_size)]` for scalars and `list(batch_size)` for sequences.",
+    "failure_scenario": "`PFSchedulerSUMIMO(4, 52, 14, batch_size=x.shape[:2])` builds fine, but every call raises `TypeError: can only concatenate tuple (not \"list\") to tuple`. `OuterLoopLinkAdaptation(phy, 4, batch_size=(2,3))` raises in `__init__`.",
+    "severity": "important"
+  },
+  {
+    "id": 6,
+    "file": "src/sionna/sys/topology.py",
+    "line": 788,
+    "summary": "`HexGrid.call` never checks that `r_max2 >= r_min2 >= 0`. When the max BS-UT vertical gap is large, UTs are placed closer than `min_bs_ut_dist`, or `sqrt` of a negative value gives NaN locations. The existing check only compares `min_bs_ut_dist <= max_bs_ut_dist`, but `r_max2` subtracts the max z-gap while `r_min2` subtracts the min z-gap. Fix: validate `r_max2 >= r_min2` (and `r_max2 > 0`) with a clear error, or clamp consistently.",
+    "failure_scenario": "cell_height=25, UT heights 1.5–22.5 m, min=35, max=40 gives r_min2=1218.75 and r_max2=1047.75. `distance2` is then drawn from (1047.75, 1218.75], so every UT breaks the 35 m minimum. With max_bs_ut_dist < 23.5, `sqrt(r_max2)` is NaN and all UT locations become NaN.",
+    "severity": "important"
+  },
+  {
+    "id": 7,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 1205,
+    "summary": "`new_bler_table` with a `filename` crashes mid-write when `cb_sizes` is a numpy array, as in the docstring example `np.arange(24, 8448, 1000)`. `to_list` keeps `np.int64` elements, they become dict keys, and `json.dump` raises TypeError. The `except (ValueError, RuntimeError)` does not catch it. The file was already opened with 'w', so it is left truncated, and in `write_mode='a'` the previously stored tables are lost. Fix: cast `cbs = int(cbs)` (and the SNRs to float), and write to a temp file then rename.",
+    "failure_scenario": "`new_bler_table(np.linspace(-5,25,5), np.arange(24,8448,1000), sim_set, filename='t.json', write_mode='a')` raises `TypeError: keys must be str, int, ... not int64` and leaves t.json as invalid partial JSON.",
+    "severity": "important"
+  },
+  {
+    "id": 8,
+    "file": "src/sionna/sys/link_adaptation.py",
+    "line": 489,
+    "summary": "`OuterLoopLinkAdaptation.reset()` defaults `sinr_eff_init_fill` to 0.1 (-10 dB), but the constructor defaults to 1.0 (0 dB). Unlike `__init__`, `reset` also does not reject non-positive values. Fix: default to 1.0 and apply the same `sinr_eff_init_fill > 0` check in `reset`.",
+    "failure_scenario": "`olla.reset(sinr_eff_init=0.)` silently starts users 10 dB lower than a fresh object, which picks lower MCS. `olla.reset(sinr_eff_init_fill=0)` sets `sinr_eff_db_last=-inf`, so `db_to_lin` gives 0 and every user gets the lowest MCS until SINR feedback arrives.",
+    "severity": "important"
+  },
+  {
+    "id": 9,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 514,
+    "summary": "`get_idx_from_grid` casts to int32 before it clamps. A +inf or NaN SINR becomes INT_MIN on CPU and is clamped to index 0, the -5 dB grid point. A perfect link is then reported with BLER≈1. Fix: clamp (and `nan_to_num`) in floating point before the cast, e.g. `torch.clamp(torch.round(x), 0, len_grid-1).to(torch.int32)`.",
+    "failure_scenario": "PHYAbstraction is called with `sinr_eff=torch.tensor([float('inf')])` (noise-free link). lin_to_db gives inf, the cast gives -2147483648, and the clamp gives 0. The lookup uses the -5 dB BLER, so the result is a NACK with high probability, and ILLA picks the lowest MCS.",
+    "severity": "important"
+  },
+  {
+    "id": 10,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 275,
+    "summary": "Any `TransportBlockNR` subclass is routed to `transport_block_fun.transport_block_size`, which bypasses the subclass's overridden `call`. A custom CB segmentation passed as a TransportBlockNR subclass is silently ignored. Fix: use the bound method only when `type(transport_block_fun) is TransportBlockNR` (or when `call` is not overridden); otherwise use the `(cb_size, num_cb)` fallback.",
+    "failure_scenario": "`class MyTB(TransportBlockNR): def call(...): return custom_cb, custom_num_cb`. `PHYAbstraction(transport_block_fun=MyTB())` still computes cb_size/num_cb with the 3GPP routine, so the BLER/TBLER lookups use the wrong code block size.",
+    "severity": "important"
+  },
+  {
+    "id": 11,
+    "file": "src/sionna/sys/utils.py",
+    "line": 134,
+    "summary": "`get_pathloss` validates the association with `num_ut = max(shape)` and a total-sum check. It rejects valid layouts that have more BSs than UTs and accepts invalid ones, where one UT has two links and another has none. Fix: take the user axis from the direction, or check that every user row or column sums to exactly 1.",
+    "failure_scenario": "Downlink with 3 BSs and 2 UTs, association [[1,0,0],[0,1,0]]: max(shape)=3 but sum=2, so a ValueError is raised for a valid input. Association [[1,1],[0,0]] (sum=2=max) passes, and UT1's output row is silently UT0's second link.",
+    "severity": "important"
+  },
+  {
+    "id": 12,
+    "file": "src/sionna/sys/topology.py",
+    "line": 823,
+    "summary": "`HexGrid.call` does not drop UTs uniformly over each sector, although the docstring says it does. The angle `alpha_half` is uniform and then r² is uniform up to `r_max(α)=isd/(2cosα)`, so the area density is ∝1/(r_max(α)²−r_min²). Fix: sample uniformly over the sector polygon, for example by area-weighted triangle sampling as in `_tr38901_drop_sector_ut_batch`, or use rejection sampling.",
+    "failure_scenario": "With r_min≈0, UT density along the edge normals (α=0) is about 4/3 of the density toward the hexagon corners (α=±30°). This biases coupling-loss and SINR statistics compared with a truly uniform 3GPP drop.",
+    "severity": "important"
+  },
+  {
+    "id": 13,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 817,
+    "summary": "Building `PHYAbstraction` crashes when a loaded BLER table has a single CBS for some MCS, instead of warning and skipping. `griddata` raises a Qhull error (a RuntimeError subclass) for the collinear (BLER, CBS) points, and `_interpolate_snr` only catches ValueError. The BLER path for the same table raises ValueError and is skipped. Fix: catch `(ValueError, RuntimeError)` here, or skip MCS entries with fewer than 2 CBS values.",
+    "failure_scenario": "Running `new_bler_table(snr, [1024], sim_set, filename='t.json')` and then `PHYAbstraction(load_bler_tables_from='t.json')` raises QhullError ('initial simplex is flat') from the constructor.",
+    "severity": "important"
+  },
+  {
+    "id": 14,
+    "file": "src/sionna/sys/topology.py",
+    "line": 632,
+    "summary": "Changing `cell_radius` or `isd` (line 649) on a `HexGrid` built with `center_loc_type='euclid'` moves the whole grid, while `center_loc` still reports the old center. The setters only rescale each existing `Hexagon`, and that recomputes Euclidean centers from offset coordinates that were snapped with the old radius. They do not rebuild the grid from the requested Euclidean center. Fix: in both setters, call `_compute_grid()` (then refresh the mirror cells) instead of only updating the radii.",
+    "failure_scenario": "`HexGrid(num_rings=1, cell_radius=10, center_loc=(30.,0.), center_loc_type='euclid')` puts cell 0 at (30,0). After `grid.cell_radius = 20`, cell 0 is at (60,0) while `grid.center_loc` is still (30,0). A fresh grid with the same arguments and radius 20 puts it at (30,17.3), so cell_loc, mirror cells and wraparound distances all differ.",
+    "severity": "important"
+  },
+  {
+    "id": 15,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 1133,
+    "summary": "`new_bler_table` creates an empty `{'MCS': {}}` placeholder for each table index (and `{'index': {}}` per category) before any simulation succeeds. These placeholders are kept, merged into `self._bler_table`, and saved to the JSON file. `_get_batch_size_interp_mat` then calls `max()` on the empty key list. Fix: drop empty placeholders before merging and dumping, or skip empty dicts in `_get_batch_size_interp_mat`.",
+    "failure_scenario": "Take sim_set `{0: {'index': {2: {'MCS': [99]}, 1: {'MCS': [10]}}}}`. MCS 99 fails decoding and is skipped, so table 2 stays `{'MCS': {}}`. MCS 10 succeeds and writes the file including that placeholder. `PHYAbstraction(load_bler_tables_from=file)` then raises `ValueError: max() arg is an empty sequence`. Setting any grid property on the original object crashes the same way.",
+    "severity": "important"
+  },
+  {
+    "id": 16,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 575,
+    "summary": "The docs promise that `get_bler` returns `inf` for any (category, table, MCS) combination without BLER data. That holds only inside the padded extent of `_bler_table_interp`. Combinations beyond the largest loaded category, table or MCS fail the bounds check in `flatten_multi_index` and raise ValueError. Fix: before gathering, mask out-of-extent indices and return inf for them, or pad the tensor to the full category/table/MCS range of the MCS decoder.",
+    "failure_scenario": "`PHYAbstraction(load_bler_tables_from=[PUSCH_table1.json])` gives an interp shape of [1,1,28,...]. A PDSCH user (`mcs_category=1`), table 2, or MCS 28 then raises '`indices` are out of bounds for `shape`' instead of returning an inf BLER and a NACK. ILLA called with `mcs_category=1` crashes the same way.",
+    "severity": "important"
+  },
+  {
+    "id": 17,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 733,
+    "summary": "`_interpolate_bler` passes the CBS keys in dict insertion order and `SNR_db` as stored to `RectBivariateSpline`, which requires strictly increasing coordinates. Tables that `new_bler_table` writes in the user's `cb_sizes`/`snr_dbs` order fail interpolation and are dropped with a warning (BLER=inf). Fix: sort CBS and SNR, permuting the BLER rows and columns to match, before calling `self._bler_interp_fun`.",
+    "failure_scenario": "`new_bler_table(snr_dbs=[20,10,0], cb_sizes=[1024,24], sim_set, filename='t.json')` followed by `PHYAbstraction(load_bler_tables_from='t.json')`: every MCS fails with 'x must be strictly increasing'. All BLERs stay inf, so every transmission is NACKed and ILLA falls back to the lowest-MCS path.",
+    "severity": "important"
+  },
+  {
+    "id": 18,
+    "file": "src/sionna/sys/effective_sinr.py",
+    "line": 300,
+    "summary": "`EESM` zero-pads `beta_tensor` for tables shorter than the longest one, and `mcs_index` is never range-checked. A padded entry gives beta=0, so `-sinr/0` produces a NaN effective SINR, and NaN passes through `torch.clamp`. Fix: validate `mcs_index < len(table)` for each table, or pad with NaN and raise.",
+    "failure_scenario": "`eesm(sinr, mcs_index=28, mcs_table_index=2)`: the default table 2 has 28 entries, so beta=0, exp(-inf)=0, log(0)=-inf, and -0*-inf=NaN. The returned `sinr_eff` is NaN. ILLA also produces this internally for every table-2 user at the MCS-28 candidate.",
+    "severity": "nit"
+  },
+  {
+    "id": 19,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 358,
+    "summary": "The 'No BLER table found' warning can never fire, because `_bler_table` is initialized to `{'category': {}}` and so never equals `{}`. When no table loads, construction succeeds with empty interpolation tensors, and the first call fails with an opaque index error. Fix: test `not self._bler_table['category']`.",
+    "failure_scenario": "`PHYAbstraction(load_bler_tables_from='missing.json')` emits only a per-file warning. Then `phy_abs(mcs, sinr_eff=..., num_allocated_re=...)` crashes in gather on a [0,0,0,...] tensor instead of reporting that no BLER table was found.",
+    "severity": "nit"
+  },
+  {
+    "id": 20,
+    "file": "src/sionna/sys/topology.py",
+    "line": 992,
+    "summary": "`HexGrid.show(show_mirrors=True)` draws the mirror grids in the wrong place unless the center is offset (0,0). It adds the offset displacement directly to `center_loc`, then labels the sum as `'offset'` whatever `center_loc_type` is. Offset coordinates are not additive for odd columns. Fix: compute mirror centers in axial coordinates, or as Euclidean `cell_loc[0] + _mirror_displacements_euclid`, and pass `center_loc_type` to match.",
+    "failure_scenario": "With offset center (1,0) and num_rings=1, the plot puts a mirror at offset (4,0), but the true mirror center is axial (1,0)+(3,-1)=(4,-1), which is offset (4,1). With a euclid center such as (30.0,0.0), the float sum is cast to int32 offset coordinates, giving an unrelated position.",
+    "severity": "nit"
+  },
+  {
+    "id": 21,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 869,
+    "summary": "`validate_bler_table` requires each MCS entry to have exactly the keys `{'CBS','SNR_db'}`. The `bler_table` property documents an `'EbN0_db'` entry, so a table that follows the docs is rejected at load time. Fix: allow, and ignore, the optional `EbN0_db` key, or remove it from the docs.",
+    "failure_scenario": "A user JSON with `{'CBS':..., 'SNR_db':..., 'EbN0_db':...}` per MCS, as documented, makes `PHYAbstraction(load_bler_tables_from=...)` raise `ValueError: Keys must be ['CBS', 'SNR_db']`.",
+    "severity": "nit"
+  },
+  {
+    "id": 22,
+    "file": "src/sionna/sys/phy_abstraction.py",
+    "line": 1082,
+    "summary": "`new_bler_table(filename_log=...)` configures logging with `logging.basicConfig(filename=..., filemode='w', level=INFO)`, which does nothing once the root logger has handlers. When it does apply, it changes logging for the whole process. Fix: attach a dedicated `FileHandler` to a module logger for the duration of the call and remove it afterwards.",
+    "failure_scenario": "Calling `new_bler_table(..., filename_log='a.log')` and then `new_bler_table(..., filename_log='b.log')` creates no b.log, and the second run's messages go to a.log. In an app that already configured logging, no log file is written at all.",
+    "severity": "nit"
+  },
+  {
+    "id": 23,
+    "file": "src/sionna/sys/link_adaptation.py",
+    "line": 193,
+    "summary": "`InnerLoopLinkAdaptation` accepts `sinr` together with `num_allocated_re` (the XOR check passes when `sinr_eff` is None). `is_scheduled_in_slot` then raises 'Exactly one of sinr or num_allocated_re', which names arguments the user did not misuse. Fix: in `call`, reject `num_allocated_re`/`sinr_eff` when `sinr` is given, with a clear message, or pass only `sinr` to `is_scheduled_in_slot`.",
+    "failure_scenario": "`illa(sinr=sinr, num_allocated_re=n)` raises `ValueError: Exactly one of 'sinr' or 'num_allocated_re' is required as input` from utils.py, although ILLA's own validation accepted the input.",
+    "severity": "nit"
+  },
+  {
+    "id": 24,
+    "file": "src/sionna/sys/topology.py",
+    "line": 877,
+    "summary": "`HexGrid` documents `wraparound_dist` as the distance 'in the X-Y plane', but the code takes the 3D norm of UT positions (with height) minus mirror cell positions (with `cell_height`). Fix: either take the norm over `[..., :2]`, or change the docstring to say 3D distance.",
+    "failure_scenario": "cell_height=25, UT at height 1.5 and 10 m horizontally from the BS: the returned `wraparound_dist` is 25.5 m, not the documented 10 m. Callers that treat it as a 2D distance and add the height difference again double-count the height.",
+    "severity": "nit"
+  }
+]

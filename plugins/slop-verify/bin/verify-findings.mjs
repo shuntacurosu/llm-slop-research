@@ -6,7 +6,11 @@
 //   node verify-findings.mjs --repo <path> --findings <file|-> --scope <text>
 //        [--rev <commit>] [--snapshot] [--profile <name|path>] [--out <dir>]
 //        [--venv auto|reuse|sync] [--policy <path>] [--budget <usd>] [--model opus] [--effort xhigh]
-//        [--keep] [--dry-run] [--run-id <id>]
+//        [--keep] [--dry-run] [--run-id <id>] [--idle-min <min>] [--max-min <min>]
+//
+// Watchdog: the verifier is stopped when verdicts.json and report.md have sat
+// unchanged for --idle-min minutes (it has finished but its process has not
+// exited), or when the run passes --max-min minutes.
 //
 // --findings -: read the findings from standard input. The run writes
 // <out>/run.json as it goes and, at the end, <out>/delivery.md (the text to hand
@@ -22,7 +26,7 @@ const ROOT = path.resolve(path.dirname(SELF), '..');
 const slash = p => p.replace(/\\/g, '/');
 
 function parseArgs(argv) {
-  const a = { rev: 'HEAD', profile: 'sionna', budget: '40', model: 'opus', effort: 'xhigh', venv: 'auto' };
+  const a = { rev: 'HEAD', profile: 'sionna', budget: '40', model: 'opus', effort: 'xhigh', venv: 'auto', 'idle-min': '10', 'max-min': '120' };
   const flags = new Set(['snapshot', 'keep', 'dry-run']);
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
@@ -107,6 +111,7 @@ function validateVerdicts(v, reviewIds) {
       if (!allowed.includes(x[k])) problems.push('id ' + x.id + ': ' + k + '=' + JSON.stringify(x[k]));
     }
     if (typeof x.env_blocked !== 'boolean') problems.push('id ' + x.id + ': env_blocked=' + JSON.stringify(x.env_blocked));
+    if (typeof x.contract_unknown !== 'boolean') problems.push('id ' + x.id + ': contract_unknown=' + JSON.stringify(x.contract_unknown));
   }
   const got = new Set(v.filter(x => x.origin === 'review').map(x => x.id));
   const missing = reviewIds.filter(i => !got.has(i));
@@ -128,23 +133,30 @@ function composeDelivery(run, findings, verdicts) {
     if (run.status !== 'ok') {
       L.push('注意: 検証の点検を通っていません（状態: ' + run.status + '）。' + JSON.stringify(run.checks || {}));
     }
-    L.push('直す対象は「証明された Important」だけです。Nit は、下の根拠を見送る理由（Review notes）に使えます。', '');
+    if (run.watchdog) L.push('注意: ' + run.watchdog.reason);
+    L.push('「証明された Important」と「Important（実害未証明・実行環境）」は直す対象です。',
+      '「未証明・契約不明」は、自分で直すか見送るかを決めず、利用者に判断を求めてください（未証明は、誤りの証拠ではありません）。',
+      '「Nit」は見送ってよく、根拠を見送る理由（Review notes）に使えます。', '');
     const byId = new Map(findings.map(f => [f.id, f]));
+    const open = v => v.event === 'unproven' || v.harm === 'unproven' || v.contract_unknown === true;
     const sec = (title, list) => {
       if (!list.length) return;
       L.push('## ' + title);
       for (const v of list) {
         const f = byId.get(v.id);
-        L.push('- #' + v.id + ' ' + v.location + '（' + v.proof + '、事象: ' + v.event + '、実害: ' + v.harm + '）'
-          + (f ? ' — ' + firstSentence(f.summary) : ''));
+        const tags = [v.proof, '事象: ' + v.event, '実害: ' + v.harm];
+        if (v.contract_unknown) tags.push('契約不明');
+        if (v.origin === 'new') tags.push('重要度: ' + v.severity + (open(v) && v.severity === 'Nit' ? '（未証明・契約不明）' : ''));
+        L.push('- #' + v.id + ' ' + v.location + '（' + tags.join('、') + '）' + (f ? ' — ' + firstSentence(f.summary) : ''));
         L.push('  根拠: ' + v.note);
       }
       L.push('');
     };
     const rv = verdicts.filter(v => v.origin !== 'new');
     sec('証明された Important（直す対象）', rv.filter(v => v.severity === 'Important'));
-    sec('Important（実害未証明・実行環境）', rv.filter(v => v.severity === 'Important-env'));
-    sec('Nit（直さなくてよい）', rv.filter(v => v.severity === 'Nit'));
+    sec('Important（実害未証明・実行環境。直す対象。実害は未証明と明記する）', rv.filter(v => v.severity === 'Important-env'));
+    sec('未証明・契約不明（人の判断が必要）', rv.filter(v => v.severity === 'Nit' && open(v)));
+    sec('Nit（見送ってよい）', rv.filter(v => v.severity === 'Nit' && !open(v)));
     sec('検証中に見つかった別の問題', verdicts.filter(v => v.origin === 'new'));
   } else {
     L.push('[slop-verify] 直前の /code-review の指摘 ' + findings.length + ' 件の検証は、完了しませんでした（状態: ' + run.status
@@ -245,9 +257,33 @@ async function main() {
     run.claudeArgs = args;
     const outFd = fs.openSync(path.join(out, 'raw', 'claude.json'), 'w');
     const errFd = fs.openSync(path.join(out, 'raw', 'claude.stderr.txt'), 'w');
-    const child = spawn('claude', args, { cwd: wt, env, stdio: ['pipe', outFd, errFd], windowsHide: true });
+    const cmd = process.env.SLOP_VERIFY_CLAUDE_CMD ? JSON.parse(process.env.SLOP_VERIFY_CLAUDE_CMD) : ['claude'];
+    const child = spawn(cmd[0], [...cmd.slice(1), ...args], { cwd: wt, env, stdio: ['pipe', outFd, errFd], windowsHide: true });
     child.stdin.end(prompt);
+    const vStart = Date.now();
+    const idleMs = Number(a['idle-min']) * 60000;
+    const maxMs = Number(a['max-min']) * 60000;
+    const work0 = path.join(wt, outRel);
+    const stopTree = () => {
+      if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
+      else child.kill('SIGKILL');
+    };
+    const dog = setInterval(() => {
+      const now = Date.now();
+      if (now - vStart > maxMs) {
+        run.watchdog = { kind: 'max', reason: '検証役が ' + a['max-min'] + ' 分を過ぎても終わらなかったので止めた。' };
+        clearInterval(dog); stopTree(); return;
+      }
+      const files = ['verdicts.json', 'report.md'].map(f => path.join(work0, f));
+      if (!files.every(f => fs.existsSync(f))) return;
+      const last = Math.max(...files.map(f => fs.statSync(f).mtimeMs));
+      if (now - last > idleMs) {
+        run.watchdog = { kind: 'idle', reason: '検証役は判定と報告書を書き終えたが、' + a['idle-min'] + ' 分たってもプロセスが終わらなかったので止めた（費用の記録は取れていない）。' };
+        clearInterval(dog); stopTree();
+      }
+    }, Math.min(30000, Math.max(1000, idleMs / 4)));
     run.claudeExit = await new Promise((res, rej) => { child.on('error', rej); child.on('close', res); });
+    clearInterval(dog);
     fs.closeSync(outFd); fs.closeSync(errFd);
     try {
       const r = JSON.parse(fs.readFileSync(path.join(out, 'raw', 'claude.json'), 'utf8'));
@@ -269,7 +305,8 @@ async function main() {
     const v = validateVerdicts(verdicts, reviewIds);
     run.checks.verdictProblems = v.problems;
     run.checks.missingIds = v.missing;
-    const ok = run.claudeExit === 0 && !run.isError && run.checks.head && run.checks.changedOutsideOutdir.length === 0
+    const exitedWell = (run.claudeExit === 0 && !run.isError) || (run.watchdog && run.watchdog.kind === 'idle');
+    const ok = exitedWell && run.checks.head && run.checks.changedOutsideOutdir.length === 0
       && verdicts && v.problems.length === 0 && v.missing.length === 0;
     run.status = ok ? 'ok' : 'invalid';
     if (!ok) keep = true;

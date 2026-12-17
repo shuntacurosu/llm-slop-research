@@ -1,0 +1,19 @@
+python: D:\Workspace\sionna-dev\sionna\.venv\Scripts\python.exe
+sionna: D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\__init__.py
+module: sionna.sys.utils D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\utils.py
+module: sionna.sys.power_control D:\Workspace\tmp\slop-verify-20261217-195034-3eeb\src\sionna\sys\power_control.py
+torch: 2.14.1+cu130 config.device: cuda:0 precision: single
+[F2] serving BS per UT: [1, 0, 0, 1]
+[F2] returned serving pathloss [dB] by row: [61.0, 62.0, 70.0, 73.0]
+[F2] expected per-UT serving pathloss [dB]: [70.0, 61.0, 62.0, 73.0]
+[F2] allclose(row u == UT u)? False
+[F2] row -> (bs, ut): [(0, 1), (0, 2), (1, 0), (1, 3)]
+[F2] UL power per UT [dBm] using get_pathloss output   : [-29.0, -28.0, -20.0, -17.0]
+[F2] UL power per UT [dBm] using correct per-UT pathloss: [-20.0, -29.0, -28.0, -17.0]
+[F2-control] sorted assoc: row u == UT u ? True
+[F2-control] transposed (downlink-like) call: row u == UT u ? True
+[F5] DL 2UTx3BS raised: ValueError rx_tx_association must define exactly one serving link per user
+[F5] UL 3BSx2UT raised: ValueError rx_tx_association must define exactly one serving link per user
+[F5-control] DL 3UTx2BS: OK shape (1, 3, 1)
+[F5-control] patched num_ut=sum: DL 2UTx3BS -> (1, 2, 1) matches mask: True
+[F5] workaround pl_all[..., mask, :] shape: (1, 2, 1)

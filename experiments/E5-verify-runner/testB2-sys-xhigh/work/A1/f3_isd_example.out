@@ -1,0 +1,4 @@
+topology imported from: D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\topology.py
+R from isd (float32): 10.000000953674316
+exact centre of offset (2,0) at R=10: [30.0, 0.0] | x/dist_x = 1.999999761581421
+HexGrid(isd=10*sqrt3, center_loc=(30,0), euclid): grid[0].coord_offset [1, 0] cell_loc[0] [15.0, 8.66]

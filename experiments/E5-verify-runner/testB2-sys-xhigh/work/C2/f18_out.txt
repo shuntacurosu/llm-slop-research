@@ -1,0 +1,25 @@
+effective_sinr from D:\Workspace\tmp\slop-verify-20261217-113021-d593\src\sionna\sys\effective_sinr.py
+beta_tensor shape (2, 29) len table1/2 = [29, 28]
+beta[table2, mcs27] = 132.5399932861328  beta[table2, mcs28] = 0.0
+eesm(mcs=28, table=2) -> [[nan]]
+eesm(mcs=27, table=2) -> [[27.799144744873047]]
+eesm(mcs=28, table=1) -> [[15.772674560546875]]
+eesm(mcs=29, table=1) raised ValueError: `indices` are out of bounds for `shape`
+eesm(mcs=29, table=2) raised ValueError: `indices` are out of bounds for `shape`
+MCSDecoderNR(cat=0, table=2, mcs=27, check=True) -> [[8], [0.92578125]]
+MCSDecoderNR(cat=0, table=2, mcs=28, check=True) raised ValueError: Invalid MCS index for the selected table and configuration
+MCSDecoderNR(cat=1, table=2, mcs=27, check=True) -> [[8], [0.92578125]]
+MCSDecoderNR(cat=1, table=2, mcs=28, check=True) raised ValueError: Invalid MCS index for the selected table and configuration
+bler_table_interp shape (2, 4, 29, 85, 351)
+interp[cat=0, table2, mcs28]: all inf? True
+interp[cat=1, table2, mcs28]: all inf? True
+PHYAbs(mcs=28,table=2,check=True) raised ValueError: Invalid MCS index for the selected table and configuration
+PHYAbs(mcs=28,table=2,check=False) -> sinr_eff=[[nan]] tbler=[[inf]] harq=[[0]]
+ILLA cat=0 table2: NaN in inner sinr_eff at MCS28? True, NaN elsewhere? False, tbler MCS28 all inf? True
+  selected MCS histogram: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 512, 0]
+ILLA cat=1 table2: NaN in inner sinr_eff at MCS28? True, NaN elsewhere? False, tbler MCS28 all inf? True
+  selected MCS histogram: [0, 0, 0, 0, 0, 0, 0, 0, 269, 0, 0, 243, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+control patch applied: beta[table2, mcs28] = 132.5399932861328
+CONTROL cat=0: NaN in inner sinr_eff at MCS28? False; ILLA output identical to original? True
+CONTROL cat=1: NaN in inner sinr_eff at MCS28? False; ILLA output identical to original? True
+standalone eesm (separate object, unpatched) still NaN: [[nan]]

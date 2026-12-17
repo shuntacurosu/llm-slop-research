@@ -1,0 +1,50 @@
+    根拠: UMa, UT高1.5-22.5, min35/max40でgen_hexgrid_topologyのut_locの40.9%が3D距離[35,40]を外れる（<35が31.7%、>40が9.3%。2Dでは100%<35）。高さごとに条件を満たす環状域はあるのに検証も例外もない。m
+  ax<23.5のNaNは幾何的に満たせない設定で、NaNになるのはx,yだけ（zは正常）。既定の高さ(1.5-1.5)では起きない
+  - #7 src/sionna/sys/phy_abstraction.py:1205（L3、事象: reproduced、実害: yes） — `new_bler_table` with a `filename` crashes mid-write when `cb_sizes` is a numpy array, as in the docstring example
+  `np.arange(24, 8448, 1000)`.
+
+  ──── (29 lines hidden) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   wrong place unless the center is offset (0,0).
+    根拠:
+  show()が描く鏡像中心は、奇数列のoffset中心・axial(2,0)・euclid(30,0)でmirror_cell_locと食い違う。偶数列のoffset中心は正しく描かれ、『(0,0)以外すべて』は言い過ぎ。誤るのは図だけで数値出力は正しい
+  - #21 src/sionna/sys/phy_abstraction.py:869（L3、事象: reproduced、実害: conditional） — `validate_bler_table` requires each MCS entry to have exactly the keys `{'CBS','SNR_db'}`.
+    根拠: EbN0_dbを含むJSONはValueError『Keys must be [CBS, SNR_db]』。docstring(396-397)は実際の内容と合わない(new_bler_tableも同梱の表もこのキーを持たない)。契約不明、例外で止まり回避は容易
+  - #22 src/sionna/sys/phy_abstraction.py:1082（L3、事象: reproduced、実害: conditional） — `new_bler_table(filename_log=...)` configures logging with `logging.basicConfig(filename=..., filemode='w',
+  level=INFO)`, which does nothing once the root logger has handlers.
+    根拠: 2回目のfilename_log='b.log'でb.logが作られず出力はa.logへ、設定済みロガーではファイルが作られない、ルートがINFOのFileHandlerになり他モジュールのログも入る。force=Trueの対照で解消。ログだけ
+  で計算結果は不変
+  - #23 src/sionna/sys/link_adaptation.py:193（L2、事象: reproduced、実害: none） — `InnerLoopLinkAdaptation` accepts `sinr` together with `num_allocated_re` (the XOR check passes when `sinr_eff` is
+  None).
+    根拠: illa(sinr=,num_allocated_re=)はXOR検査を通りutils.py:58から別仕様のValueError。例外停止で回避容易、同時指定はdocstringに記載なく契約不明。sinr+sinr_effはsinr_effを静かに無視
+  - #24 src/sionna/sys/topology.py:877（L2、事象: reproduced、実害: unproven） — `HexGrid` documents `wraparound_dist` as the distance 'in the X-Y plane', but the code takes the 3D norm of UT
+  positions (with height) minus mirror cell positions (with `cell_height`).
+    根拠: wraparound_distは3Dノルム（例: 水平10mで25.539m。2D化パッチで10.0m）。ただしmirror_cell_per_ut_locのdocstringとテストは3D前提で、契約が食い違う。ライブラリ内に利用箇所はなく（gen_hexgrid_to
+  pologyは捨てる）、mirrorの選択は2Dでも3Dでも同じ。高さの二重計上は未証明。契約次第でImportant
+
+  ## 検証中に見つかった別の問題
+  - #25 src/sionna/sys/topology.py:785（L2、事象: reproduced、実害: unproven）
+    根拠: HexGridはmin_bs_ut_distを3D距離として扱う。既定のgen_hexgrid_topologyで2D最小距離がUMi 5.32m(<10m)、UMa
+  26.0m(<35m)になる。同じファイルのgen_tr38901系(topology.py:1803)は同じ既定値を『2D最小距離』と書いている。HexGrid側のdocstringに2D/3Dの記載はなく、契約不明。契約次第でImportant
+  - #26 src/sionna/sys/phy_abstraction.py:1205（L3、事象: reproduced、実害: conditional）
+    根拠: snr_dbsが降順で既定のearly_stopのとき、シミュレーションしていないSNR点がBLER=0として記録される(0 dB:
+  early_stop=Trueで0.0、Falseで1.0)。SNRの順序はどこにも書かれておらず契約不明(契約次第でImportant)
+  - #27 src/sionna/sys/phy_abstraction.py:607（L2、事象: reproduced、実害: conditional）
+    根拠: PHYAbstraction.callはsinrとnum_allocated_reの同時指定を受け付けnum_allocated_reを再計算で上書き(num_allocated_re=0でもHARQ=1)。同時指定は契約不明→Nit(契約次第でImportant)、対照実験なし
+
+  検証の記録: D:/Workspace/tmp/slop-verify-runs/20261217-113021-d593/report.md
+
+
+  Read 4 files, listed 3 directories, ran 4 shell commands
+
+● 検証役の claude -p が異常終了して判定が空になったため、verdicts.json の判定を自分でもコードと照らして確かめてから直します。対象は証明された Important の 9 件（#1, 2, 3, 4, 6, 7, 12, 13, 14）です。
+  · summary
+
+  Read 3 files, listed 2 directories, ran 4 shell commands
+
+∷ Interrupted · What should Claude do instead?
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 了解、検証結果が届くまで待って
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   e1a72816 │ repo │ Opus 5.5 │ effort:xhigh │ ctx 7% │ 5h 39% ↻23:20 │ 7d 30% ↻12/19 13:00
+  ⏵⏵ auto mode on (shift+tab to cycle)
