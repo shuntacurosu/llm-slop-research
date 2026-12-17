@@ -1,0 +1,77 @@
+== provenance ==
+sionna: D:\Workspace\tmp\sionna-e2-review\.claude\worktrees\repro-wraparound\src\sionna\__init__.py
+topology: D:\Workspace\tmp\sionna-e2-review\.claude\worktrees\repro-wraparound\src\sionna\sys\topology.py
+gen_tr38901_multicell_topology is topo's: True
+torch: 2.14.1+cu130 | config.device: cuda:0 | config.precision: single
+
+== L2: geometry invariants (precision=double, seed=7, batch=4, 10 UT/sector) ==
+[umi num_rings=2 (default)] isd=200.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=41.295% (max 80.7 m) | UTs with a BS closer than home site=6.711% | UTs with a link < min_bs_ut_dist(10.0 m)=0.000% | min d2D=11.76 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(10.0 m)=0.000% | min d2D=11.76 m
+   |d_as-is - d_fixed| >= 1 m: 43.569% of (UT,site) pairs, max 410.4 m
+[umi num_rings=1] isd=200.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=39.813% (max 75.8 m) | UTs with a BS closer than home site=6.071% | UTs with a link < min_bs_ut_dist(10.0 m)=0.000% | min d2D=11.76 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(10.0 m)=0.000% | min d2D=11.76 m
+   |d_as-is - d_fixed| >= 1 m: 42.262% of (UT,site) pairs, max 190.6 m
+[umi num_rings=0] isd=200.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(10.0 m)=0.000% | min d2D=18.08 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(10.0 m)=0.000% | min d2D=18.08 m
+   |d_as-is - d_fixed| >= 1 m: 0.000% of (UT,site) pairs, max 0.0 m
+[uma num_rings=2 (default)] isd=500.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=41.267% (max 201.8 m) | UTs with a BS closer than home site=6.579% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=36.75 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=36.75 m
+   |d_as-is - d_fixed| >= 1 m: 43.696% of (UT,site) pairs, max 1026.1 m
+[uma num_rings=1] isd=500.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=39.728% (max 189.5 m) | UTs with a BS closer than home site=5.952% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=37.36 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=37.36 m
+   |d_as-is - d_fixed| >= 1 m: 42.500% of (UT,site) pairs, max 476.5 m
+[uma num_rings=0] isd=500.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=45.19 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=45.19 m
+   |d_as-is - d_fixed| >= 1 m: 0.000% of (UT,site) pairs, max 0.0 m
+[rma num_rings=2 (default)] isd=5000.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=41.124% (max 2017.6 m) | UTs with a BS closer than home site=6.228% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=73.82 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=73.82 m
+   |d_as-is - d_fixed| >= 1 m: 43.624% of (UT,site) pairs, max 10363.3 m
+[rma num_rings=1] isd=5000.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=39.524% (max 1894.7 m) | UTs with a BS closer than home site=4.881% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=123.83 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=123.83 m
+   |d_as-is - d_fixed| >= 1 m: 42.160% of (UT,site) pairs, max 4771.5 m
+[rma num_rings=0] isd=5000.0 ut_loc identical=True calls={'orig': 1, 'fixed': 1}
+   as-is: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=123.83 m
+   fixed: pairs off-lattice=0.000% (max 0.0 m) | UTs with a BS closer than home site=0.000% | UTs with a link < min_bs_ut_dist(35.0 m)=0.000% | min d2D=123.83 m
+   |d_as-is - d_fixed| >= 1 m: 0.000% of (UT,site) pairs, max 0.0 m
+
+== reviewer example: UMi isd=200, UT (452.0,-90.0) ==
+site 7: [400.0, 0.0] site 13: [-400.0, 0.0]
+   as-is: site13 virtual xy=(466.0, -100.0), d2D=17.2 m
+   fixed: site13 virtual xy=(400.0, 346.4), d2D=439.5 m
+   rings=2: pairs with |diff|>=1 m = 42.6% (3690/8664)
+   rings=1: pairs with |diff|>=1 m = 41.3% (486/1176)
+
+(BS antenna: TR 38.901 sector pattern, UT: omni; batch 4)
+== L3: public path gen_tr38901_multicell_topology -> UMi/UMa.set_topology(*topology) -> channel(1, 1.0) ==
+   null control (as-is run twice): max |gain diff|=0 dB, serving differs=0.0%
+   links with unchanged distance: 56.1%; among them |gain diff| > 0.01 dB: 0.00% (max 0.0337 dB)
+   links with changed distance: |gain diff| median 12.2 dB, max 85.4 dB
+   of UTs whose serving sector changed, share where the as-is or fixed serving link's distance changed: 100.0%
+[umi, defaults: 19 sites, 57 sectors, 570 UT x batch 2] a.shape=(4, 570, 1, 57, 1, 23, 1) ut_loc identical=True
+   UTs whose serving sector (max CIR power) differs: 20.1%
+   as-is: geometry SIR [dB] 5/50/95% = -3.91 / 2.31 / 16.44 | coupling loss [dB] 5/50/95% = 75.81 / 103.84 / 120.86
+   fixed: geometry SIR [dB] 5/50/95% = -3.98 / 2.13 / 16.43 | coupling loss [dB] 5/50/95% = 77.08 / 104.49 / 121.17
+   per-UT |SIR as-is - SIR fixed|: >1 dB 32.9%, >3 dB 17.7%, median 0.25 dB, max 25.9 dB
+   per-UT |serving coupling loss diff|: >1 dB 18.0%, max 36.9 dB
+   largest distance error: batch 1, UT 234, BS sector 39: d2D as-is=29.6 m, fixed=437.1 m; CIR gain as-is=-119.3 dB, fixed=-166.7 dB; serving as-is=40, fixed=46; SIR as-is=22.38 dB, fixed=-0.88 dB
+   null control (as-is run twice): max |gain diff|=0 dB, serving differs=0.0%
+   links with unchanged distance: 56.2%; among them |gain diff| > 0.01 dB: 0.01% (max 0.0177 dB)
+   links with changed distance: |gain diff| median 14.0 dB, max 90.8 dB
+   of UTs whose serving sector changed, share where the as-is or fixed serving link's distance changed: 100.0%
+[uma, defaults: 19 sites, 57 sectors, 570 UT x batch 2] a.shape=(4, 570, 1, 57, 1, 24, 1) ut_loc identical=True
+   UTs whose serving sector (max CIR power) differs: 20.5%
+   as-is: geometry SIR [dB] 5/50/95% = -3.40 / 3.64 / 20.25 | coupling loss [dB] 5/50/95% = 88.56 / 116.01 / 136.21
+   fixed: geometry SIR [dB] 5/50/95% = -3.39 / 3.81 / 19.78 | coupling loss [dB] 5/50/95% = 89.25 / 116.73 / 136.26
+   per-UT |SIR as-is - SIR fixed|: >1 dB 34.2%, >3 dB 18.5%, median 0.29 dB, max 26.1 dB
+   per-UT |serving coupling loss diff|: >1 dB 19.0%, max 33.5 dB
+   largest distance error: batch 1, UT 234, BS sector 39: d2D as-is=73.9 m, fixed=1092.7 m; CIR gain as-is=-137.3 dB, fixed=-196.7 dB; serving as-is=40, fixed=44; SIR as-is=21.71 dB, fixed=-1.36 dB
+
+final check, module restored: True
