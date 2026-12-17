@@ -1,0 +1,17 @@
+sionna (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+sionna.sys.utils (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+torch: 2.14.1+cu130 cuda: True
+
+seed 0: P=0.2512 W, guaranteed per user 0.00628 W
+             new default: sum tx/P = 1.048437, min tx/(rho P/U) = 1.000000, objective = -5.073651e+03, tx[:4] = ['0.01393', '0.00628', '0.00628', '0.00628']
+             old default: sum tx/P = 1.048437, min tx/(rho P/U) = 1.000000, objective = -5.073651e+03, tx[:4] = ['0.01393', '0.00628', '0.00628', '0.00628']
+       new eps=0, 100 it: sum tx/P = 1.000000, min tx/(rho P/U) = 1.000000, objective = -5.076761e+03, tx[:4] = ['0.008348', '0.00628', '0.00628', '0.00628']
+       new eps=0, 200 it: sum tx/P = 1.000000, min tx/(rho P/U) = 1.000000, objective = -5.076761e+03, tx[:4] = ['0.008348', '0.00628', '0.00628', '0.00628']
+   new eps 1e-12, 100 it: sum tx/P = 1.000000, min tx/(rho P/U) = 1.000000, objective = -5.076761e+03, tx[:4] = ['0.008348', '0.00628', '0.00628', '0.00628']
+
+seed 1: P=0.2512 W, guaranteed per user 0.00628 W
+             new default: sum tx/P = 0.987500, min tx/(rho P/U) = 1.000000, objective = -9.343698e+03, tx[:4] = ['0.00628', '0.1287', '0.00628', '0.00628']
+             old default: sum tx/P = 1.475000, min tx/(rho P/U) = 1.000000, objective = -2.560782e+03, tx[:4] = ['0.00628', '0.06751', '0.00628', '0.06751']
+       new eps=0, 100 it: sum tx/P = 1.000000, min tx/(rho P/U) = 1.000000, objective = -2.932863e+03, tx[:4] = ['0.00628', '0.04527', '0.00628', '0.04489']
+       new eps=0, 200 it: sum tx/P = 1.000000, min tx/(rho P/U) = 1.000000, objective = -2.932863e+03, tx[:4] = ['0.00628', '0.04527', '0.00628', '0.04489']
+   new eps 1e-12, 100 it: sum tx/P = 1.000000, min tx/(rho P/U) = 1.000000, objective = -2.932863e+03, tx[:4] = ['0.00628', '0.04527', '0.00628', '0.04489']

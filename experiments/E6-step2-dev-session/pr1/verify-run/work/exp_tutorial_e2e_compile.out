@@ -1,0 +1,16 @@
+W1218 00:25:10.121000 6924 Lib\site-packages\torch\_inductor\utils.py:1806] [4/0] Not enough SMs to use max_autotune_gemm mode
+Traceback (most recent call last):
+  File "<cell 18>", line 193, in call
+  File "D:\Workspace\sionna-dev\sionna\.claude\worktrees\fix-sys-bugs\.venv\Lib\site-packages\torch\_dynamo\eval_frame.py", line 1261, in compile_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "<cell 18>", line 241, in _run_simulation
+  File "D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py", line 155, in get_pathloss
+    raise ValueError(
+ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+get_pathloss from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+direction=downlink num_ut_per_sector=1 num_slots=3 compile=True
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+*** cell 31 raised:
+exit=1

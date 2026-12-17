@@ -1,0 +1,25 @@
+            check_binary(
+                rx_tx_association,
+                name="rx_tx_association",
+                message="rx_tx_association must contain binary values",
+            )
+    
+            # Users are the receivers in downlink and the transmitters in uplink
+            num_rx, num_tx = rx_tx_association.shape
+            if direction is None:
+                if num_rx == num_tx:
+>                   raise ValueError(
+                        "direction must be specified when rx_tx_association is "
+                        "square (num_rx == num_tx)"
+                    )
+E                   ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+
+..\src\sionna\sys\utils.py:155: ValueError
+=========================== short test summary info ===========================
+FAILED oldtests\test_sys_utils_old.py::TestSysUtils::test_get_pathloss_with_association[single-cuda:0]
+FAILED oldtests\test_sys_utils_old.py::TestSysUtils::test_get_pathloss_with_association[double-cuda:0]
+FAILED oldtests\test_sys_utils_old.py::TestSysUtils::test_get_pathloss_batched_and_unbatched_association[single-cuda:0-batch_shape0]
+FAILED oldtests\test_sys_utils_old.py::TestSysUtils::test_get_pathloss_batched_and_unbatched_association[single-cuda:0-batch_shape1]
+FAILED oldtests\test_sys_utils_old.py::TestSysUtils::test_get_pathloss_batched_and_unbatched_association[double-cuda:0-batch_shape0]
+FAILED oldtests\test_sys_utils_old.py::TestSysUtils::test_get_pathloss_batched_and_unbatched_association[double-cuda:0-batch_shape1]
+6 failed, 8 passed, 7 deselected in 6.44s

@@ -1,0 +1,15 @@
+######## new nps=1
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py | num_ut_per_sector = 1
+cell 22 raised ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+cell 35 raised ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+num_bs 21 num_ut 21 rx_tx_association_ul shape (21, 21)
+######## old nps=1
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\__init__.py | num_ut_per_sector = 1
+cell 22: get_pathloss ok, pathloss_serving_cell shape (1, 21, 10, 1)
+cell 35: get_pathloss ok, pathloss_serving_cell shape (1, 21, 10, 1)
+num_bs 21 num_ut 21 rx_tx_association_ul shape (21, 21)
+######## new nps=5
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py | num_ut_per_sector = 5
+cell 22: get_pathloss ok, pathloss_serving_cell shape (1, 21, 10, 5)
+cell 35: get_pathloss ok, pathloss_serving_cell shape (1, 21, 10, 5)
+num_bs 21 num_ut 105 rx_tx_association_ul shape (21, 105)

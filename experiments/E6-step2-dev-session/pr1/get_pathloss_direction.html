@@ -1,0 +1,75 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>get_pathloss の向きの扱い（2 と 4 の比較）</title><style>
+body{font-family:"Segoe UI","Yu Gothic UI","Meiryo",sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1f2328;line-height:1.7;background:#fff}
+h1{font-size:22px;border-bottom:2px solid #d0d7de;padding-bottom:6px}
+h2{font-size:18px;margin-top:36px;border-left:5px solid #0969da;padding-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;margin:12px 0}
+.card{border:1px solid #d0d7de;border-radius:8px;padding:12px 14px;background:#f6f8fa}
+.card h3{font-size:15px;margin:0 0 8px}
+table.m{border-collapse:collapse;margin:6px 0}
+table.m td,table.m th{width:44px;height:36px;text-align:center;border:1px solid #8c959f;font-size:13px}
+table.m th{background:#eaeef2;font-weight:600}
+table.m th.corner{background:#fff;border:none;font-size:11px;color:#57606a}
+td.one{background:#ffd8a8;font-weight:700}
+td.zero{color:#8c959f}
+.ord{display:inline-block;background:#0969da;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px;margin-left:3px}
+.bad{color:#cf222e;font-weight:700}.good{color:#1a7f37;font-weight:700}.warn{color:#9a6700;font-weight:700}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+table.cmp th,table.cmp td{border:1px solid #d0d7de;padding:6px 8px;vertical-align:top}
+table.cmp th{background:#eaeef2}
+.note{font-size:13px;color:#57606a}
+.legend span{margin-right:18px}
+.box{border:2px solid #0969da;border-radius:8px;padding:10px 14px;background:#ddf4ff}
+</style></head><body>
+<h1>get_pathloss：正方行列の向きをどう扱うか（選択肢 2 と 4 の比較）</h1>
+
+<h2>1. rx_tx_association（接続の表）の読み方</h2>
+<p>行が<b>受信側</b>、列が<b>送信側</b>です。1 の入ったマスが「つながっている」リンクです。どちらが UT になるかは、下りか上りかで変わります。</p>
+<div class="row">
+ <div class="card"><h3>下り（BS → UT）：行が UT</h3><table class="m"><tr><th class="corner">受信＼送信</th><th>BS0</th><th>BS1</th></tr><tr><th>UT0</th><td class="zero">0</td><td class="one">1</td></tr><tr><th>UT1</th><td class="one">1</td><td class="zero">0</td></tr><tr><th>UT2</th><td class="one">1</td><td class="zero">0</td></tr><tr><th>UT3</th><td class="zero">0</td><td class="one">1</td></tr></table>
+  <div class="note">UT ごとに、行に 1 がちょうど 1 つ（どの BS につながるか）</div></div>
+ <div class="card"><h3>上り（UT → BS）：列が UT</h3><table class="m"><tr><th class="corner">受信＼送信</th><th>UT0</th><th>UT1</th><th>UT2</th><th>UT3</th></tr><tr><th>BS0</th><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td></tr><tr><th>BS1</th><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td></tr></table>
+  <div class="note">UT ごとに、列に 1 がちょうど 1 つ</div></div>
+</div>
+
+<h2>2. 今の不具合（上り）</h2>
+<p>今のコードは、1 のマスを<b>左上から右へ、行ごとに</b>（受信側の順に）拾います。下りなら、これで UT の順になります。上りでは、BS ごとの順になってしまいます。</p>
+<div class="row">
+ <div class="card"><h3>上り：今の拾い方（番号が出力の順）</h3><table class="m"><tr><th class="corner">受信＼送信</th><th>UT0</th><th>UT1</th><th>UT2</th><th>UT3</th></tr><tr><th>BS0</th><td class="zero">0</td><td class="one">1<span class="ord">1</span></td><td class="one">1<span class="ord">2</span></td><td class="zero">0</td></tr><tr><th>BS1</th><td class="one">1<span class="ord">3</span></td><td class="zero">0</td><td class="zero">0</td><td class="one">1<span class="ord">4</span></td></tr></table>
+  <div>出力の順：<span class="bad">UT1, UT2, UT0, UT3</span>（正しくは UT0, UT1, UT2, UT3）</div>
+  <div class="note">→ UT ごとの送信電力が、別の UT に割り当たる。エラーは出ない。</div></div>
+ <div class="card"><h3>直したあと（列ごとに拾う）</h3><table class="m"><tr><th class="corner">受信＼送信</th><th>UT0</th><th>UT1</th><th>UT2</th><th>UT3</th></tr><tr><th>BS0</th><td class="zero">0</td><td class="one">1<span class="ord">2</span></td><td class="one">1<span class="ord">3</span></td><td class="zero">0</td></tr><tr><th>BS1</th><td class="one">1<span class="ord">1</span></td><td class="zero">0</td><td class="zero">0</td><td class="one">1<span class="ord">4</span></td></tr></table>
+  <div>出力の順：<span class="good">UT0, UT1, UT2, UT3</span></div></div>
+</div>
+<p>行と列の数が違えば（この例は 2 × 4）、多い側が UT だと分かります（UT より BS が多い配置は、今の検査でエラーになります）。<b>問題は、行と列の数が同じ（正方）ときです。</b></p>
+
+<h2>3. 正方行列で起きること</h2>
+<div class="row">
+ <div class="card"><h3>(a) 単位行列：困らない</h3><table class="m"><tr><th class="corner">受信＼送信</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td class="one">1<span class="ord">1</span></td><td class="zero">0</td><td class="zero">0</td></tr><tr><th>1</th><td class="zero">0</td><td class="one">1<span class="ord">2</span></td><td class="zero">0</td></tr><tr><th>2</th><td class="zero">0</td><td class="zero">0</td><td class="one">1<span class="ord">3</span></td></tr></table>
+  <div class="note">下りと読んでも上りと読んでも、拾う順は同じ（UT i ↔ BS i）。<br>どちらと推定しても、結果は正しい。</div></div>
+ <div class="card"><h3>(b) 入れ替わりのある正方行列：困る</h3><table class="m"><tr><th class="corner">受信＼送信</th><th>0</th><th>1</th><th>2</th></tr><tr><th>0</th><td class="zero">0</td><td class="one">1</td><td class="zero">0</td></tr><tr><th>1</th><td class="zero">0</td><td class="zero">0</td><td class="one">1</td></tr><tr><th>2</th><td class="one">1</td><td class="zero">0</td><td class="zero">0</td></tr></table>
+  <div>下りと読むと：行 = UT → UT0→BS1、UT1→BS2、UT2→BS0</div>
+  <div>上りと読むと：列 = UT → UT0→BS2、UT1→BS0、UT2→BS1</div>
+  <div class="note">どの行にもどの列にも 1 がちょうど 1 つずつあるので、<b>表だけでは、どちらの読み方が正しいか決められない</b>。<br>読み方を間違えると、上りの出力の順が入れ替わる（2. と同じ不具合）。</div></div>
+</div>
+
+<h2>4. 選択肢ごとの結果</h2>
+<div class="legend"><span class="good">✓ 正しく返す</span><span class="warn">⚠ エラーで止まる（気づける）</span><span class="bad">✗ 静かに誤る</span></div>
+<table class="cmp">
+<tr><th>場合</th><th>1：形で推定（正方は下りとみなす）</th><th>2：正方は direction 必須</th><th>4：中身で推定（正方は、入れ替わりがあるときだけ direction 必須）</th></tr>
+<tr><td>行と列の数が違う（上りの 2 × 4 など）</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td></tr>
+<tr><td>正方・単位行列（3.(a)）。direction なし</td><td class="good">✓</td><td class="warn">⚠ direction を書けば ✓</td><td class="good">✓</td></tr>
+<tr><td>正方・入れ替わりあり、下り（3.(b)）。direction なし</td><td class="good">✓</td><td class="warn">⚠ direction を書けば ✓</td><td class="warn">⚠ direction を書けば ✓</td></tr>
+<tr><td>正方・入れ替わりあり、<b>上り</b>（3.(b)）。direction なし</td><td class="bad">✗（今回の不具合が残る）</td><td class="warn">⚠ direction を書けば ✓</td><td class="warn">⚠ direction を書けば ✓</td></tr>
+<tr><td>既存のテスト（4 × 4 の単位行列）</td><td class="good">そのまま通る</td><td class="warn">direction を足す修正が要る</td><td class="good">そのまま通る</td></tr>
+<tr><td>torch.compile（fullgraph）のテスト</td><td>通りやすい</td><td class="good">通りやすい（形だけで判断する）</td><td class="warn">工夫が要る（値で判断する部分がある。両方の順を計算して、テンソルの演算で選ぶ必要がある）</td></tr>
+<tr><td>作りと、テストの量</td><td>小さい</td><td class="good">小さい</td><td class="warn">大きい（「単位行列」「入れ替わり」「どちらか一方だけ成り立つ」などの場合分けと、そのテスト）</td></tr>
+</table>
+
+<h2>5. まとめ</h2>
+<div class="box">
+<p><b>安全性は 2 と 4 で同じ</b>です。どちらも「正しく返す」か「エラーで止まる」かのどちらかで、静かに誤ることはありません（1 は、3.(b) の上りで静かに誤ります）。</p>
+<p><b>違いは手間と複雑さ</b>です。4 で楽になるのは、<b>正方の単位行列</b>のときに direction を書かなくて済むことだけです。実際のシミュレーションでは UT の数が BS の数より多いのがふつうで、正方になるのはまれです（チュートリアルの呼び出しも、正方ではありません）。</p>
+<p><b>推奨は 2</b>です。作りが単純で、compile との相性もよく、代償は既存のテスト 1 本の修正だけです。4 も選べますが、まれな場合の便利さのために、作りとテストが大きくなります。</p>
+<p class="note">どちらにしても、direction を明示したときに「その向きで、UT ごとにちょうど 1 リンクか」を検査すると、指定の間違いでも静かに誤りません。</p>
+</div>
+</body></html>

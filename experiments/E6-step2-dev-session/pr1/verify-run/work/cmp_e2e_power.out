@@ -1,0 +1,20 @@
+                       TBLER: identical=True max abs diff=0.000e+00
+                         MCS: identical=True max abs diff=0.000e+00
+       # decoded bits / slot: identical=True max abs diff=0.000e+00
+         Effective SINR [dB]: identical=False max abs diff=1.024e-02
+                 OLLA offset: identical=True max abs diff=0.000e+00
+              TX power [dBm]: identical=False max abs diff=9.727e-03
+               Pathloss [dB]: identical=True max abs diff=0.000e+00
+      # allocated REs / slot: identical=True max abs diff=0.000e+00
+                   PF metric: identical=False max abs diff=8.762e-05
+  hist_pathloss_serving_cell: identical=True max abs diff=0.000e+00
+               hist_tx_power: identical=False max abs diff=8.929e-01
+            hist_olla_offset: identical=True max abs diff=0.000e+00
+               hist_sinr_eff: identical=False max abs diff=2.190e-03
+              hist_pf_metric: identical=False max abs diff=3.230e-04
+       hist_num_decoded_bits: identical=True max abs diff=0.000e+00
+              hist_mcs_index: identical=True max abs diff=0.000e+00
+                   hist_harq: identical=True max abs diff=0.000e+00
+       hist_num_allocated_re: identical=True max abs diff=0.000e+00
+e2e_dl10_new.npz: scheduled entries 420, tx min 398.10406 max 398.10995 W, max |tx/P-1| 7.81e-06, median 1.79e-07
+e2e_dl10_new_oldpc.npz: scheduled entries 420, tx min 398.00000 max 399.00000 W, max |tx/P-1| 2.24e-03, median 5.48e-06

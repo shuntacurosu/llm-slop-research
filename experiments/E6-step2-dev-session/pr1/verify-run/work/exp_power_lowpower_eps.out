@@ -1,0 +1,11 @@
+sionna (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+sionna.sys.utils (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+torch: 2.14.1+cu130 cuda: True
+seed 0   default (eps_x=1e-5, eps_y=1e-4): sum tx / P = 1.048437
+seed 0                       eps_y=0 only: sum tx / P = 1.000001
+seed 0                       eps_x=0 only: sum tx / P = 1.000000
+seed 0                   eps_y=1e-12 only: sum tx / P = 1.000001
+seed 1   default (eps_x=1e-5, eps_y=1e-4): sum tx / P = 0.987500
+seed 1                       eps_y=0 only: sum tx / P = 0.999999
+seed 1                       eps_x=0 only: sum tx / P = 1.000000
+seed 1                   eps_y=1e-12 only: sum tx / P = 0.999999

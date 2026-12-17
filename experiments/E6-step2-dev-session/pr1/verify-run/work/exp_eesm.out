@@ -1,0 +1,22 @@
+sionna (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+sionna.sys.utils (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+torch: 2.14.1+cu130 cuda: True
+new EESM from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\effective_sinr.py
+old EESM from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\sys\effective_sinr.py
+new: beta_tensor shape (2, 29), table2 beta[27]=132.5, table2 beta[28]=0, table1 beta[28]=34.28
+   mcs_table_index=1, mcs_index=[[27, 28, 5]] -> sinr_eff [[9.999998092651367, 9.999999046325684, 10.0]]
+   mcs_table_index=2, mcs_index=[[27, 28, 5]] -> sinr_eff [[10.000008583068848, nan, 10.0]]
+old: beta_tensor shape (2, 29), table2 beta[27]=132.5, table2 beta[28]=0, table1 beta[28]=34.28
+   mcs_table_index=1, mcs_index=[[27, 28, 5]] -> sinr_eff [[9.999999046325684, 9.999999046325684, 10.0]]
+   mcs_table_index=2, mcs_index=[[27, 28, 5]] -> sinr_eff [[10.0, nan, 10.0]]
+control (padding replaced by a positive beta): sinr_eff [[10.000008583068848, 10.000008583068848, 10.0]]
+
+PHYAbstraction (public API)
+mcs_category=0 check_mcs_index_validity=True: raised ValueError: Invalid MCS index for the selected table and configuration
+mcs_category=0 check_mcs_index_validity=False: num_decoded_bits [[0, 0, 0]] harq [[0, 0, 0]] sinr_eff [[10.000008583068848, nan, 10.0]] tbler [[0.9293517470359802, inf, inf]] bler [[0.9293517470359802, inf, inf]]
+mcs_category=1 check_mcs_index_validity=True: raised ValueError: Invalid MCS index for the selected table and configuration
+mcs_category=1 check_mcs_index_validity=False: num_decoded_bits [[0, 0, 24]] harq [[0, 0, 1]] sinr_eff [[10.000008583068848, nan, 10.0]] tbler [[0.9974996447563171, inf, 0.0]] bler [[0.9974996447563171, inf, 0.0]]
+decode_mcs_index(idx=27, table=2, cat=0) -> [[8], [0.92578125]]
+decode_mcs_index(idx=28, table=2, cat=0) -> raised ValueError: Invalid MCS index for the selected table and configuration
+decode_mcs_index(idx=27, table=2, cat=1) -> [[8], [0.92578125]]
+decode_mcs_index(idx=28, table=2, cat=1) -> raised ValueError: Invalid MCS index for the selected table and configuration

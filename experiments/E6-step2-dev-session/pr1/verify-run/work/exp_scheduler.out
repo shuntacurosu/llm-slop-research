@@ -1,0 +1,20 @@
+sionna (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+sionna.sys.utils (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+torch: 2.14.1+cu130 cuda: True
+new scheduler from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\scheduling.py
+old scheduler from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\sys\scheduling.py
+rate_achievable_curr_slot[0] (rows: PRB, cols: UT):
+ tensor([[0., 0., 0.],
+        [0., 1., 1.],
+        [0., 1., 1.],
+        [0., 1., 1.]], dtype=torch.float64)
+new: slot 4: PRB->UT map [0, 1, 1, 1], PRB0 scheduled UTs [0], num_allocated_re per UT [1, 3, 0], pf_metric PRB0 [0.0, 0.0, 0.0]
+old: slot 4: PRB->UT map [0, 1, 1, 1], PRB0 scheduled UTs [0], num_allocated_re per UT [1, 3, 0], pf_metric PRB0 [0.0, 0.0, 0.0]
+control (unschedule all-zero PRBs): slot 4: PRB->UT map [0, 1, 1, 1], PRB0 scheduled UTs [], num_allocated_re per UT [0, 3, 0], pf_metric PRB0 [0.0, 0.0, 0.0]
+old: all-zero rates, past=0: scheduled UT [0], pf_metric [0.0, 0.0, 0.0]
+new: all-zero rates, past=0: scheduled UT [0], pf_metric [0.0, 0.0, 0.0]
+
+Downstream: downlink_fair_power_control (56 dBm, rho=0.5, fairness=0)
+new/old scheduler: num_allocated_re [1, 3, 0]  tx_power[W] [99.527, 298.574, 0.0] (sum 398.10)  share UT0 0.250  utility [11.5082, 34.5245, 0.0]
+control: num_allocated_re [0, 3, 0]  tx_power[W] [0.0, 398.099, 0.0] (sum 398.10)  share UT0 0.000  utility [0.0, 35.3876, 0.0]
+Note: utility of UT0 is computed by power control from pathloss; the scheduler's achievable rate of UT0 on its RE is 0.

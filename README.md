@@ -24,6 +24,7 @@ LLM の出力に含まれる **slop** を調べ、それを取り除けるか（
 | [E3](experiments/E3-loop-rule/) | CLAUDE.md の「重大な指摘がなくなるまで繰り返す」規則が、指摘の数に与える影響 | 完了 |
 | [E4](experiments/E4-verify-stage/) | `/code-review`（見つける係）と、実行できる検証の段階を組み合わせる | 完了 |
 | [E5](experiments/E5-verify-runner/) | 検証の本体（[plugins/slop-verify](plugins/slop-verify/)）を作り、E4 と同じ入力で試す | 進行中 |
+| [E6](experiments/E6-step2-dev-session/) | 手順 2（sionna の修正）を、slop-verify を読み込んだ別の開発セッションで行う | 進行中（PR 1 マージ済み） |
 
 研究ノート: [notes/2026-12-16-code-review-slop.md](notes/2026-12-16-code-review-slop.md)
 

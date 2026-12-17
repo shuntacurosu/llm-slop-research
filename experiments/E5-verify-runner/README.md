@@ -265,7 +265,18 @@ mod が検証を引き継いだ。検証基準は v0.4 の候補。
   - 結果（report.md、verdicts.json、スクリプト）を回収し、点検できる。
   - 検証の途中経過や判断が、メインの文脈に入らない（未検証の指摘がメインに渡らない）。
   - 20〜40 分の実行に耐える。mod の再読み込みやセッションの終了への耐性が、今より悪くならない。
-- **候補（未調査）**: mod の `$.agent.spawn`（`cwd`、`subagentType`、`parentAgentId` を指定できる）、サブエージェントの定義（.claude/agents）、Workflow。
+- **利用者の判断（2026-12-18）**: 予算の上限（USD）は条件から外す。確かめるのは **worktree** と **メモリ** の 2 点。
+- **型定義とドキュメントで分かったこと**（机上。未実験）:
+  - `$.agent.register` でサブエージェントの種類を定義できる（モデル、effort、権限モード、使えるツール、最大ターン数、`omitClaudeMd`、`memory`、`isolation: "worktree"`）。`$.agent.spawn` で、`cwd` を指定して起動できる。
+  - `isolation: "worktree"` の worktree は、`worktree.baseRef`（`fresh`: 最新の main、`head`: 今の HEAD）から作られ、追跡されているファイルだけを含む。**未コミットの変更は入らない**（https://code.claude.com/docs/en/worktrees ）。
+  - mod の `vcs.isolate`（または `WorktreeCreate` フック）で、mod が用意したフォルダを、その worktree として渡せる。未コミットの変更を含めて写した worktree を、プロジェクトの外（どのリポジトリの外）に置いて使える見込み。片付けは `vcs.release`（`WorktreeRemove`）。
+  - worktree の中のサブエージェントには、main の checkout への編集やコマンドを止める検査がかかる（`claude -p` にはない安全策）。
+  - worktree の中のサブエージェントは、指示のファイル（CLAUDE.md）をメインの会話から受け継ぐ。`omitClaudeMd` で外せる見込み。
+  - **プロジェクトの auto memory がサブエージェントに入るかは、型定義にもドキュメントにも書かれていない。**
+  - 経過は、ふつうのサブエージェントとしてタスクの一覧に出る見込み（利用者の「経過をのぞきたい」という要望を満たす）。
+- **E7 で確かめること**:
+  1. `vcs.isolate` で渡した、写した worktree（プロジェクトの外）で、サブエージェントの検証役が動けるか。
+  2. その検証役の文脈に、プロジェクトの MEMORY.md や CLAUDE.md が入らないか（`omitClaudeMd` の効き目も含む）。
 
 ## 制約
 

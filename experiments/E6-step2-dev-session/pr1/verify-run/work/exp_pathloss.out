@@ -1,0 +1,72 @@
+sionna (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+sionna.sys.utils (new) from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+torch: 2.14.1+cu130 cuda: True
+old utils from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\sys\utils.py
+
+======================================================================
+Finding 1: square association without direction
+======================================================================
+[[1]]: new(no direction) -> ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+[[1]]: old              -> ok, serving shape (2, 1, 3)
+   new(direction=downlink) -> ok; equal to old output: True
+   new(direction=uplink) -> ok; equal to old output: True
+   old == downlink definition (user=rx): True
+eye(3): new(no direction) -> ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+eye(3): old              -> ok, serving shape (2, 3, 3)
+   new(direction=downlink) -> ok; equal to old output: True
+   new(direction=uplink) -> ok; equal to old output: True
+   old == downlink definition (user=rx): True
+perm 3x3: new(no direction) -> ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+perm 3x3: old              -> ok, serving shape (2, 3, 3)
+   new(direction=downlink) -> ok; equal to old output: True
+   new(direction=uplink) -> ok; equal to old output: False
+   old == downlink definition (user=rx): True
+
+======================================================================
+Finding 2: association shape not matching h_freq
+======================================================================
+new, direction=downlink -> ok
+  serving shape: (2, 4, 3)  pathloss_all shape: (2, 4, 2, 3)
+  all rows equal pathloss_all[..., r, 1, :]: True
+new, direction=None -> ValueError: rx_tx_association must define exactly one serving link per user
+old -> ValueError: rx_tx_association must define exactly one serving link per user
+control (new + shape check) -> ValueError: shape mismatch (control patch)
+-- fewer BS columns than h_freq's num_tx: h num_rx=4, num_tx=3, assoc 4x2
+new -> ok | old -> ok
+  new serving == pathloss[u, assoc-col]: True
+  old serving == pathloss[u, assoc-col]: False
+-- 1-row association, uplink broadcast: h num_rx(BS)=2,num_tx(UT)=4, assoc [[1],[0]] direction=uplink
+new -> ok (2, 4, 3)
+old -> ValueError: rx_tx_association must define exactly one serving link per user
+-- more rows than h_freq num_rx (assoc 3x2 with h 4x2, downlink)
+new -> RuntimeError: The expanded size of the tensor (4) must match the existing size (3) at non-singleton dimension 1.  Target sizes: [2, 4, 1, 3].  Tensor 
+
+======================================================================
+Finding 6: more BSs than users, direction not given
+======================================================================
+invalid DL [[1,1,0],[0,0,1]]
+   new(no dir) -> ok (2, 3, 3)
+   old         -> ok (2, 3, 3)
+   new(direction=downlink) -> ValueError: rx_tx_association must define exactly one serving link per user 
+valid DL [[0,0,1],[1,0,0]]
+   new(no dir) -> ValueError: rx_tx_association must define exactly one serving link per user 
+   old         -> ValueError: rx_tx_association must define exactly one serving link per user 
+   new(direction=downlink) -> ok (2, 2, 3)
+
+======================================================================
+Finding 7: uplink order
+======================================================================
+old order: ['UT0', 'UT2', 'UT1', 'UT3']
+new order: ['UT0', 'UT1', 'UT2', 'UT3']
+grouped by BS ([num_bs, 2]) old: [['UT0', 'UT2'], ['UT1', 'UT3']]
+grouped by BS ([num_bs, 2]) new: [['UT0', 'UT1'], ['UT2', 'UT3']]
+tutorial-like contiguous UL association (21 BS x 5 UT): new == old: True
+tutorial-like contiguous DL association: new == old: True
+
+======================================================================
+Finding 8: test helper get_pathloss_compiled
+======================================================================
+helper from: D:\Workspace/tmp/slop-verify-20261217-151915-6c3f/test/unit/sys\sys_utils.py
+signature: (a: torch.Tensor, rx_tx_association: Optional[torch.Tensor] = None, precision: Optional[Literal['single', 'double']] = None) -> Tuple[torch.Tensor, Optional[torch.Tensor]]
+get_pathloss_compiled(h, eye(3)) -> ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+get_pathloss_compiled(h 4x2, rect assoc) -> ok

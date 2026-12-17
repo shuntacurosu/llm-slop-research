@@ -1,0 +1,54 @@
+######## new uplink nps=1 
+    raise ValueError(
+ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+direction=uplink num_ut_per_sector=1 num_slots=5 compile=False
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+*** cell 31 raised:
+######## old uplink nps=1 
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\__init__.py
+direction=uplink num_ut_per_sector=1 num_slots=5 compile=False
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+                   TBLER: mean=0.1333  n=21
+                     MCS: mean=18.9  n=21
+          TX power [dBm]: mean=22.6  n=21
+           Pathloss [dB]: mean=100.1  n=21
+FINISHED
+######## new downlink nps=1 patchdir
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+direction=downlink num_ut_per_sector=1 num_slots=5 compile=False
+control: tutorial's get_pathloss now passes direction= downlink
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+                   TBLER: mean=0.381  n=21
+                     MCS: mean=7.781  n=21
+          TX power [dBm]: mean=56  n=21
+           Pathloss [dB]: mean=99.96  n=21
+FINISHED
+######## new uplink nps=1 patchdir
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+direction=uplink num_ut_per_sector=1 num_slots=5 compile=False
+control: tutorial's get_pathloss now passes direction= uplink
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+                   TBLER: mean=0.1333  n=21
+                     MCS: mean=18.9  n=21
+          TX power [dBm]: mean=22.6  n=21
+           Pathloss [dB]: mean=100.1  n=21
+FINISHED
+######## new downlink nps=10 
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+direction=downlink num_ut_per_sector=10 num_slots=5 compile=False
+num_bs 21 num_ut 210 rx_tx_association shape (210, 21)
+                   TBLER: mean=0.507  n=210
+                     MCS: mean=4.972  n=210
+          TX power [dBm]: mean=56  n=210
+           Pathloss [dB]: mean=97.73  n=210
+FINISHED
+######## new uplink nps=10 
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+direction=uplink num_ut_per_sector=10 num_slots=5 compile=False
+num_bs 21 num_ut 210 rx_tx_association shape (21, 210)
+                   TBLER: mean=0.005291  n=210
+                     MCS: mean=11.46  n=210
+          TX power [dBm]: mean=21.51  n=210
+           Pathloss [dB]: mean=97.73  n=210
+FINISHED

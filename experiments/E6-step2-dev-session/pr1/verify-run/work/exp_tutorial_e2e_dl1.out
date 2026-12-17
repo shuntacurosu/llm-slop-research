@@ -1,0 +1,30 @@
+######## new downlink nps=1
+Traceback (most recent call last):
+  File "D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\phy\block.py", line 90, in forward
+    return self.call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<cell 18>", line 193, in call
+  File "<cell 18>", line 241, in _run_simulation
+  File "D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py", line 155, in get_pathloss
+    raise ValueError(
+ValueError: direction must be specified when rx_tx_association is square (num_rx == num_tx)
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\__init__.py
+get_pathloss from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\src\sionna\sys\utils.py
+direction=downlink num_ut_per_sector=1 num_slots=5 compile=False
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+*** cell 31 raised:
+######## old downlink nps=1
+sionna from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\__init__.py
+get_pathloss from: D:\Workspace\tmp\slop-verify-20261217-151915-6c3f\slop-exp\src_old\sionna\sys\utils.py
+direction=downlink num_ut_per_sector=1 num_slots=5 compile=False
+num_bs 21 num_ut 21 rx_tx_association shape (21, 21)
+                   TBLER: mean=0.381  n=21
+                     MCS: mean=7.781  n=21
+   # decoded bits / slot: mean=117.8  n=21
+     Effective SINR [dB]: mean=0.5793  n=21
+             OLLA offset: mean=1.122  n=21
+          TX power [dBm]: mean=56  n=21
+           Pathloss [dB]: mean=99.96  n=21
+  # allocated REs / slot: mean=128  n=21
+               PF metric: mean=0.4685  n=21
+FINISHED

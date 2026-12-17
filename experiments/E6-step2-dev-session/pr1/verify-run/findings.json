@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "file": "src/sionna/sys/utils.py",
+    "line": 154,
+    "summary": "`get_pathloss` now raises ValueError for every square `rx_tx_association` when `direction` is not given. Before this change these calls worked, including cases where both directions give the same result: a single link `[[1]]` and the identity association. Callers that never pass `direction` now crash, for example the End-to-End_Example and Power_Control tutorials when `num_ut_per_sector=1`. The existing tests had to add `direction=\"downlink\"` to keep passing. Fix: when `direction is None` and the association equals its transpose, accept it without a direction; otherwise warn and fall back to the old behaviour instead of raising. Also update the tutorials to pass `direction`.",
+    "failure_scenario": "get_pathloss(h, torch.tensor([[1]])) with 1 BS and 1 UT -> ValueError 'direction must be specified when rx_tx_association is square' (confirmed by running it). The same happens in the E2E tutorial with num_ut_per_sector=1 (num_ut == num_bs), which worked before this change.",
+    "severity": "important"
+  },
+  {
+    "id": 2,
+    "file": "src/sionna/sys/utils.py",
+    "line": 183,
+    "summary": "An association whose shape does not match `h_freq` is silently broadcast, so the function returns a full-size, wrong serving pathloss. `serving_bs.reshape(-1, 1, 1).expand(*pathloss_ut_bs.shape[:-2], 1, ...)` stretches a single user row over every receiver. An association with fewer BS columns than `h_freq`'s `num_tx` is also accepted. The old `sum == max(shape)` check rejected some of these inputs, for example `[[0, 1]]`. Fix: check `rx_tx_association.shape == pathloss_all_pairs.shape[-3:-1]` and raise ValueError when they differ.",
+    "failure_scenario": "h_freq with num_rx=4 and num_tx=2, rx_tx_association=[[0,1]], direction='downlink' -> returns shape [..., 4, n_sym], with every receiver given BS1's pathloss and no error (confirmed). The old code raised for this input.",
+    "severity": "important"
+  },
+  {
+    "id": 3,
+    "file": "src/sionna/sys/scheduling.py",
+    "line": 251,
+    "summary": "When every user has zero achievable rate on a resource, all PF metrics are 0 and `argmax` still gives the resource to user 0. This contradicts the new docstring and test wording that a zero-rate user is never scheduled. The out-of-coverage user then receives allocated REs, and downlink power control spends BS power on it. Fix: mark resources where `rate_achievable_curr_slot.max(-1) <= 0` as unscheduled, or document that user 0 is the fallback.",
+    "failure_scenario": "On a PRB where all users have rate_achievable_curr_slot = 0, is_scheduled[..., 0, :] is True. num_allocated_re for UT0 becomes > 0, and downlink_fair_power_control gives UT0 at least its guaranteed power share for zero rate.",
+    "severity": "pre_existing"
+  },
+  {
+    "id": 4,
+    "file": "src/sionna/sys/effective_sinr.py",
+    "line": 412,
+    "summary": "EESM returns NaN when `mcs_index` is valid for the largest table but past the end of the selected table. `beta_tensor` is zero-padded, so the lookup returns beta = 0. In the new code, `-sinr/0` gives -inf, the logsumexp gives -inf, and `-0 * -inf` is NaN, which neither the clamp nor the final `where` removes. Fix: validate `mcs_index` against the length of the selected table, or pad `beta_tensor` with NaN/inf and raise on a match.",
+    "failure_scenario": "EESM()(sinr=10 everywhere, mcs_index=28, mcs_table_index=2): table 2 has 28 entries (0-27) -> sinr_eff = nan (confirmed). The NaN then reaches the BLER and throughput outputs of PHYAbstraction.",
+    "severity": "pre_existing"
+  },
+  {
+    "id": 5,
+    "file": "src/sionna/sys/power_control.py",
+    "line": 491,
+    "summary": "Normalizing by `power_unit = P / sum(r_u)` makes the default `eps_x`/`eps_y` coarser in Watt whenever the power per RE is above 1 W, which is the docstring example's regime. In that case per-user accuracy gets about 40x worse, even in double precision. Callers that tuned `eps_x`/`eps_y` in Watt now silently get different tolerances. The new doc names only `eps_x`, although the outer `eps_y` is also in the new unit and the inner `eps_y` has no unit. Fix: use `min(1 W, P / sum r_u)` as the unit, or scale the default tolerances so they never get coarser than before. Also document `eps_y` correctly.",
+    "failure_scenario": "56 dBm, num_allocated_re=1, 20 UTs, double precision, compared with a high-accuracy reference: maximum per-user relative error goes from 3.7e-7 to 5.4e-6 at fairness 0, and from 5.1e-7 to 1.9e-5 at fairness 2 (measured).",
+    "severity": "nit"
+  },
+  {
+    "id": 6,
+    "file": "src/sionna/sys/utils.py",
+    "line": 159,
+    "summary": "With more BSs than users and no `direction`, the direction is inferred the wrong way. A valid downlink association is then rejected with a misleading 'exactly one serving link per user' message instead of being told to set `direction`. An invalid downlink association can pass as uplink and return one entry per BS. Fix: when the inferred user axis cannot hold exactly one link per row, raise a direction-specific error that says to pass `direction`.",
+    "failure_scenario": "Downlink with 2 UTs and 3 BSs, association [[1,1,0],[0,0,1]], where UT0 has two serving links, and no direction -> inferred as uplink, accepted, and returns shape [..., 3, n_sym] (confirmed). The valid [[0,0,1],[1,0,0]] -> 'must define exactly one serving link per user'.",
+    "severity": "nit"
+  },
+  {
+    "id": 7,
+    "file": "src/sionna/sys/utils.py",
+    "line": 161,
+    "summary": "The order of the uplink serving pathloss changes silently, from BS-major to user index. Callers that reshape the output by BS, like the tutorials' `group_by_bs` / `_group_by_sector`, were right before for any association with an equal number of UTs per BS. Now they are right only when each BS's UTs are contiguous. Fix: add a changelog or deprecation note, and check that downstream code that groups by BS does not depend on the old order.",
+    "failure_scenario": "Uplink association [[1,0,1,0],[0,1,0,1]] (UT0 and UT2 on BS0): the old output order [UT0, UT2, UT1, UT3] reshaped to [num_bs, 2] grouped correctly. The new order [UT0, UT1, UT2, UT3] puts UT1 under BS0.",
+    "severity": "nit"
+  },
+  {
+    "id": 8,
+    "file": "test/unit/sys/sys_utils.py",
+    "line": 359,
+    "summary": "The test helper `get_pathloss_compiled` wraps `get_pathloss` but does not accept or pass on the new `direction` argument. It therefore cannot be used with square associations and always relies on direction inference. Fix: add a `direction=None` parameter and pass it through.",
+    "failure_scenario": "get_pathloss_compiled(h, torch.eye(3)) -> ValueError 'direction must be specified', and the caller has no way to supply direction through the helper.",
+    "severity": "nit"
+  }
+]
