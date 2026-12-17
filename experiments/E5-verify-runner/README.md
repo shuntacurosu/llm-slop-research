@@ -130,10 +130,33 @@ E4 の結果（β=0.5 で 149 スロット目に NaN になり、ほかの UT �
 - **限界**: この規則は id 11 の食い違いから作ったので、id 11 で効くのは当然に近い。
   ほかの判定が動かないこと（新しい規則で探す範囲が広がり、過剰に Important が増えないこと）は、全件の試験で確かめる必要がある。
 
+## 対話のセッションで `agent.report` が呼ばれるか（[obs-code-review-interactive/](obs-code-review-interactive/)）
+
+psmux（tmux）で対話のセッションを立ち上げ、観察用の mod を `--plugin-dir` で読み込ませた。
+E5 と同じ小さな差分に、`/code-review medium` を 1 回実行した。
+
+- **呼ばれたイベントの順番**:
+  1. `skill.prompt`（code-review）
+  2. `turn.start`（agentId つき）
+  3. `tool.call`（Bash × 4）
+  4. `turn.complete`（同じ agentId。`e.answer` に 8 件、important 3・nit 5）
+  5. **`agent.report`**（同じ agentId）
+  6. メインの `turn.start`（本文は task-notification）
+- **`agent.report` は呼ばれた。** `claude -p` では呼ばれなかったが、対話のセッションで裏で動く `/code-review` では呼ばれる。
+  - `subagentType` は `general-purpose`、`provider` は `{ plugin: "engine", tier: "core" }`、`status` は `completed`。
+    これだけでは `/code-review` と見分けられないので、`skill.prompt` → `turn.start` でつないだ agentId で見分ける。
+  - `text` は**nit を除いた後**の報告（important 3 件）。全件は、直前（約 1 秒前）の `turn.complete` の `e.answer` にある。
+  - 何もしない場合の `next(e)` の結果は `{ text, review: "cleared" }`（auto mode の確認を通ったという印）。
+- **メインの反応**: 報告を受け取ると、メインはすぐにファイルを読み、コマンドを実行して指摘 1・2 を「確認済み」とした。そのうえで、修正の案を示して進めてよいかを尋ねた。
+  未検証の指摘が届くと、メインがすぐ動くことを確かめられた（今回は修正の前に止まった）。
+
+この結果から、mod の形③（`agent.report` で報告を引き取り、検証済みの報告をメインに渡す）は作れる見込みになった。
+全件（nit を含む）は `turn.complete` で先に受け取れる。
+
 ## 未決定（利用者の判断待ち）
 
 - v0.4 の候補を、全件（18 件）で試すか。いつ試すか（約 7 USD・約 22 分。mod の試験と一緒に行うこともできる）。
-- mod の形（③ 差し替えを目標にする案）と、その前提になる「対話のセッションで `agent.report` が呼ばれるか」の確認。
+- mod の形③（差し替え）の作り方の細部（報告を引き取ったあと、検証済みの報告をどう届けるか）。
 - 同じ入力で検証役を 2 本走らせ、判定が割れたものだけを再検証する方式にするか（費用は 2 倍）。
 
 ## 制約
