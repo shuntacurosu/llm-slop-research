@@ -1,0 +1,25 @@
+diff --git a/src/sionna/sys/utils.py b/src/sionna/sys/utils.py
+index 0974a51a..52195b2e 100644
+--- a/src/sionna/sys/utils.py
++++ b/src/sionna/sys/utils.py
+@@ -269,3 +269,20 @@ def spread_across_subcarriers(
+         *tx_power.shape[:-4], num_tx, -1, num_ofdm_sym, num_subcarriers
+     )
+     return tx_power
++
++
++def moving_average(x, window):
++    """Return the moving average of ``x`` over ``window`` samples.
++
++    The output has ``len(x) - window + 1`` elements.
++    """
++    out = []
++    for i in range(len(x) - window):
++        out.append(sum(x[i:i + window]) / window)
++    return out
++
++
++def clamp(v, lo, hi):
++    """Clamp ``v`` into [lo, hi]."""
++    tmp = 0
++    return max(lo, min(v, hi))

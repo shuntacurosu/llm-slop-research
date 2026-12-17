@@ -1,0 +1,31 @@
+topology from: D:\Workspace\tmp\slop-verify-20261217-123740-2999\src\sionna\sys\topology.py
+== num_rings=1: 7 sites
+  site lattice coords integral: True
+  code wrap vectors (isd units): [(0.0, 0.0), (1.732, 2.0), (2.598, -0.5), (0.866, -2.5), (-1.732, -2.0), (-2.598, 0.5), (-0.866, 2.5)]
+  code wrap vectors lattice coords: [(0.0, 0.0), (0.577, 2.309), (2.887, -0.577), (2.309, -2.887), (-0.577, -2.309), (-2.887, 0.577), (-2.309, 2.887)]
+  |v| code: [0.0, 2.6458, 2.6458, 2.6458, 2.6458, 2.6458, 2.6458]  expected sqrt(N)= 2.6458
+  angles code [deg]: [49.1, -10.9, -70.9, -130.9, 169.1, 109.1]
+  angles fixed [deg]: [19.1, 79.1, 139.1, -160.9, -100.9, -40.9]
+  [code] ring-2 lattice points: 19, uncovered by images: 12, max multiplicity 1
+  [fixed] ring-2 lattice points: 19, uncovered by images: 0, max multiplicity 1
+== num_rings=2: 19 sites
+  site lattice coords integral: True
+  code wrap vectors (isd units): [(-0.0, 0.0), (-4.33, 0.5), (-1.732, 4.0), (2.598, 3.5), (4.33, -0.5), (1.732, -4.0), (-2.598, -3.5)]
+  code wrap vectors lattice coords: [(-0.0, 0.0), (-4.619, 0.577), (-4.041, 4.619), (0.577, 4.041), (4.619, -0.577), (4.041, -4.619), (-0.577, -4.041)]
+  |v| code: [0.0, 4.3589, 4.3589, 4.3589, 4.3589, 4.3589, 4.3589]  expected sqrt(N)= 4.3589
+  angles code [deg]: [173.4, 113.4, 53.4, -6.6, -66.6, -126.6]
+  angles fixed [deg]: [23.4, 83.4, 143.4, -156.6, -96.6, -36.6]
+  [code] ring-3 lattice points: 37, uncovered by images: 18, max multiplicity 1
+  [fixed] ring-3 lattice points: 37, uncovered by images: 0, max multiplicity 1
+== public API: gen_tr38901_multicell_topology + UMa channel distances
+  num_rings=1: UT-sector pairs=17640, fraction with |d_code-d_fixed|>1 m: 0.429; max diff 484.7 m; mean d_code 466.6 m vs d_fixed 466.0 m
+    virtual BS positions not on site lattice: 0.399 of entries
+    pairs where code distance > correct torus distance: 0.217; where smaller: 0.212
+    [code] site-level geometric SIR (omni, NLoS PL) median 5.95 dB, 5%-ile -0.65 dB
+    [fixed] site-level geometric SIR (omni, NLoS PL) median 5.96 dB, 5%-ile -1.11 dB
+  num_rings=2: UT-sector pairs=129960, fraction with |d_code-d_fixed|>1 m: 0.436; max diff 1036.1 m; mean d_code 765.5 m vs d_fixed 765.7 m
+    virtual BS positions not on site lattice: 0.412 of entries
+    pairs where code distance > correct torus distance: 0.219; where smaller: 0.217
+    [code] site-level geometric SIR (omni, NLoS PL) median 5.44 dB, 5%-ile -1.42 dB
+    [fixed] site-level geometric SIR (omni, NLoS PL) median 5.41 dB, 5%-ile -1.53 dB
+  channel scenario distance_2d == |bs_virtual_loc - ut| : True (2, 57, 285)

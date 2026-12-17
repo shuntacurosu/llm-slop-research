@@ -1,0 +1,40 @@
+topology from: D:\Workspace\tmp\slop-verify-20261217-123740-2999\src\sionna\sys\topology.py
+== #8
+  single R=   1.000: roundtrip failures 12/169; examples [((-5, 1), (-5, 0)), ((-5, 2), (-5, 1)), ((-3, 1), (-3, 0)), ((-3, 2), (-3, 1))]
+  single R=   0.100: roundtrip failures 12/169; examples [((-5, 3), (-5, 2)), ((-5, 5), (-5, 4)), ((-3, 3), (-3, 2)), ((-3, 5), (-3, 4))]
+  single R= 288.675: roundtrip failures 12/169; examples [((-5, 1), (-5, 0)), ((-5, 2), (-5, 1)), ((-3, 1), (-3, 0)), ((-3, 2), (-3, 1))]
+  double R=   1.000: roundtrip failures 0/169; examples []
+  double R=   0.100: roundtrip failures 0/169; examples []
+  double R= 288.675: roundtrip failures 26/169; examples [((-5, -6), (-4, -6)), ((-5, -5), (-4, -5)), ((-5, -4), (-4, -4)), ((-5, -3), (-4, -3))]
+  offset (1,1) -> euclid [1.5, 2.598076105117798] -> offset [1, 0]
+  Hexagon(coord_type='euclid', coord=euclid(1,1)).coord_offset = [1, 0]  coord_euclid = [1.5, 0.8660253882408142]
+  HexGrid(center_loc=euclid(1,1), 'euclid').cell_loc[0] = [1.5, 0.8660253882408142, 0.0]  (expected [1.5, 2.598076105117798] )
+  control (round) roundtrip failures single R=1: 0
+== #12
+  max_bs_ut_dist=40.0: NaN fraction 0.000; 3D dist min 32.47 max 42.06; fraction d3<35: 0.311, d3>40.0: 0.089
+  max_bs_ut_dist=20.0: raised ValueError: min_bs_ut_dist must not exceed max_bs_ut_dist
+  default max (cell radius 288.7): fraction d3<35: 0.0000; NaN False
+  gen_hexgrid_topology(uma, max=20) raised ValueError min_bs_ut_dist must not exceed max_bs_ut_dist
+== #7
+  sector-0 angle range: 0.0 120.0  N = 280000
+  sector area 0.8660 (expected 2*sqrt(3)/2*... = 0.8660)
+  wedge [25,35) deg: normalized area density 1.100 (count 23340; binomial SE ~0.007)
+  wedge [55,60) deg: normalized area density 0.868 (count 11682; binomial SE ~0.008)
+  wedge [0,5) deg: normalized area density 0.871 (count 11725; binomial SE ~0.008)
+  wedge [85,95) deg: normalized area density 1.089 (count 23109; binomial SE ~0.007)
+  control wedge [25,35): normalized density 0.997 (count 21150)
+  control wedge [55,60): normalized density 1.008 (count 13568)
+  control wedge [0,5): normalized density 1.012 (count 13628)
+  control wedge [85,95): normalized density 0.998 (count 21174)
+  mean 2D distance to own cell: code 0.6049 +- 0.0004; control 0.6088 +- 0.0004 (R=1)
+  95th pct distance: code 0.8912; control 0.8970
+  fraction beyond 0.9R: code 0.0410; control 0.0468
+  [code] omni geometric SIR (PL exp 3.76, wraparound): median 6.264 dB, 5%-ile -1.214 dB, mean 8.709 +- 0.021
+  [control] omni geometric SIR (PL exp 3.76, wraparound): median 6.168 dB, 5%-ile -1.277 dB, mean 8.605 +- 0.021
+== #18
+  center (0, 0) (offset): plotted mirror centres not at true wraparound mirror positions: 0/42; first mirror grid shift (plotted) [4.5, 0.866]
+  center (2, 0) (offset): plotted mirror centres not at true wraparound mirror positions: 0/42; first mirror grid shift (plotted) [4.5, 0.866]
+  center (1, 0) (offset): plotted mirror centres not at true wraparound mirror positions: 8/42; first mirror grid shift (plotted) [4.5, -0.866]
+  center (1, 0) (axial): plotted mirror centres not at true wraparound mirror positions: 8/42; first mirror grid shift (plotted) [4.5, -0.866]
+  center (1.5, 0.8660254037844386) (euclid): plotted mirror centres not at true wraparound mirror positions: 8/42; first mirror grid shift (plotted) [4.5, -0.866]
+  true first mirror displacement (euclid): [4.5, 0.8660253882408142]

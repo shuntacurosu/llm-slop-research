@@ -1,0 +1,4 @@
+cuda:0 compiled: UT0 avg rate first 0 at None; final 3.5032461608120427e-44; UT0 first scheduled at None; final share 0.00
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

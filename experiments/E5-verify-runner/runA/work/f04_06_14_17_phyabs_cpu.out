@@ -1,0 +1,34 @@
+phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-123740-2999\src\sionna\sys\phy_abstraction.py device: cpu
+== #6
+  get_bler(MCS10,t1,cat1,CBS1000, sinr_eff=[inf, 1000.0]) -> [1.0, 0.0]  snr idx=[0, 350] (grid len 351)
+  get_bler(MCS10,t1,cat1,CBS1000, sinr_eff=[nan, 1000.0]) -> [1.0, 0.0]  snr idx=[0, 350] (grid len 351)
+  get_bler(MCS10,t1,cat1,CBS1000, sinr_eff=[1e+30, 1000.0]) -> [0.0, 0.0]  snr idx=[350, 350] (grid len 351)
+  raw cast of [inf, nan] to int32 on cpu : [-2147483648, -2147483648]
+  PHYAbstraction bypass sinr_eff=[inf, 1000.0]: harq=[0, 1] tbler=[1.0, 0.0] bits=[0, 3368]
+  ILLA(sinr_eff=[inf, 1e3]) -> [3, 28]
+  control (clamp before cast) get_bler([inf,1e3]) -> [0.0, 0.0]
+  control ILLA(sinr_eff=[inf, 1e3]) -> [28, 28]
+  EESM with per-RE sinr=inf -> [1000.0]
+== #4 setter path
+  bler_table MCS10 CBS500 BLER[-1] after setter: 1.0
+  get_bler(MCS10, 20 dB): before setter [0.0], after setter [0.0]
+  bler_table_interp shape after setter (table has only cat 1/tab 1): (2, 4, 29, 85, 351)
+  control: after _interpolate_bler(): [1.0]  shape (2, 1, 29, 85, 351)
+  pa2 interp shape: (1, 1, 28, 85, 351)
+  pa2 get_bler(cat1, table2) raised: ValueError `indices` are out of bounds for `shape`
+== #14
+  ILLA(fill_mcs_value=-1) -> [24, -1]
+  PHYAbstraction(check=True) raised: ValueError MCS index cannot be negative
+  PHYAbstraction(check=False) raised: ValueError `indices` must be non-negative
+  ILLA(sinr path, fill -1) -> [22, -1]
+  PHYAbstraction(sinr path) raised: ValueError MCS index cannot be negative
+  control clamp(min=0): [[2280, 0], [1, -1], [31.62277603149414, 1.0], [0.07941675186157227, -1.0], [0.07941675186157227, -1.0]]
+  default fill 0: mcs [24, 0] harq [1, -1]
+== #17
+  constructed; bler_table = {'category': {}} interp shape (0, 0, 0, 85, 351)
+  warnings: ["BLER table file 'does_not_exist.json' does not exist. Skipping..."]
+  _bler_table == {} : False
+  ILLA on empty raised: IndexError argmax(): Expected reduction dim 0 to have non-zero size.
+  get_bler on empty raised: ValueError `indices` are out of bounds for `shape`
+  phy_abs call on empty raised: ValueError `indices` are out of bounds for `shape`
+  control warnings: ["BLER table file 'does_not_exist.json' does not exist. Skipping...", 'No BLER table found (patched check)']

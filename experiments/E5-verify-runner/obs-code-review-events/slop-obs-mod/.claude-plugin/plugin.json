@@ -1,0 +1,5 @@
+{
+  "name": "slop-obs",
+  "version": "0.1.0",
+  "description": "Observation only: logs agent/skill/turn events to .slop-obs-log.jsonl"
+}

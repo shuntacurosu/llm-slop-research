@@ -1,0 +1,13 @@
+link_adaptation from: D:\Workspace\tmp\slop-verify-20261217-123740-2999\src\sionna\sys\link_adaptation.py
+== #16
+  init(sinr_eff_init=[0,100]) sinr_eff_db_last: [0.0, 20.0]  MCS: [5, 27]
+  reset(sinr_eff_init=[0,100]) sinr_eff_db_last: [-10.0, 20.0]  MCS: [3, 27]
+  reset(..., fill=0) sinr_eff_db_last: [-inf, 20.0]  MCS: [3, 27]
+  then feedback sinr_eff=[100,100] -> MCS: [27, 27]
+  __init__(sinr_eff_init_fill=0) raised: ValueError 'sinr_eff_init_fill' must be positive
+  reset() defaults (tutorial path): [0.0, 0.0]  vs fresh default init: [0.0, 0.0]
+== new: single-CBS table
+  new_bler_table with cb_sizes=[100] wrote 1366 bytes
+  PHYAbstraction(load ['tmp_single_cbs.json'] ) raised scipy.spatial._qhull QhullError | is RuntimeError: True | is ValueError: False
+  PHYAbstraction(load ['PUSCH_table1.json', 'tmp_single_cbs.json'] ) raised scipy.spatial._qhull QhullError | is RuntimeError: True | is ValueError: False
+  control: two-CBS table loads ok

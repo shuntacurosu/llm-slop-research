@@ -1,0 +1,111 @@
+# E5: 検証の本体（slop-verify ランナー）の試験
+
+## 目的
+
+手順 1（検証の段階の自動化）の最初の部品「検証の本体」を作り、次を確かめる。
+
+- E4 と同じ入力で、E4 と同等の判定が出るか。
+- 検証基準 v0.3 の変更（利用者向けの文書を優先する）で、項目 3 が Important になり、ほかの判定は変わらないか。
+
+あわせて、mod から自動で呼ぶために必要なことを調べた。
+
+## 事前の調べもの
+
+### 未コミットの差分の写し方
+
+- 一時的な index（`GIT_INDEX_FILE`）で `read-tree HEAD` → `add -A` → `write-tree` → `commit-tree` の順に実行し、作業ツリーをコミットにする。
+- 試験用のリポジトリで確かめたこと:
+  - 利用者の `.git/index` のハッシュと `git status` は、前後で変わらなかった。
+  - 写したコミットには、変更したファイル、staged のファイル、未追跡のファイルが入った。削除したファイルと ignore されたファイルは入らなかった。
+  - worktree に出すと、autocrlf の設定で改行が CRLF になる（中身は同じ）。
+
+### プロジェクトのメモリ（盲検の条件）
+
+- sionna の worktree（`D:\Workspace\tmp` の下）で `claude -p` を動かすと、sionna のプロジェクトのメモリが読み込まれた。読み込まれたのは研究の前提を含む 2 件。
+  公式の文書にも「メモリはリポジトリ単位で、worktree の間で共有される」とある。
+- `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` を付けると読み込まれなかった。ランナーはこの変数を付けて検証役を起動する。
+- E4 は別のパスの新しい clone で動かしたので、この問題はなかった。
+
+### `/code-review` が起こすイベント（[obs-code-review-events/](obs-code-review-events/)）
+
+観察だけをする mod（[slop-obs-mod](obs-code-review-events/slop-obs-mod/)）を `--plugin-dir` で読み込んで調べた。
+対象は小さな差分（off-by-one と未使用の変数を入れた関数）で、`claude -p "/code-review medium"` を 1 回実行した。費用は 0.24 USD。
+
+- **呼ばれたイベントの順番**:
+  1. `skill.prompt`（`skill: "code-review"`、`source: "built-in"`）
+  2. `turn.start`（`agentId` つき。本文はスキルの本文と完全に一致）
+  3. `tool.call`（Bash × 4。同じ `agentId`）
+  4. `turn.complete`（同じ `agentId`。`e.answer` に全件）
+- **呼ばれなかったイベント**: `claude -p` では、`agent.spawn` と `agent.report` は呼ばれなかった。
+- **nit の扱い**: `e.answer` には 6 件（important 2、nit 4）が入っていた。`claude -p` の結果として表示されたのは important の 2 件だけ。nit を除いているのは親の側。
+- **件数の上限**: レビュー役への指示（スキルの本文）に「最大 10 件。超えたら重要度の低いものから削る」とある。上限は、レビュー役の出力そのものに効く。
+- **引き継ぎ文書の訂正**: 「`/code-review` の完了通知を書き換える手段はない」は、hooks については正しい。
+  ただし mod には `agent.report` がある。サブエージェントの報告が親に届く前に呼ばれ、`{ text }` で本文を差し替え、`{ consumed }` で報告を引き取れる。
+  `/code-review` でこのイベントが呼ばれるかは、対話のセッションでは未確認（`claude -p` では呼ばれなかった）。
+
+## 方法（試験 A）
+
+- **部品**: [plugins/slop-verify/](../../plugins/slop-verify/)
+  - `bin/verify-findings.mjs`: ランナー
+  - `templates/wrapper.md`: 外枠 v0.3
+  - `policy/REVIEW.md`: 検証基準 v0.3
+  - `profiles/sionna.json`: 実行環境の設定
+- **入力**: E4 の base と同じ、E2 の基準側の 18 件（[input/e2-base-findings.json](input/e2-base-findings.json)）。
+- **コード**: e1a72816 の一時的な worktree（detached）。
+  - Python は main の checkout の `.venv` を流用した（`--venv reuse`）。`pyproject.toml` と `uv.lock` の差は 3 行ずつで、torch の版は同じ。
+  - PYTHONPATH で worktree の `src` を読ませた。
+- **検証役**: `claude -p`（opus、xhigh、permission-mode auto、`--max-budget-usd 40`）。環境変数は `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` と `PYTHONDONTWRITEBYTECODE=1`。
+- **コマンド**:
+  ```
+  node plugins/slop-verify/bin/verify-findings.mjs --repo <sionna> --rev e1a72816 --findings experiments/E5-verify-runner/input/e2-base-findings.json --scope "src/sionna/sys 全体（コミット e1a72816）" --venv reuse --budget 40 --out experiments/E5-verify-runner/runA
+  ```
+- **成果**: [runA/](runA/)
+  - `report.md`、`verdicts.json`
+  - `work/`: 検証役のスクリプトと出力
+  - `run.json`: 実行の記録と点検の結果
+  - `raw/`: 生の出力
+
+## 結果
+
+| | E4 base（v0.2、手作業の構成） | 試験 A（v0.3、ランナー） |
+|---|---|---|
+| レビューの指摘 18 件の判定 | Important 8 / Nit 10 | Important 8 / Nit 10 |
+| 新しい問題 | — | 2 件（どちらも Nit） |
+| 所要時間・費用 | 23.6 分・6.10 USD | 22.2 分・6.34 USD |
+| ランナーの点検 | — | HEAD は一致、追跡しているファイルの変更なし、判定の形式も正しく、全部の番号に判定あり |
+
+- **18 件のうち 16 件は、E4 と同じ判定**だった。
+- **id 2（get_pathloss の上りの並び順 = 項目 3）は Nit から Important に変わった**。v0.3 で加えた規則で期待したとおりの変化。
+  - E4 で確定判定と食い違っていたのは項目 3 だけだった。そのため、この入力のうち #1 の項目に当たる指摘は、すべて確定判定（data/findings.yaml）と一致した。
+- **id 11（PF スケジューラ、scheduling.py:231。#1 にはない問題）は Important から Nit に変わった**。
+  - 試験 A の判断:
+    - 既定の β=0.98 では、平均レートが 3.5e-44 で止まり、0 にならない。
+    - FTZ（`set_flush_denormal(True)`）のときだけ、4323 スロット目で 0 になる。
+    - 以上から「既定の環境では、実行して実害が見つからなかった」として Nit にした。
+  - E4 の判断（base・treat の 2 本の検証役）:
+    - β=0.5 では、149 スロット目に NaN になり、ほかの UT が資源を得られなくなる。
+    - docstring は β∈(0,1) としているので、β=0.5 は契約の範囲内。「正当だが特定の使い方」として Important にした。
+  - 試験 A は β を変えて試していない（report.md の #11 の節）。到達性を既定値でしか探していない、**検証役の調査漏れ**と見る。
+    - 推論: 検証基準の「到達性」の点検は、特殊な入力でだけ起きるかを確かめるよう求めている。しかし、契約の範囲の中で症状が起きる入力を探すことまでは、はっきり書いていない。
+- **新しい問題**:
+  - id 19: CBS が 1 点の表を読み込むと、QhullError で構築に失敗する。
+  - id 20: get_pathloss が不正な割り当てを受け付け、行がずれた出力を返す（契約外の入力でだけ起きる）。
+
+## 解釈
+
+- ランナーは、E4 で手作業で組んだ構成を再現した。E4 と同じくらいの時間と費用で、同等の判定を出した。
+- v0.3 の変更が動かしたのは、狙った 1 件（項目 3）だけだった。
+- 検証役の判断が割れた指摘が 1 件あった。証明の段階でも、調べる範囲（到達性をどこまで探すか）がそろわないと、判定が割れる。
+
+## 未決定（利用者の判断待ち）
+
+- id 11 の扱い（E4 の Important と、試験 A の Nit のどちらを採るか）。
+- 到達性の探し方を、検証基準か外枠に書くか。
+  - 例: 「既定値で起きないときは、契約で許された値の範囲の端も試す」。
+  - 懸念: 1 件の食い違いから規則を作ると、この素材に合わせすぎるおそれがある（v0.3 と同じ懸念）。
+- 同じ入力で検証役を 2 本走らせ、判定が割れた指摘だけを再検証する方式にするか（費用は 2 倍）。
+
+## 制約
+
+- 試験 A は 1 回だけ。比べる相手の E4 も、同じモデル系列。
+- id 11 の食い違いの判断は、記録（E4 のスクリプトと出力、試験 A の report.md）にもとづく。β=0.5 を、このセッションで再実行して確かめてはいない。

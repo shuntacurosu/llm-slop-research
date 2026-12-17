@@ -20,7 +20,10 @@ LLM の出力に含まれる **slop** を調べ、それを取り除けるか（
 | [E0](experiments/E0-issue1-manual/) | `/code-review xhigh` の指摘 11 件（sionna #1）を、Claude が手動で再現・実害検証 | 完了 |
 | [E1](experiments/E1-policy-v0.1/) | 検証基準 v0.1 を、独立した Claude Code セッション（verify_1）に盲検で適用 | 完了 |
 | [E1b](experiments/E1b-contamination-item5/) | E1 の項目 5 で方針から答えが漏れていなかったかを、ヒントを消した方針で確認 | 完了 |
-| E2 | 検証基準を REVIEW.md として入れ、`/code-review` を再実行して #1 と比べる | 未実施 |
+| [E2](experiments/E2-review-md/) | 検証基準を REVIEW.md として入れ、`/code-review` を再実行して #1 と比べる | 完了 |
+| [E3](experiments/E3-loop-rule/) | CLAUDE.md の「重大な指摘がなくなるまで繰り返す」規則が、指摘の数に与える影響 | 完了 |
+| [E4](experiments/E4-verify-stage/) | `/code-review`（見つける係）と、実行できる検証の段階を組み合わせる | 完了 |
+| [E5](experiments/E5-verify-runner/) | 検証の本体（[plugins/slop-verify](plugins/slop-verify/)）を作り、E4 と同じ入力で試す | 進行中 |
 
 研究ノート: [notes/2026-12-16-code-review-slop.md](notes/2026-12-16-code-review-slop.md)
 
@@ -36,6 +39,7 @@ LLM の出力に含まれる **slop** を調べ、それを取り除けるか（
 notes/        研究ノート
 experiments/  実験ごとの材料（スクリプト、ログ、報告、送ったメッセージ）
 policies/     検証基準（REVIEW.md 候補）と、実験用の外枠
+plugins/      検証の段階を自動化する部品（slop-verify）
 data/         指摘ごとの判定データ（findings.yaml）
 survey/       既存のツール・手法の調査
 archive/      GitHub issue の写し

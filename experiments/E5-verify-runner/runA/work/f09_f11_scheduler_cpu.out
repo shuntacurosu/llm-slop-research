@@ -1,0 +1,25 @@
+scheduling from: D:\Workspace\tmp\slop-verify-20261217-123740-2999\src\sionna\sys\scheduling.py device: cpu
+== #9
+  PFSchedulerSUMIMO(batch_size=(2,)) raised TypeError: can only concatenate tuple (not "list") to tuple
+  PFSchedulerSUMIMO(batch_size=torch.Size([2])) raised TypeError: can only concatenate tuple (not list) to torch.Size
+  PFSchedulerSUMIMO(batch_size=()) raised TypeError: ones(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+  PFSchedulerSUMIMO(batch_size=[2]) -> ok, out shape (2, 2, 4, 3, 1)
+  PFSchedulerSUMIMO(batch_size=2) -> ok, out shape (2, 2, 4, 3, 1)
+  OLLA(batch_size=(2, 3)) raised TypeError: full(): argument 'size' (position 1) must be tuple of ints, but found element of type tuple at pos 0
+  OLLA(batch_size=[2, 3]) -> ok, out shape (2, 3, 4)
+  OLLA(batch_size=torch.Size([2, 3])) raised TypeError: full(): argument 'size' (position 1) must be tuple of ints, but found element of type torch.Size at pos 0
+== #11
+  precision=single: UT0 avg-rate first exactly 0 at slot None; final value 3.5032461608120427e-44; UT0 first scheduled at slot None; UT0 share in final slot 0.00
+  precision=double: UT0 avg-rate first exactly 0 at slot None; final value 1.2e-322; UT0 first scheduled at slot None; UT0 share in final slot 0.00
+  float32 0.98^t recursion t=1000: 1.682999628549453e-09
+  float32 0.98^t recursion t=4000: 8.022992164933968e-36
+  float32 0.98^t recursion t=5000: 3.5032461608120427e-44
+  float32 0.98^t recursion t=5100: 3.5032461608120427e-44
+  float32 0.98^t recursion t=5112: 3.5032461608120427e-44
+  float32 0.98^t recursion t=5200: 3.5032461608120427e-44
+  float32 0.98^t recursion t=6000: 3.5032461608120427e-44
+  float32 0.98^t recursion t=20000: 3.5032461608120427e-44
+  torch.get_flush_denormal hint: set_flush_denormal returns True
+  argmax([nan,5,1]) = 0
+  [flush_denormal=True] UT0 avg rate 0 at slot 4323; UT0 scheduled share this slot 1.00
+  [flush_denormal=True] UT0 share in final slot 1.00

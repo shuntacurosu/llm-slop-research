@@ -1,0 +1,4 @@
+num_rings=2: links 64980; |dPL|>0.1 dB in 0.432; max |dPL| 49.8 dB; per-UT SIR diff: mean -0.011 dB, mean|.| 1.188 dB, max|.| 24.95 dB, UTs with |dSIR|>0.5 dB: 0.379 (N_UT=1140)
+   SIR median code 6.29 vs fixed 6.27; 5%-ile code -1.15 vs fixed -1.46
+num_rings=1: links 8820; |dPL|>0.1 dB in 0.419; max |dPL| 26.7 dB; per-UT SIR diff: mean 0.054 dB, mean|.| 0.873 dB, max|.| 13.54 dB, UTs with |dSIR|>0.5 dB: 0.395 (N_UT=420)
+   SIR median code 6.64 vs fixed 6.54; 5%-ile code -0.89 vs fixed -1.23

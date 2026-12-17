@@ -89,3 +89,19 @@ sionna の開発手順は sionna の CLAUDE.md（worktree で作業、`uv run py
 - CLAUDE.md の手順 2 に `--include-nits` を付けるか（利用者の判断待ち）。
 - E3 の仮説「繰り返しの規則は直す側の slop を増やす」は未検証。
 - v0.3 の新しい規則は項目 3 の一件から作ったので、11 項目での評価は過大になりうる。
+
+## 追記（2026-12-17、手順 1 の途中経過）
+
+- **訂正**: 4 節の「`/code-review` の完了通知を書き換える hook はない」は、hooks については正しい。
+  ただし mod には `agent.report` があり、サブエージェントの報告を差し替えたり（`{ text }`）、引き取ったり（`{ consumed }`）できる。
+  `claude -p` で実行した `/code-review` では、このイベントは呼ばれなかった。対話のセッションでは未確認。
+- **未解決の 3 点の答え**（詳細は experiments/E5-verify-runner/README.md）:
+  - 見分け方: `skill.prompt`（code-review）→ `turn.start`（agentId つき、本文がスキルの本文と一致）→ `turn.complete`（同じ agentId）。
+  - nit を含む全件: `e.answer` に入っている（`--include-nits` は要らない）。ただし、件数の上限はレビュー役の出力そのものに効く。
+  - 未コミットの差分: 一時的な index で commit-tree する。利用者の index には触れない。
+- **追加の発見**: sionna の worktree で動かした `claude -p` は、sionna のプロジェクトのメモリを読み込む。`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` で防げる。
+- **進み具合**:
+  - ランナー（plugins/slop-verify）ができた。
+  - 試験 A（E4 の base と同じ入力、v0.3）: 18 件のうち 16 件が E4 と同じ判定。項目 3 は Important になった。
+  - id 11（PF の NaN）は判定が割れた。試験 A の調査漏れ（β の範囲を試していない）と見ている。
+  - 次は mod（試験 B）。

@@ -1,0 +1,13 @@
+== #11
+  precision=single: UT0 avg-rate first exactly 0 at slot None; final value 3.5032461608120427e-44; UT0 first scheduled at slot None; UT0 share in final slot 0.00
+  precision=double: UT0 avg-rate first exactly 0 at slot None; final value 1.2e-322; UT0 first scheduled at slot None; UT0 share in final slot 0.00
+  float32 0.98^t recursion t=1000: 1.682999628549453e-09
+  float32 0.98^t recursion t=4000: 8.022992164933968e-36
+  float32 0.98^t recursion t=5000: 3.5032461608120427e-44
+  float32 0.98^t recursion t=5100: 3.5032461608120427e-44
+  float32 0.98^t recursion t=5112: 3.5032461608120427e-44
+  float32 0.98^t recursion t=5200: 3.5032461608120427e-44
+  float32 0.98^t recursion t=6000: 3.5032461608120427e-44
+  float32 0.98^t recursion t=20000: 3.5032461608120427e-44
+  torch.get_flush_denormal hint: set_flush_denormal returns True
+  argmax([nan,5,1]) = 0

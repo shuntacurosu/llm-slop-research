@@ -1,0 +1,23 @@
+phy_abstraction from: D:\Workspace\tmp\slop-verify-20261217-123740-2999\src\sionna\sys\phy_abstraction.py
+== #4 new_bler_table
+  before: MCS28 in bler_table cat0/tab1? False  get_bler(30 dB) = [inf]
+  after : MCS28 in bler_table? True  BLER in table: [1.0, 0.824999988079071, 0.02500000037252903, 0.0, 0.0]  get_bler(30 dB) = [inf]
+  PHYAbstraction(MCS28,tab1,cat0, 30 dB): harq [0, 0] tbler [inf, inf] bits [0, 0]
+  ILLA(30 dB) -> [26, 26]
+  control after _interpolate_bler(): get_bler [0.0] harq [1, 1] tbler [0.0, 0.0]  ILLA -> [28, 28]
+== #13
+  pre-existing file: 1112 chars, MCS keys: ['10']
+  to_list(cb_sizes) element type: int64
+  numpy cb_sizes + filename raised: TypeError keys must be str, int, float, bool or None, not int64
+  file after: 1155 chars; tail: '   "CBS": {\n                                                '
+  file is NOT valid JSON: JSONDecodeError
+  load_table on it raised: JSONDecodeError
+  in-memory pa.bler_table categories after abort: [0]
+  control (python ints): MCS keys in file: [10, 12] CBS of MCS12: [24, 124]
+  docstring-style call without filename: ok, CBS keys [np.int64(24), np.int64(124)]
+== #15
+  run1 file MCS15 CBS: [24, 100]
+  run2 (append, same SNR grid, CBS [200, 300]) file MCS15 CBS: [200, 300]
+  in-memory bler_table MCS15 CBS: [200, 300]
+  control (append other MCS): file MCS15 CBS [24, 100] MCS16 CBS [200, 300]
+  reload of run2 file: MCS15 CBS [200, 300]
