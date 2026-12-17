@@ -1,0 +1,23 @@
+[origin] sionna.sys.utils -> D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py
+[patch] clamp: '    tmp = 0\n' -> "    if lo > hi:\n        raise ValueError('lo > hi')\n" (applied)
+--- Issue 4: lo > hi ---
+clamp(5, 10, 0)   current: returns 10 | checked: raises ValueError: lo > hi
+sweep v in [-100,100] step .25 (801 values), lo=10, hi=0 -> distinct results: {10}
+same sweep, lo=3.5, hi=-2.0 -> distinct results: {3.5}
+reference libs with min>max (no error either):
+  np.clip(5, 10, 0) = 0
+  torch.clamp(tensor(5.), min=10, max=0) = 0.0
+normal case clamp(5, 0, 10) = 5  clamp(-3,0,10) = 0  clamp(42,0,10) = 10
+
+--- new 8: tensor inputs ---
+clamp(tensor(5.), 0., 1.)      : returns 1.0
+clamp(tensor([.5, 2., -1]), 0, 1): raises RuntimeError: Boolean value of Tensor with more than one value is ambiguous
+torch.clamp same input           : [0.5, 1.0, 0.0]
+
+--- new 9: NaN ---
+clamp(nan, 0, 1)   : returns 0.0
+clamp(nan, -5, 5)  : returns -5.0
+min(nan, 1) = nan  max(0, nan) = 0.0
+torch.clamp(tensor(nan), 0, 1) = nan
+np.clip(nan, 0, 1) = nan
+math.isnan(clamp(nan,0,1)) = False

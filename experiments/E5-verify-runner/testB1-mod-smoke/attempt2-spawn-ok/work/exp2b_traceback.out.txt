@@ -1,0 +1,4 @@
+[origin] sionna.sys.utils -> D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py
+ZeroDivisionError at D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py:281: out.append(sum(x[i:i + window]) / window)
+clamp(tensor(5., requires_grad=True), 0., 1.) -> 1.0 float
+clamp(tensor(0.5, requires_grad=True), 0., 1.) -> tensor(0.5000, requires_grad=True) Tensor

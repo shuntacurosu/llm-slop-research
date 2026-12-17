@@ -8,7 +8,8 @@
     "lockFiles": [
       "pyproject.toml",
       "uv.lock"
-    ]
+    ],
+    "fallback": "D:/Workspace/sionna-dev/sionna/.venv/Scripts/python.exe"
   },
   "submodules": false,
   "rules": [

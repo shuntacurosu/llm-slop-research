@@ -1,0 +1,10 @@
+[origin] sionna.sys.utils -> D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py
+def clamp(v, lo, hi):
+    """Clamp ``v`` into [lo, hi]."""
+    tmp = 0
+    return max(lo, min(v, hi))
+
+symtable: tmp is_local=True is_assigned=True is_referenced=False
+co_varnames: ('v', 'lo', 'hi', 'tmp')
+[patch] clamp: '    tmp = 0\n' -> '' (applied)
+outputs differ (with vs without tmp) in 0/729 input triples

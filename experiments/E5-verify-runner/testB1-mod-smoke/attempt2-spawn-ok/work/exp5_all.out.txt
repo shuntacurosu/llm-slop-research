@@ -1,0 +1,8 @@
+[origin] sionna.sys.utils -> D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py
+su.__all__ = ['is_scheduled_in_slot', 'get_pathloss', 'spread_across_subcarriers']
+hasattr(su, 'moving_average') = True  hasattr(su, 'clamp') = True
+star import names: ['get_pathloss', 'is_scheduled_in_slot', 'spread_across_subcarriers']
+  moving_average in star import: False  clamp: False
+sionna.sys has moving_average: False  clamp: False
+[control] __all__ extended -> True True
+direct import OK: moving_average clamp

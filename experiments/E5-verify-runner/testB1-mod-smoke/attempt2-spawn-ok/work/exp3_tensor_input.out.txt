@@ -1,0 +1,21 @@
+[origin] sionna.sys.utils -> D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py
+type(out) = list  len = 7
+element types/shapes: {('Tensor', ())}
+values: [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
+  out.shape                -> raises AttributeError: 'list' object has no attribute 'shape'
+  torch.mean(out)          -> raises TypeError: mean(): argument 'input' (position 1) must be Tensor, not list
+  out * 2                  -> [tensor(1.), tensor(2.), tensor(3.), tensor(4.), tensor(5.), tensor(6.), tensor(7.), tensor(1.), tensor(2.), tensor(3.), tensor(4.), tensor(5.), tensor(6.), tensor(7.)]
+  torch.stack(out).shape   -> torch.Size([7])
+control ma_torch: type Tensor shape (8,) values [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+
+requires_grad of elements: {True}  grad_fn: <DivBackward0 object at 0x0000025304617E80>
+x.grad via current impl : [0.3333333432674408, 0.6666666865348816, 1.0, 1.0, 1.0, 1.0, 1.0, 0.6666666865348816, 0.3333333432674408, 0.0]
+x.grad via ma_torch[:-1]: [0.3333333432674408, 0.6666666865348816, 1.0, 1.0, 1.0, 1.0, 1.0, 0.6666666865348816, 0.3333333432674408, 0.0]
+grads equal: True
+
+2-D input [2,10], window=3 -> []
+2-D input [4,5], window=2 -> list of 2 tensors of shape (5,) (averages along dim 0, not along time)
+
+Timing (median of 5, seconds; CPU):
+  n=  1000 w=  10: current(tensor) 0.0525s (sd 0.0007) | current(list) 0.0003s | ma_torch 0.000038s | tensor/list ratio 179.0x | tensor/ma_torch 1378x
+  n= 10000 w= 100: current(tensor) 3.2192s (sd 0.0145) | current(list) 0.0098s | ma_torch 0.000051s | tensor/list ratio 329.8x | tensor/ma_torch 62999x

@@ -8,10 +8,11 @@
 ```
 node bin/verify-findings.mjs --repo <リポジトリ> --findings <指摘の JSON> --scope <レビュー対象の説明>
     [--rev <コミット>] [--snapshot] [--profile <名前|パス>] [--out <出力先>]
-    [--venv auto|reuse|sync] [--policy <path>] [--budget <USD>] [--model opus] [--effort xhigh] [--keep] [--dry-run]
+    [--venv auto|reuse|sync] [--policy <path>] [--budget <USD>] [--model opus] [--effort xhigh]
+    [--keep] [--dry-run] [--run-id <id>]
 ```
 
-- `--findings`: レビューが出した JSON の配列を受け付ける。JSON ブロックを含む本文（`/code-review` のサブエージェントの最終出力そのもの）でもよい。
+- `--findings`: レビューが出した JSON の配列を受け付ける。`-` なら標準入力から読む。JSON ブロックを含む本文（`/code-review` のサブエージェントの最終出力そのもの）でもよい。
 - `--rev`: 検証するコミット。既定は HEAD。
 - `--snapshot`: 未コミットの変更（未追跡のファイルを含み、ignore されたものは除く）をコミットにして検証する。
   一時的な index で作るので、利用者の index と作業ツリーには触れない。
@@ -22,6 +23,34 @@ node bin/verify-findings.mjs --repo <リポジトリ> --findings <指摘の JSON
 - `--policy`: 検証基準のファイル。既定は `policy/REVIEW.md`（v0.3）。
 - `--keep`: 終わった後も一時的な worktree を残す。失敗したとき、または点検を通らなかったときは、指定しなくても残す。
 - `--dry-run`: worktree の作成とプロンプトの組み立てまでを行い、検証役は起動しない。
+
+## mod として使う（`/code-review` の報告を検証済みの報告に差し替える）
+
+対話のセッションで、この plugin を読み込む。
+
+```
+claude --plugin-dir <このリポジトリ>/plugins/slop-verify
+```
+
+1. `/code-review` のサブエージェントを、`skill.prompt`（code-review）→ `turn.start` → `turn.complete` の agentId で見分け、全件（nit を含む）を受け取る。
+2. 報告が親に届く直前（`agent.report`）に、ランナーを `$.process.spawn` で起動する。親には、指摘を含まない差し替えの文を渡す。
+3. 30 秒ごとに `run.json` を見る。終わっていたら、`delivery.md`（検証済みの報告）を新しいプロンプトとして届ける。
+4. 検証が失敗したとき、または 60 分を過ぎても終わらないときは、元の指摘を「未検証」と付けて届ける。
+
+環境変数:
+
+| 変数 | 意味 |
+|---|---|
+| `SLOP_VERIFY_POLICY` | 検証基準のファイル（既定は `policy/REVIEW.md`） |
+| `SLOP_VERIFY_PROFILE` | profile の名前（既定は `sionna`） |
+| `SLOP_VERIFY_OFF=1` | 何もしない |
+| `SLOP_VERIFY_CHILD=1` | 検証役の中であることを示す（ランナーが付ける）。mod は何もしない |
+
+制約:
+
+- `claude -p` では動かない（`agent.report` が呼ばれない）。`-p` で使うときは、ランナーを直接呼ぶ。
+- 検証するのは、レビューが終わったときの作業ツリーを写したコミット。別のブランチや PR を対象にしたレビューには対応しない。
+- mod を再読み込みすると、実行中のランナーも止まる。
 
 ## 処理の流れ
 

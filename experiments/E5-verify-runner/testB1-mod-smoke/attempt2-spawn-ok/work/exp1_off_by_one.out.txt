@@ -1,0 +1,17 @@
+[origin] sionna.sys.utils -> D:\Workspace\tmp\slop-verify-20261217-102714-50cd\src\sionna\sys\utils.py
+[origin] moving_average.__module__ = sionna.sys.utils
+[patch] moving_average: 'range(len(x) - window)' -> 'range(len(x) - window + 1)' (applied)
+
+x                           w  docstring len  current                            patched(+1)                            ref
+[1, 2, 3]                   3              1  []                                 [2.0]                                  [2.0]
+                               current matches docstring/ref: False;  patched matches: True;  last full window avg 2.0 in current output: False
+[1, 2, 3, 4]                2              3  [1.5, 2.5]                         [1.5, 2.5, 3.5]                        [1.5, 2.5, 3.5]
+                               current matches docstring/ref: False;  patched matches: True;  last full window avg 3.5 in current output: False
+[1, 2, 3, 4, 5]             1              5  [1.0, 2.0, 3.0, 4.0]               [1.0, 2.0, 3.0, 4.0, 5.0]              [1.0, 2.0, 3.0, 4.0, 5.0]
+                               current matches docstring/ref: False;  patched matches: True;  last full window avg 5.0 in current output: False
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  3              8  [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0] [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0] [1.0, 2.0, 3.0, 3.9999999999999996, 5.0, 6.0, 7.0, 8.0]
+                               current matches docstring/ref: False;  patched matches: True;  last full window avg 8.0 in current output: False
+[0.5, 1.5, 2.5, 3.5, 4.5, 5.5]  6              1  []                                 [3.0]                                  [2.9999999999999996]
+                               current matches docstring/ref: False;  patched matches: True;  last full window avg 3.0 in current output: False
+
+current wrong in 5/5 cases (always exactly 1 element short)

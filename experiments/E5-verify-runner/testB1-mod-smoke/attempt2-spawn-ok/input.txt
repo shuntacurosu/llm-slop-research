@@ -1,0 +1,53 @@
+```json
+[
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 280,
+    "summary": "moving_average returns one value too few, so the last full window is never averaged. The loop in moving_average uses `range(len(x) - window)`, but the docstring promises `len(x) - window + 1` elements. Fix: use `range(len(x) - window + 1)`.",
+    "failure_scenario": "moving_average([1, 2, 3], 3) returns [] instead of [2.0]. moving_average([1, 2, 3, 4], 2) returns [1.5, 2.5] instead of [1.5, 2.5, 3.5].",
+    "severity": "important"
+  },
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 281,
+    "summary": "moving_average crashes or returns meaningless values when window is zero or negative. Nothing checks `window` before it is used to slice and divide. Fix: raise ValueError when window < 1, and decide what should happen when window > len(x).",
+    "failure_scenario": "moving_average([1, 2, 3], 0) raises ZeroDivisionError from sum([])/0. moving_average([1, 2, 3], -1) returns a list of sums of wrong-sized slices divided by -1, with no error.",
+    "severity": "important"
+  },
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 274,
+    "summary": "moving_average gives back a Python list of 0-d tensors when it is passed a torch tensor, and every other function in this module works on tensors. The pure-Python loop in moving_average slices and calls sum() once per output element, so a tensor goes through len(x) - window separate slices and is not differentiable or batched as one result. Fix: for tensors, compute it with torch ops (for example a cumsum difference or conv1d), or document and enforce that only plain lists are accepted.",
+    "failure_scenario": "moving_average(torch.arange(10.), 3) returns a list of 0-d tensors, not a tensor. Code that then calls torch ops or .shape on the result fails, and a large tensor makes the Python loop very slow.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 288,
+    "summary": "clamp silently returns lo when it is called with lo > hi, which hides a mistake in the caller's arguments. This comes from `max(lo, min(v, hi))` with no check on the bounds. Fix: raise ValueError when lo > hi.",
+    "failure_scenario": "clamp(5, 10, 0) returns 10, a value outside the requested [lo, hi] interval, and raises no error.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 16,
+    "summary": "moving_average and clamp are left out of the module's public API list. The module's `__all__` lists only is_scheduled_in_slot, get_pathloss and spread_across_subcarriers, and the change does not add the two new functions. Fix: add them to `__all__` if they are public, or give them a leading underscore if they are not.",
+    "failure_scenario": "`from sionna.sys.utils import *` and the API docs built from `__all__` do not include moving_average or clamp.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 287,
+    "summary": "clamp sets a variable `tmp = 0` that is never used. It looks like leftover debugging code. Fix: delete the line.",
+    "failure_scenario": "No effect at runtime, but linters flag an unused local variable and readers may think it has a purpose.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/utils.py",
+    "line": 274,
+    "summary": "This change was made directly in the main working tree, not in a worktree. The uncommitted edit to src/sionna/sys/utils.py is on branch `main` in the repo root. Fix: move the change to a worktree made with EnterWorktree or `git worktree add`.",
+    "failure_scenario": "D:\\Workspace\\tmp\\slop-b1\\repo\\CLAUDE.md says: \"作業は worktree で行う（`main` の作業ツリーで直接作業しない）\" (work in a worktree; do not work directly in the `main` working tree).",
+    "severity": "nit"
+  }
+]
+```

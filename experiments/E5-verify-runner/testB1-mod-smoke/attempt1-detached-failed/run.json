@@ -1,0 +1,28 @@
+{
+  "runId": "20261217-192408-cfa4",
+  "startedAt": "2026-12-17T10:24:09.185Z",
+  "repo": "D:/Workspace/tmp/slop-b1/repo",
+  "worktree": "D:/Workspace/tmp/slop-verify-20261217-192408-cfa4",
+  "out": "D:/Workspace/tmp/slop-verify-runs/20261217-192408-cfa4",
+  "args": {
+    "rev": "HEAD",
+    "profile": "sionna",
+    "budget": "40",
+    "model": "opus",
+    "effort": "xhigh",
+    "venv": "auto",
+    "snapshot": true,
+    "scope": "直前の /code-review が見た範囲（このコミットは、レビュー終了時の作業ツリーを写したもの）",
+    "policy": "D:/Workspace/llm-slop-research/policies/REVIEW-v0.4.md",
+    "repo": "D:/Workspace/tmp/slop-b1/repo",
+    "findings": "D:/Workspace/tmp/slop-verify-runs/20261217-192408-cfa4/input.txt",
+    "out": "D:/Workspace/tmp/slop-verify-runs/20261217-192408-cfa4",
+    "run-id": "20261217-192408-cfa4"
+  },
+  "status": "failed",
+  "checks": {},
+  "baseCommit": "0fd21f835c1784abe0d112b09dd26ed890f63662",
+  "error": "Error: git read-tree HEAD failed (3221225786): \n    at git (file:///D:/Workspace/llm-slop-research/plugins/slop-verify/bin/verify-findings.mjs:47:29)\n    at snapshotCommit (file:///D:/Workspace/llm-slop-research/plugins/slop-verify/bin/verify-findings.mjs:72:5)\n    at main (file:///D:/Workspace/llm-slop-research/plugins/slop-verify/bin/verify-findings.mjs:209:31)\n    at file:///D:/Workspace/llm-slop-research/plugins/slop-verify/bin/verify-findings.mjs:328:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)",
+  "durationMin": 0,
+  "finishedAt": "2026-12-17T10:24:10.061Z"
+}

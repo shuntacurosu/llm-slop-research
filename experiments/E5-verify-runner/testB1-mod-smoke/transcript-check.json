@@ -1,0 +1,42 @@
+[
+  {
+    "file": "0f5eb5ac-933a-40e5-a571-f80ee972f959.jsonl",
+    "n": 2,
+    "items": [
+      {
+        "len": 882,
+        "has_failure_scenario": false,
+        "has_placeholder": true,
+        "has_verified": false,
+        "head": "<task-notification>\n<task-id>ab7d61f9712a3b2dd</task-id>\n<output-file>C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\7b224fccec8a5c2a\\0f5eb5ac-933a-40e5-a571-f80ee972f959\\tasks\\ab7d61f9712a3b2dd.output</output-file>\n<status>completed</status>\n<summary>Agent \"/code-review medium\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The"
+      },
+      {
+        "len": 4986,
+        "has_failure_scenario": true,
+        "has_placeholder": false,
+        "has_verified": true,
+        "head": "The slop-verify plugin sent a message:\n[slop-verify] 直前の /code-review の指摘 8 件の検証は、完了しませんでした（状態: failed、Error: git read-tree HEAD failed (3221225786): ）。\n以下はレビューの指摘そのもので、未検証です。\n\n```json\n[\n  {\n    \"id\": 1,\n    \"file\": \"src/sionna/sys/utils.py\",\n    \"line\": 281,\n    \"summary\": \"moving_average drops the last window, so it returns one element fewer than its docstring says. The loop `range(len(x) - wind"
+      }
+    ]
+  },
+  {
+    "file": "2747b247-bc5b-4fe1-8725-a29511383d5d.jsonl",
+    "n": 2,
+    "items": [
+      {
+        "len": 882,
+        "has_failure_scenario": false,
+        "has_placeholder": true,
+        "has_verified": false,
+        "head": "<task-notification>\n<task-id>adb1275c9feb858c4</task-id>\n<output-file>C:\\Users\\<user>\\AppData\\Local\\Temp\\claude\\7b224fccec8a5c2a\\2747b247-bc5b-4fe1-8725-a29511383d5d\\tasks\\adb1275c9feb858c4.output</output-file>\n<status>completed</status>\n<summary>Agent \"/code-review medium\" finished</summary>\n<note>A task-notification fires each time this agent stops with no live background children of its own. The"
+      },
+      {
+        "len": 3011,
+        "has_failure_scenario": false,
+        "has_placeholder": false,
+        "has_verified": true,
+        "head": "The slop-verify plugin sent a message:\n[slop-verify] 直前の /code-review の指摘 7 件を、実行できる検証役が検証しました（検証基準: 検証基準 v0.4、6.1 分、1.41 USD）。\n直す対象は「証明された Important」だけです。Nit は、下の根拠を見送る理由（Review notes）に使えます。\n\n## 証明された Important（直す対象）\n- #1 src/sionna/sys/utils.py:280（L3、事象: reproduced、実害: yes） — moving_average returns one value too few, so the last full window is never averaged.\n  根拠: 公開経路の from sionna.sys.utils i"
+      }
+    ]
+  }
+]
