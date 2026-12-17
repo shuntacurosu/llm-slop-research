@@ -1,0 +1,53 @@
+scheduling module: D:\Workspace\tmp\slop-verify-20261217-183928-b53d\src\sionna\sys\scheduling.py | flush_denormal default: denormal kept on cpu: True
+[cpu          single beta=0.3  ] slots=400 T0_final=0.000e+00 slot_T0==0:87 first_NaN:87 first_UT0_sched:87 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda         single beta=0.3  ] slots=400 T0_final=0.000e+00 slot_T0==0:87 first_NaN:87 first_UT0_sched:87 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda_compile single beta=0.3  ] slots=400 T0_final=0.000e+00 slot_T0==0:87 first_NaN:87 first_UT0_sched:87 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0] dynamo_frames_ok=2 graph_breaks=0
+[cpu          single beta=0.5  ] slots=400 T0_final=0.000e+00 slot_T0==0:150 first_NaN:150 first_UT0_sched:150 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda         single beta=0.5  ] slots=400 T0_final=0.000e+00 slot_T0==0:150 first_NaN:150 first_UT0_sched:150 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda_compile single beta=0.5  ] slots=400 T0_final=0.000e+00 slot_T0==0:150 first_NaN:150 first_UT0_sched:150 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0] dynamo_frames_ok=2 graph_breaks=0
+[cpu          single beta=0.6  ] slots=400 T0_final=1.401e-45 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 133, 132, 135] rate_last_slot:[0.0, 23.89, 0.0, 6.54]
+[cuda         single beta=0.6  ] slots=400 T0_final=1.401e-45 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 137, 136, 127] rate_last_slot:[0.0, 12.42, 0.0, 17.16]
+[cuda_compile single beta=0.6  ] slots=400 T0_final=1.401e-45 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 137, 136, 127] rate_last_slot:[0.0, 12.42, 0.0, 17.16] dynamo_frames_ok=2 graph_breaks=0
+[cpu          single beta=0.9  ] slots=400 T0_final=4.977e-19 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 128, 137, 135] rate_last_slot:[0.0, 21.42, 0.0, 10.1]
+[cuda         single beta=0.9  ] slots=400 T0_final=4.977e-19 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 127, 141, 132] rate_last_slot:[0.0, 6.44, 7.71, 17.16]
+[cuda_compile single beta=0.9  ] slots=400 T0_final=4.977e-19 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 127, 141, 132] rate_last_slot:[0.0, 6.44, 7.71, 17.16] dynamo_frames_ok=2 graph_breaks=0
+[cpu          single beta=0.95 ] slots=400 T0_final=1.229e-09 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 127, 142, 131] rate_last_slot:[0.0, 21.42, 6.93, 3.56]
+[cuda         single beta=0.95 ] slots=400 T0_final=1.229e-09 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 130, 138, 132] rate_last_slot:[0.0, 6.44, 7.71, 17.16]
+[cuda_compile single beta=0.95 ] slots=400 T0_final=1.229e-09 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 130, 138, 132] rate_last_slot:[0.0, 6.44, 7.71, 17.16] dynamo_frames_ok=2 graph_breaks=0
+[cpu          double beta=0.3  ] slots=1300 T0_final=0.000e+00 slot_T0==0:619 first_NaN:619 first_UT0_sched:619 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda         double beta=0.3  ] slots=1300 T0_final=0.000e+00 slot_T0==0:619 first_NaN:619 first_UT0_sched:619 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda_compile double beta=0.3  ] slots=1300 T0_final=0.000e+00 slot_T0==0:619 first_NaN:619 first_UT0_sched:619 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0] dynamo_frames_ok=2 graph_breaks=0
+[cpu          double beta=0.5  ] slots=1300 T0_final=0.000e+00 slot_T0==0:1075 first_NaN:1075 first_UT0_sched:1075 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda         double beta=0.5  ] slots=1300 T0_final=0.000e+00 slot_T0==0:1075 first_NaN:1075 first_UT0_sched:1075 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0]
+[cuda_compile double beta=0.5  ] slots=1300 T0_final=0.000e+00 slot_T0==0:1075 first_NaN:1075 first_UT0_sched:1075 REs/UT last50:[400, 0, 0, 0] rate_last_slot:[0.0, 0.0, 0.0, 0.0] dynamo_frames_ok=2 graph_breaks=0
+[cpu          double beta=0.6  ] slots=1300 T0_final=3.950e-289 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 134, 132, 134] rate_last_slot:[0.0, 12.39, 11.74, 3.92]
+[cuda         double beta=0.6  ] slots=1300 T0_final=3.950e-289 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 127, 135, 138] rate_last_slot:[0.0, 8.82, 16.14, 3.63]
+[cuda_compile double beta=0.6  ] slots=1300 T0_final=3.950e-289 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 127, 135, 138] rate_last_slot:[0.0, 8.82, 16.14, 3.63] dynamo_frames_ok=2 graph_breaks=0
+[cpu          double beta=0.9  ] slots=1300 T0_final=3.275e-60 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 131, 139, 130] rate_last_slot:[0.0, 3.8, 15.13, 12.99]
+[cuda         double beta=0.9  ] slots=1300 T0_final=3.275e-60 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 129, 131, 140] rate_last_slot:[0.0, 4.18, 13.52, 13.74]
+[cuda_compile double beta=0.9  ] slots=1300 T0_final=3.275e-60 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 129, 131, 140] rate_last_slot:[0.0, 4.18, 13.52, 13.74] dynamo_frames_ok=2 graph_breaks=0
+[cpu          double beta=0.95 ] slots=1300 T0_final=1.098e-29 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 132, 137, 131] rate_last_slot:[0.0, 3.8, 15.13, 12.99]
+[cuda         double beta=0.95 ] slots=1300 T0_final=1.098e-29 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 128, 131, 141] rate_last_slot:[0.0, 4.18, 13.52, 13.74]
+[cuda_compile double beta=0.95 ] slots=1300 T0_final=1.098e-29 slot_T0==0:None first_NaN:None first_UT0_sched:None REs/UT last50:[0, 128, 131, 141] rate_last_slot:[0.0, 4.18, 13.52, 13.74] dynamo_frames_ok=2 graph_breaks=0
+[cpu          single beta=0.5   +patch] slots=400 T0_final=0.000e+00 slot_T0==0:150 first_NaN:None first_UT0_sched:None REs/UT last50:[0, 131, 136, 133] rate_last_slot:[0.0, 23.89, 0.0, 6.54]
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]    function: '<lambda>' (D:\Workspace\tmp\slop-verify-20261217-183928-b53d\slop-exp\exp3_beta_sweep.py:32)
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]    last reason: 0/7: G['patched_call'].n == 7                                      # patched_call.n += 1  # tmp\slop-verify-20261217-183928-b53d\slop-exp\exp3_beta_sweep.py:15 in patched_call
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] User stack trace:
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\tmp\slop-verify-20261217-183928-b53d\slop-exp\exp3_beta_sweep.py", line 32, in <lambda>
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     f = (lambda a, b: sch(a, b))
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\tmp\slop-verify-20261217-183928-b53d\src\sionna\phy\block.py", line 86, in __call__
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     return super().__call__(*args, **kwargs)
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\sionna-dev\sionna\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     return self._call_impl(*args, **kwargs)
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\sionna-dev\sionna\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     return forward_call(*args, **kwargs)
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\tmp\slop-verify-20261217-183928-b53d\src\sionna\phy\block.py", line 90, in forward
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     return self.call(*args, **kwargs)
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\tmp\slop-verify-20261217-183928-b53d\slop-exp\exp3_beta_sweep.py", line 15, in patched_call
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     patched_call.n += 1
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1217 18:44:32.153000 17848 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+patched call invoked 400 times
+[cuda_compile single beta=0.5   +patch] slots=400 T0_final=0.000e+00 slot_T0==0:150 first_NaN:None first_UT0_sched:None REs/UT last50:[0, 133, 135, 132] rate_last_slot:[0.0, 12.42, 0.0, 17.16] dynamo_frames_ok=8 graph_breaks=0
+patched call invoked 400 times (compiled: traced once is ok)

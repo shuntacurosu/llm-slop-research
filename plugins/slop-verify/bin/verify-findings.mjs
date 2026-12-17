@@ -5,7 +5,7 @@
 // Usage:
 //   node verify-findings.mjs --repo <path> --findings <file> --scope <text>
 //        [--rev <commit>] [--snapshot] [--profile <name|path>] [--out <dir>]
-//        [--venv auto|reuse|sync] [--budget <usd>] [--model opus] [--effort xhigh]
+//        [--venv auto|reuse|sync] [--policy <path>] [--budget <usd>] [--model opus] [--effort xhigh]
 //        [--keep] [--dry-run]
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -160,7 +160,8 @@ async function main() {
     run.python = { venv, python, pythonpath, lockDiff };
 
     // 5. Prompt.
-    const policy = fs.readFileSync(path.join(ROOT, 'policy', 'REVIEW.md'), 'utf8');
+    run.policyPath = slash(a.policy ? path.resolve(a.policy) : path.join(ROOT, 'policy', 'REVIEW.md'));
+    const policy = fs.readFileSync(run.policyPath, 'utf8');
     run.policy = policy.split('\n')[0].replace(/^#\s*/, '');
     const template = fs.readFileSync(path.join(ROOT, 'templates', 'wrapper.md'), 'utf8');
     run.wrapper = template.split('\n')[0].replace(/^#\s*/, '');

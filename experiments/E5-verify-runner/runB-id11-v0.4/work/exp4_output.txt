@@ -1,0 +1,18 @@
+jitc_llvm_init(): LLVM API initialization failed ..
+(a) cpu: argmax rows [1, 2] (NaN at idx 1 / 2)
+(a) cuda:0: argmax rows [1, 2] (NaN at idx 1 / 2)
+(b) beta=0.49         float32(beta)=0.49000000953674316    -> (slot T==0, final T) (145, 0.0)
+(b) beta=0.5          float32(beta)=0.5                    -> (slot T==0, final T) (150, 0.0)
+(b) beta=0.50000001   float32(beta)=0.5                    -> (slot T==0, final T) (150, 0.0)
+(b) beta=0.50000006   float32(beta)=0.5000000596046448     -> (slot T==0, final T) (None, 1.401298464324817e-45)
+(b) beta=0.5000001    float32(beta)=0.5000001192092896     -> (slot T==0, final T) (None, 1.401298464324817e-45)
+(b) beta=0.51         float32(beta)=0.5099999904632568     -> (slot T==0, final T) (None, 1.401298464324817e-45)
+(b) beta=0.55         float32(beta)=0.550000011920929      -> (slot T==0, final T) (None, 1.401298464324817e-45)
+(c) SYS_Meets_RT estimate log2(1+g/no), g/no=0 (-inf dB): rate=0.0
+(c) SYS_Meets_RT estimate log2(1+g/no), g/no=1e-08 (-80.0 dB): rate=0.0
+(c) SYS_Meets_RT estimate log2(1+g/no), g/no=5e-08 (-73.0 dB): rate=0.0
+(c) SYS_Meets_RT estimate log2(1+g/no), g/no=1e-07 (-70.0 dB): rate=1.7198263435602712e-07
+(d) sionna.rt from D:\Workspace\sionna-dev\sionna\ext\sionna-rt\src\sionna\rt\__init__.py
+(d) after import: denormal kept: True
+(d) after load_scene: denormal kept: True
+(d) after load_scene: decay(0.98) -> (None, 3.5032461608120427e-44)

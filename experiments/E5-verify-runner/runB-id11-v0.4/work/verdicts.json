@@ -1,0 +1,14 @@
+[
+  {
+    "id": 11,
+    "origin": "review",
+    "location": "src/sionna/sys/scheduling.py:231",
+    "event": "reproduced",
+    "harm": "conditional",
+    "proof": "L3",
+    "env_blocked": false,
+    "severity": "Important",
+    "reported_severity": "important",
+    "note": "報告の β=0.98・float32・約5,080スロットの例は不再現（CPU eager・CUDA eager・CUDA compile のどれでも T0 は 25·2^-149=3.5e-44 で止まり 0 にならない。0 になるのは FTZ 有効時だけで、時期は 4324 スロット）。一方、docstring で正当な β≤0.5（float32 に丸めた値）では、公開 API で T0=0 → 0/0=NaN → argmax が NaN を選び、達成レート 0 の UT が全 RE を取り続けて他 UT のスループットが 0 になる（float32: β=0.5 で 150 スロット、β=0.3 で 87 スロット）。clamp_min と nan_to_num の対照で症状が消える。exp3/exp5"
+  }
+]

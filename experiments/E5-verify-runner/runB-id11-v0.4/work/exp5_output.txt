@@ -1,0 +1,15 @@
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]    function: '<lambda>' (D:\Workspace\tmp\slop-verify-20261217-183928-b53d\slop-exp\exp5_fix_nan_to_num.py:23)
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]    last reason: 0/7: G['calls']['n'] == 7                                          # f = (lambda a, b: sch(a, b))  # tmp\slop-verify-20261217-183928-b53d\slop-exp\exp5_fix_nan_to_num.py:23 in <lambda>
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] User stack trace:
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]   File "D:\Workspace\tmp\slop-verify-20261217-183928-b53d\slop-exp\exp5_fix_nan_to_num.py", line 23, in <lambda>
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8]     f = (lambda a, b: sch(a, b))
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1217 18:46:11.414000 23512 Lib\site-packages\torch\_dynamo\convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+scheduling module: D:\Workspace\tmp\slop-verify-20261217-183928-b53d\src\sionna\sys\scheduling.py
+[cpu          original        ] slot_T0==0:150 first_NaN_in_pf_metric:150 first_UT0_sched:150 REs/UT last50:[400, 0, 0, 0]
+[cpu          nan_to_num patch] slot_T0==0:150 first_NaN_in_pf_metric:150 first_UT0_sched:None REs/UT last50:[0, 131, 136, 133]
+   patched argmax calls (python-level): 400
+[cuda_compile original        ] slot_T0==0:150 first_NaN_in_pf_metric:150 first_UT0_sched:150 REs/UT last50:[400, 0, 0, 0]
+[cuda_compile nan_to_num patch] slot_T0==0:150 first_NaN_in_pf_metric:150 first_UT0_sched:None REs/UT last50:[0, 133, 135, 132]
+   patched argmax calls (python-level): 400

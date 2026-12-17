@@ -1,0 +1,67 @@
+{
+  "runId": "20261217-183928-b53d",
+  "startedAt": "2026-12-17T09:39:28.699Z",
+  "repo": "D:/Workspace/sionna-dev/sionna",
+  "worktree": "D:/Workspace/tmp/slop-verify-20261217-183928-b53d",
+  "out": "D:/Workspace/llm-slop-research/experiments/E5-verify-runner/runB-id11-v0.4",
+  "args": {
+    "rev": "e1a72816",
+    "profile": "sionna",
+    "budget": "15",
+    "model": "opus",
+    "effort": "xhigh",
+    "venv": "reuse",
+    "repo": "D:/Workspace/sionna-dev/sionna",
+    "findings": "D:/Workspace/llm-slop-research/experiments/E5-verify-runner/input/e2-base-finding-11.json",
+    "scope": "src/sionna/sys 全体（コミット e1a72816）",
+    "policy": "D:/Workspace/llm-slop-research/policies/REVIEW-v0.4.md",
+    "out": "D:/Workspace/llm-slop-research/experiments/E5-verify-runner/runB-id11-v0.4"
+  },
+  "status": "ok",
+  "checks": {
+    "head": true,
+    "changedOutsideOutdir": [],
+    "verdictProblems": [],
+    "missingIds": []
+  },
+  "baseCommit": "e1a72816bfef90e5b9e9f3cf57dd7596ea9bbf14",
+  "commit": "e1a72816bfef90e5b9e9f3cf57dd7596ea9bbf14",
+  "snapshot": false,
+  "python": {
+    "venv": "reuse",
+    "python": "D:/Workspace/sionna-dev/sionna/.venv/Scripts/python.exe",
+    "pythonpath": "D:/Workspace/tmp/slop-verify-20261217-183928-b53d/src",
+    "lockDiff": "pyproject.toml | 3 +++\n uv.lock        | 3 +++\n 2 files changed, 6 insertions(+)"
+  },
+  "policyPath": "D:/Workspace/llm-slop-research/policies/REVIEW-v0.4.md",
+  "policy": "検証基準 v0.4",
+  "wrapper": "検証の外枠 v0.3（slop-verify、claude -p 用）",
+  "claudeArgs": [
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "xhigh",
+    "--permission-mode",
+    "auto",
+    "--output-format",
+    "json",
+    "--max-budget-usd",
+    "15"
+  ],
+  "claudeExit": 0,
+  "durationMin": 8.1,
+  "costUsd": 1.5928772000000002,
+  "numTurns": 22,
+  "isError": false,
+  "subtype": "success",
+  "sessionId": "8f1d979f-1e77-426a-88da-10948511d160",
+  "finalText": "```json\n[\n  {\n    \"id\": 11,\n    \"origin\": \"review\",\n    \"location\": \"src/sionna/sys/scheduling.py:231\",\n    \"event\": \"reproduced\",\n    \"harm\": \"conditional\",\n    \"proof\": \"L3\",\n    \"env_blocked\": false,\n    \"severity\": \"Important\",\n    \"reported_severity\": \"important\",\n    \"note\": \"報告の β=0.98・float32・約5,080スロットの例は不再現（CPU eager・CUDA eager・CUDA compile のどれでも T0 は 25·2^-149=3.5e-44 で止まり 0 にならない。0 になるのは FTZ 有効時だけで、時期は 4324 スロット）。一方、docstring で正当な β≤0.5（float32 に丸めた値）では、公開 API で T0=0 → 0/0=NaN → argmax が NaN を選び、達成レート 0 の UT が全 RE を取り続けて他 UT のスループットが 0 になる（float32: β=0.5 で 150 スロット、β=0.3 で 87 スロット）。clamp_min と nan_to_num の対照で症状が消える。exp3/exp5\"\n  }\n]\n```",
+  "summary": {
+    "Important": 1,
+    "Important-env": 0,
+    "Nit": 0,
+    "new": 0
+  },
+  "finishedAt": "2026-12-17T09:47:34.241Z"
+}

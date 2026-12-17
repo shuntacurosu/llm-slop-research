@@ -1,0 +1,8 @@
+scheduling module: D:\Workspace\tmp\slop-id11-beta\src\sionna\sys\scheduling.py
+cpu {} -> {'first_nan': None, 'ut0_gets_all_REs_from': None, 'past0': 3.5032461608120427e-44, 'last_REs': [0, 8, 0], 'rate_sum_last50_slots': [0.0, 200.0, 400.0]}
+cpu {'beta': 0.5, 'slots': 400} -> {'first_nan': 149, 'ut0_gets_all_REs_from': 149, 'past0': 0.0, 'last_REs': [8, 0, 0], 'rate_sum_last50_slots': [0.0, 0.0, 0.0]}
+cpu {'beta': 0.3, 'slots': 400} -> {'first_nan': 86, 'ut0_gets_all_REs_from': 86, 'past0': 0.0, 'last_REs': [8, 0, 0], 'rate_sum_last50_slots': [0.0, 0.0, 0.0]}
+cpu {'beta': 0.6, 'slots': 400} -> {'first_nan': None, 'ut0_gets_all_REs_from': None, 'past0': 1.401298464324817e-45, 'last_REs': [0, 8, 0], 'rate_sum_last50_slots': [0.0, 200.0, 400.0]}
+cpu {'beta': 0.5, 'slots': 400, 'floor': 1e-30} -> {'first_nan': None, 'ut0_gets_all_REs_from': None, 'past0': 1.0000000031710769e-30, 'last_REs': [0, 8, 0], 'rate_sum_last50_slots': [0.0, 200.0, 400.0]}
+cuda:0 {'beta': 0.5, 'slots': 400} -> {'first_nan': 149, 'ut0_gets_all_REs_from': 149, 'past0': 0.0, 'last_REs': [8, 0, 0], 'rate_sum_last50_slots': [0.0, 0.0, 0.0]}
+cuda:0 {'beta': 0.5, 'slots': 400, 'floor': 1e-30} -> {'first_nan': None, 'ut0_gets_all_REs_from': None, 'past0': 1.0000000031710769e-30, 'last_REs': [0, 8, 0], 'rate_sum_last50_slots': [0.0, 200.0, 400.0]}

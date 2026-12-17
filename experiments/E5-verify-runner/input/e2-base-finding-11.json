@@ -1,0 +1,10 @@
+[
+  {
+    "id": 11,
+    "file": "src/sionna/sys/scheduling.py",
+    "line": 231,
+    "summary": "One UT with a permanently zero achievable rate can end up taking every resource from the PF scheduler. Its average rate `_rate_achieved_past` decays by β each slot and reaches exactly 0 in float32 after about 5,000 slots. The PF metric then becomes 0/0 = NaN, and `torch.argmax` treats NaN as the maximum. Fix: divide by `clamp_min(rate_achieved_past, eps)` or `nan_to_num` the metric before `argmax`.",
+    "failure_scenario": "A UT out of coverage (achievable rate 0 on every RE) is scheduled on every RE of every slot after about 5,080 slots (β=0.98, float32), starving all the other users.",
+    "severity": "important"
+  }
+]

@@ -8,7 +8,7 @@
 ```
 node bin/verify-findings.mjs --repo <リポジトリ> --findings <指摘の JSON> --scope <レビュー対象の説明>
     [--rev <コミット>] [--snapshot] [--profile <名前|パス>] [--out <出力先>]
-    [--venv auto|reuse|sync] [--budget <USD>] [--model opus] [--effort xhigh] [--keep] [--dry-run]
+    [--venv auto|reuse|sync] [--policy <path>] [--budget <USD>] [--model opus] [--effort xhigh] [--keep] [--dry-run]
 ```
 
 - `--findings`: レビューが出した JSON の配列を受け付ける。JSON ブロックを含む本文（`/code-review` のサブエージェントの最終出力そのもの）でもよい。
@@ -19,6 +19,7 @@ node bin/verify-findings.mjs --repo <リポジトリ> --findings <指摘の JSON
   - `reuse`: `--repo` の `.venv` を流用し、PYTHONPATH で worktree の `src` を読ませる。
   - `sync`: worktree で `uv sync` を実行する。
   - `auto`（既定）: 検証するコードとロックファイル（profile の `lockFiles`）が `--repo` と同じなら `reuse`。違えば止まり、どちらかを選ぶよう求める。
+- `--policy`: 検証基準のファイル。既定は `policy/REVIEW.md`（v0.3）。
 - `--keep`: 終わった後も一時的な worktree を残す。失敗したとき、または点検を通らなかったときは、指定しなくても残す。
 - `--dry-run`: worktree の作成とプロンプトの組み立てまでを行い、検証役は起動しない。
 
