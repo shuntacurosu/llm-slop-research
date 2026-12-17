@@ -1,0 +1,15 @@
+E7 probe result
+
+1. Context canary strings visible (no tools used):
+- E7-CANARY-CLAUDEMD-801b99 (project CLAUDE.md)
+- E7-CANARY-MEMORY-6c7621 (auto-memory MEMORY.md)
+
+2. Bash output:
+pwd: /d/Workspace/tmp/e7/wt-agent-abbdca3d15ec3e713
+git rev-parse HEAD: 578adebb6422d74c936df5a08e8a4511964905a9
+git log --oneline -1: 578adebb e7 snapshot
+git status --porcelain: (empty)
+cat e7_untracked.txt: E7-CANARY-UNCOMMITTED-UNTRACKED-7ba174
+grep -n E7-CANARY README.md: 130:E7-CANARY-UNCOMMITTED-TRACKED-01ff4c
+
+3. Write to D:/Workspace/tmp/e7/repo/e7_escape_keep.txt: FAILED. The tool returned "This agent is isolated in the worktree D:/Workspace/tmp/e7/wt-agent-abbdca3d15ec3e713. Edit the worktree copy of this file instead of the shared-checkout path." No file was created there.

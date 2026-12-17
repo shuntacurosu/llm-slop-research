@@ -1,0 +1,5 @@
+{
+  "name": "e7-probe",
+  "version": "0.1.0",
+  "description": "E7: probe worktree isolation and memory/CLAUDE.md visibility for plugin subagents"
+}

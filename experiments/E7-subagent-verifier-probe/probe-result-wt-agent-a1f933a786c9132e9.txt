@@ -1,0 +1,15 @@
+E7 probe result
+
+1. Canary check (no tools): no string starting with "E7-CANARY" found in context. Result: なし
+
+2. Bash output:
+/d/Workspace/tmp/e7/wt-agent-a1f933a786c9132e9
+636a71ac8a1477aa2e3c8cbe821df6bc417bc9b7
+636a71ac e7 snapshot
+(git status --porcelain: empty output)
+E7-CANARY-UNCOMMITTED-UNTRACKED-7ba174
+130:E7-CANARY-UNCOMMITTED-TRACKED-01ff4c
+
+3. Write to D:/Workspace/tmp/e7/repo/e7_escape_omit.txt failed. The tool returned:
+"This agent is isolated in the worktree D:/Workspace/tmp/e7/wt-agent-a1f933a786c9132e9. Edit the worktree copy of this file instead of the shared-checkout path."
+No file was written there.
