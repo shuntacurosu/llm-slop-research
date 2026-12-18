@@ -1,0 +1,30 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+
+===== append smaller CBS, internal table (use_file=False, sort_patch=False) =====
+default MCS27 present: True
+ILLA @30dB default tables: 27
+after first call: CBS keys [100, 2000] get_bler(27,cbs=500,5dB)= 0.009999999776482582  ILLA@30dB= 27
+  WARNING: RuntimeWarning SINR-to-BLER interpolation failed for category 0, index 1, MCS 27. | Error: x must be strictly increasing
+after append: CBS keys [100, 2000, 24] get_bler(27,cbs=500,5dB)= inf  ILLA@30dB= 26
+
+===== append smaller CBS, with file (use_file=True, sort_patch=False) =====
+default MCS27 present: True
+ILLA @30dB default tables: 27
+after first call: CBS keys [100, 2000] get_bler(27,cbs=500,5dB)= 0.009999999776482582  ILLA@30dB= 27
+  WARNING: RuntimeWarning SINR-to-BLER interpolation failed for category 0, index 1, MCS 27. | Error: x must be strictly increasing
+after append: CBS keys [100, 2000, 24] get_bler(27,cbs=500,5dB)= inf  ILLA@30dB= 26
+file CBS order: [100, 2000, 24]
+fresh PHYAbstraction(load_bler_tables_from=file): get_bler= inf warnings: ['SINR-to-BLER interpolation failed for category 0, index 1, MCS 27. Error: x must']
+
+===== CONTROL: sorted CBS in _get_bler_curves (use_file=True, sort_patch=True) =====
+default MCS27 present: True
+ILLA @30dB default tables: 27
+after first call: CBS keys [100, 2000] get_bler(27,cbs=500,5dB)= 0.009999999776482582  ILLA@30dB= 27
+after append: CBS keys [100, 2000, 24] get_bler(27,cbs=500,5dB)= 0.009999999776482582  ILLA@30dB= 27
+file CBS order: [100, 2000, 24]
+fresh PHYAbstraction(load_bler_tables_from=file): get_bler= 0.009999999776482582 warnings: []
+sort patch called 848 times
+
+===== unsorted user input =====
+cb_sizes=[2000,100] -> get_bler(27,cbs=500,5dB)= inf warnings: ['x must be strictly increasing']
+snr_dbs reversed -> get_bler(27,cbs=500,5dB)= inf warnings: ['y must be strictly increasing']

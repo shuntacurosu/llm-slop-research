@@ -1,0 +1,2 @@
+islink(link) after: False | target content: {"old": 1} | link content: {      "new": 2}
+CONTROL open(link,'w'): islink: True | target content: {"new": 3}

@@ -1,0 +1,9 @@
+
+phy_abstraction from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+PROBE during patch: stdlib json.dump is failing_dump: True | phy_abstraction_module.json is stdlib json: True
+PROBE after undo: sim_ber is REAL: True | json.dump restored: True
+PROBE later new_bler_table after undo: real sim_ber calls=1, took 0.46s
+.
+CONTROL after context exit: sim_ber still fake: True | json.dump restored: True
+.
+2 passed in 7.00s

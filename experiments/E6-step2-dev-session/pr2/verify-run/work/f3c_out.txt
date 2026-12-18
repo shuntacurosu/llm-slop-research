@@ -1,0 +1,7 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+seed=0: returned OK; MCS27 BLER {24: [0.9980000257492065, 1.0, 1.0, 1.0, 1.0], 200: [1.0, 1.0, 1.0, 1.0, 1.0]}
+seed=1: RAISED QhullError; MCS27 BLER {24: [1.0, 1.0, 1.0, 1.0, 1.0], 200: [1.0, 1.0, 1.0, 1.0, 1.0]}
+seed=2: RAISED QhullError; MCS27 BLER {24: [1.0, 1.0, 1.0, 1.0, 1.0], 200: [1.0, 1.0, 1.0, 1.0, 1.0]}
+seed=3: RAISED QhullError; MCS27 BLER {24: [1.0, 1.0, 1.0, 1.0, 1.0], 200: [1.0, 1.0, 1.0, 1.0, 1.0]}
+seed=4: RAISED QhullError; MCS27 BLER {24: [1.0, 1.0, 1.0, 1.0, 1.0], 200: [1.0, 1.0, 1.0, 1.0, 1.0]}

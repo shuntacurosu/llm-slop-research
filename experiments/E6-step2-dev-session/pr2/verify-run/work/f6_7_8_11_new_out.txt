@@ -1,0 +1,27 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+===== F6: two jobs appending to the same file, interleaved =====
+  after job B finished, file MCS: [4, 5]
+  after job A finished, file MCS: [3, 5] (expected 3, 4, 5 if no loss)
+  CONTROL sequential appends, file MCS: [3, 4, 5]
+
+===== F7: missing file warning =====
+  load_bler_tables_from='D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmpgfxpsnxs\\missing.json': constructed; bler_table={"category": {}}
+   warnings: ["BLER table file 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slo"]
+   bler_table == {}: False
+  load_bler_tables_from=[]: constructed; bler_table={"category": {}}
+   warnings: []
+   bler_table == {}: False
+  CONTROL fixed condition warnings: ["BLER table file 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slo", 'No BLER table found. You can generate them via PHYAbstraction.new_bler']
+
+===== F8: aliasing of returned table =====
+  CBS dict shared: True | SNR list shared: True | MCS3/MCS4 share SNR list: True | SNR list is caller's input list: False
+  after t[...]['CBS'].clear(): internal CBS = {} | get_bler(3,cbs24,0dB) before/after: 1.0 1.0
+  after appending to MCS4 SNR list of the returned table: internal MCS3 SNR_db = [0.0, 10.0, 20.0, 99.0]
+
+===== F11: non-integer MCS in sim_set =====
+  returned; keys: [14] | warnings: []
+  sim params: [{'num_bits_per_symbol': 4, 'num_info_bits': 24, 'target_coderate': 0.5400390625}]
+  MCSDecoderNR(14,1,0) = [4.0, 0.540039]  MCSDecoderNR(15,1,0) = [4.0, 0.601562]
+  internal MCS keys near 14: [13, 14, 15]
+  MCS14 SNR_db before: [-5.0, -3.2142857142857144] after: [0.0, 10.0]

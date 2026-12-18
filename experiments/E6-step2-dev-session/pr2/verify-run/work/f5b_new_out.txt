@@ -1,0 +1,5 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+num points: 261  distinct (bler,cbs): 174  points left out (coplanar/duplicate): 87
+first 6 left-out points -> their SNR: [((np.float64(0.0), np.float64(724.0)), 10.0), ((np.float64(0.0), np.float64(624.0)), 20.0), ((np.float64(0.0), np.float64(824.0)), 10.0), ((np.float64(0.0), np.float64(924.0)), 20.0), ((np.float64(0.0), np.float64(1824.0)), 20.0), ((np.float64(0.0), np.float64(1724.0)), 10.0)]
+constructor OK; get_bler(3,cbs=100,0dB)= 0.5

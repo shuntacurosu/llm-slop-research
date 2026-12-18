@@ -1,0 +1,34 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+MCSDecoderNR (0, 7, 3) -> raises ValueError table_index must contain values in [1, 2, 3, 4]
+MCSDecoderNR (5, 1, 3) -> raises ValueError mcs_category must be 0 (PUSCH) or 1 (PDSCH)
+MCSDecoderNR (0, 3, 3) -> [2.0, 0.0625]
+MCSDecoderNR (0, 4, 3) -> [4.0, 0.369140625]
+MCSDecoderNR (1, 1, 3) -> [2.0, 0.2451171875]
+===== cat 0 index 7 (invalid index) =====
+RAISED: ValueError max() iterable argument is empty
+  last frames: [('phy_abstraction.py', 760, '_update_interpolation'), ('phy_abstraction.py', 800, '_interpolate_bler'), ('phy_abstraction.py', 426, '_get_batch_size_interp_mat')]
+bler_table categories/index now: {0: {1: [3, 4, 5], 2: [9, 10, 11], 7: []}, 1: {1: [3, 4, 5], 2: [2, 3, 4], 3: [9, 10, 11], 4: [2, 3, 4]}}
+interp shape before/after: (2, 4, 29, 85, 351) (2, 4, 29, 85, 351) filenames appended: 0
+===== cat 5 index 7 =====
+RAISED: ValueError max() iterable argument is empty
+  last frames: [('phy_abstraction.py', 760, '_update_interpolation'), ('phy_abstraction.py', 800, '_interpolate_bler'), ('phy_abstraction.py', 426, '_get_batch_size_interp_mat')]
+bler_table categories/index now: {0: {1: [3, 4, 5], 2: [9, 10, 11]}, 1: {1: [3, 4, 5], 2: [2, 3, 4], 3: [9, 10, 11], 4: [2, 3, 4]}, 5: {7: []}}
+interp shape before/after: (2, 4, 29, 85, 351) (2, 4, 29, 85, 351) filenames appended: 0
+===== cat 5 index 1 =====
+RAISED: ValueError max() iterable argument is empty
+  last frames: [('phy_abstraction.py', 760, '_update_interpolation'), ('phy_abstraction.py', 800, '_interpolate_bler'), ('phy_abstraction.py', 426, '_get_batch_size_interp_mat')]
+bler_table categories/index now: {0: {1: [3, 4, 5], 2: [9, 10, 11]}, 1: {1: [3, 4, 5], 2: [2, 3, 4], 3: [9, 10, 11], 4: [2, 3, 4]}, 5: {1: []}}
+interp shape before/after: (2, 4, 29, 85, 351) (2, 4, 29, 85, 351) filenames appended: 0
+===== own table; sim_set {0:{1:[4]}, 0:{2:[5]}} with RuntimeError for (0,2,5) =====
+returned OK; keys: {0: {1: [4], 2: [5]}}
+bler_table categories/index now: {0: {1: [3, 4], 2: [5]}}
+interp shape before/after: (1, 1, 4, 85, 351) (1, 2, 6, 85, 351) filenames appended: 1
+MCS 4 simulated OK is in bler_table: True ; get_bler(4, idx1, cbs24, 0dB)= 1.0 ; file written: True
+cbs_interp_min_max_delta setter -> OK
+new_bler_table again (valid) -> OK
+===== CONTROL: _get_batch_size_interp_mat skipping empty dicts =====
+===== CONTROL cat 0 index 7 =====
+returned OK; keys: {0: {7: []}}
+bler_table categories/index now: {0: {1: [3, 4, 5], 2: [9, 10, 11], 7: []}, 1: {1: [3, 4, 5], 2: [2, 3, 4], 3: [9, 10, 11], 4: [2, 3, 4]}}
+interp shape before/after: (2, 4, 29, 85, 351) (2, 4, 29, 85, 351) filenames appended: 0
+patched called 4 times

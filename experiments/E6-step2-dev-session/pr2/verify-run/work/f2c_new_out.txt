@@ -1,0 +1,5 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+cat0/table3 MCS with coderate < 1/5: [0, 1, 2, 3, 4, 5, 6, 7, 8] ; defaults have cat0 tables: [1, 2]
+new-table-only-low MCS=[0, 1]: RAISED ValueError: max() iterable argument is empty | sim errors logged: ['Error message: Unsupported coderate (r<1/5).']
+mixed-low-and-supported MCS=[0, 10]: returned OK | sim errors logged: ['Error message: Unsupported coderate (r<1/5).']

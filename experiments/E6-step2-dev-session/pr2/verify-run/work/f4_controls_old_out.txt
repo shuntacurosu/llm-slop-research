@@ -1,0 +1,8 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\slop-exp\old\src\sionna\sys\phy_abstraction.py
+  (variant: OLD HEAD~1 )
+  child: reader-open
+python_reader new_bler_table OK
+  file CBS: [24, 100, 200]
+  child: reader-open
+pwsh_getcontent_wait new_bler_table OK
+  file CBS: [24, 100, 200]

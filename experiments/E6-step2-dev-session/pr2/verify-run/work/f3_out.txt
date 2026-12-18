@@ -1,0 +1,36 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+QhullError is RuntimeError subclass: True ValueError subclass: False
+
+===== all-ones BLER, snr [-5,0], CBS [24,100] (real_sim=False, catch_runtime_patch=False) =====
+RAISED: scipy.spatial._qhull.QhullError | QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordina
+  frames: [('phy_abstraction.py', 1369, 'new_bler_table'), ('phy_abstraction.py', 762, '_update_interpolation'), ('phy_abstraction.py', 886, '_interpolate_snr')]
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [-5.0, 0.0] CBS {24: [1.0, 1.0], 100: [1.0, 1.0]}
+bler_table_interp changed: True | snr_table_interp changed: False
+file exists: True
+
+===== single SNR point [5.0], CBS [24,100] (real_sim=False, catch_runtime_patch=False) =====
+RAISED: scipy.spatial._qhull.QhullError | QH6214 qhull input error: not enough points(2) to construct initial simplex (need 4)
+  frames: [('phy_abstraction.py', 1369, 'new_bler_table'), ('phy_abstraction.py', 762, '_update_interpolation'), ('phy_abstraction.py', 886, '_interpolate_snr')]
+  WARNING: SINR-to-BLER interpolation failed for category 0, index 1, MCS 27. | Error: my must be > ky
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [5.0] CBS {24: [0.3], 100: [0.3]}
+bler_table_interp changed: True | snr_table_interp changed: False
+
+===== all-ones, single CBS [24] (real_sim=False, catch_runtime_patch=False) =====
+RAISED: scipy.spatial._qhull.QhullError | QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordina
+  frames: [('phy_abstraction.py', 1369, 'new_bler_table'), ('phy_abstraction.py', 762, '_update_interpolation'), ('phy_abstraction.py', 886, '_interpolate_snr')]
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [-5.0, 0.0] CBS {24: [1.0, 1.0]}
+bler_table_interp changed: True | snr_table_interp changed: False
+
+===== CONTROL all-ones (catch RuntimeError) (real_sim=False, catch_runtime_patch=True) =====
+returned OK
+  WARNING: BLER-to-SINR interpolation failed for category 0, index 1, MCS 27. | Error message: QH6013 qhull input error: input is less than 3-dimension
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [-5.0, 0.0] CBS {24: [1.0, 1.0], 100: [1.0, 1.0]}
+bler_table_interp changed: True | snr_table_interp changed: True
+control wrapper converted 1 RuntimeError(s)
+
+===== setter bler_table_filenames = degenerate file =====
+setter RAISED: QhullError | QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordina
+
+===== constructor PHYAbstraction(load_bler_tables_from=degenerate file) =====
+constructor RAISED: QhullError | QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordina

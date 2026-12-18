@@ -1,0 +1,23 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+===== F4a: _write_table while a reader handle is open (same process) =====
+_write_table RAISED: PermissionError [WinError 5] アクセスが拒否されました。: 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\t.json.6c35bafd3953476eae8488f2fc8a5e77.tmp' -> 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\t.json'
+CONTROL plain open(fn,'w') while reader open: OK
+leftover files: ['t.json']
+
+===== F4b: new_bler_table(filename=...) while another process holds the file open =====
+  child: reader-open
+new_bler_table RAISED: PermissionError [WinError 5] アクセスが拒否されました。: 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\run.json.6ec21665210f4a49a841f92c5cdf8c49.tmp' -> 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\run.json'
+  frames: [('phy_abstraction.py', 1333, 'new_bler_table'), ('phy_abstraction.py', 369, '_write_table')]
+sim calls made: 2 (3 CBS requested)
+file CBS: [24]
+leftover files: ['run.json']
+
+===== F4c: symlinked filename =====
+symlink test not runnable: OSError [WinError 1314] クライアントは要求された特権を保有していません。: 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\real_target.json' -> 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\link.json'
+
+===== F9: read-only target =====
+_write_table RAISED: PermissionError [WinError 5] アクセスが拒否されました。: 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\ro\\t.json.a358b38f11cd49cabcf55e995aea254b.tmp'
+  __context__: PermissionError [WinError 5] アクセスが拒否されました。: 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\ro\\t.json.a358b38f11cd49cabcf55e995aea254b.tmp' -> 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\ro\\t.json'
+listdir: ['t.json', 't.json.a358b38f11cd49cabcf55e995aea254b.tmp']
+CONTROL plain open(fn,'w') on read-only: PermissionError [Errno 13] Permission denied: 'D:\\Workspace\\tmp\\slop-verify-20261218-004200-1e52\\slop-exp\\tmp86xfrvnj\\ro\\t.json'

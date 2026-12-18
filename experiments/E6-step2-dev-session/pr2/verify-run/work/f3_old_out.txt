@@ -1,0 +1,31 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\slop-exp\old\src\sionna\sys\phy_abstraction.py
+  (variant: OLD HEAD~1 )
+QhullError is RuntimeError subclass: True ValueError subclass: False
+
+===== all-ones BLER, snr [-5,0], CBS [24,100] (real_sim=False, catch_runtime_patch=False) =====
+returned OK
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [-5.0, 0.0] CBS {24: [1.0, 1.0], 100: [1.0, 1.0]}
+bler_table_interp changed: False | snr_table_interp changed: False
+file exists: True
+
+===== single SNR point [5.0], CBS [24,100] (real_sim=False, catch_runtime_patch=False) =====
+returned OK
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [5.0] CBS {24: [0.3], 100: [0.3]}
+bler_table_interp changed: False | snr_table_interp changed: False
+
+===== all-ones, single CBS [24] (real_sim=False, catch_runtime_patch=False) =====
+returned OK
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [-5.0, 0.0] CBS {24: [1.0, 1.0]}
+bler_table_interp changed: False | snr_table_interp changed: False
+
+===== CONTROL all-ones (catch RuntimeError) (real_sim=False, catch_runtime_patch=True) =====
+returned OK
+bler_table MCS27 SNR_db before [-5.0, -3.2142857142857144, -1.4285714285714284] -> now [-5.0, 0.0] CBS {24: [1.0, 1.0], 100: [1.0, 1.0]}
+bler_table_interp changed: False | snr_table_interp changed: False
+control wrapper converted 0 RuntimeError(s)
+
+===== setter bler_table_filenames = degenerate file =====
+setter OK
+
+===== constructor PHYAbstraction(load_bler_tables_from=degenerate file) =====
+constructor RAISED: QhullError | QH6013 qhull input error: input is less than 3-dimensional since all points have the same x coordina

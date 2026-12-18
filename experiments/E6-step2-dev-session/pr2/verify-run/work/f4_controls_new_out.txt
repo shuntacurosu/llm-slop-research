@@ -1,0 +1,12 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\src\sionna\sys\phy_abstraction.py
+  (variant: NEW HEAD )
+  child: reader-open
+python_reader new_bler_table RAISED: PermissionError [WinError 5] アクセスが拒否されました。: 'D:\\Workspace\\tmp\\slop-verify
+  file CBS: [24]
+  child: reader-open
+pwsh_getcontent_wait new_bler_table OK
+  file CBS: [24, 100, 200]
+
+===== F9 CONTROL: copymode disabled =====
+RAISED: PermissionError ify-20261218-004200-1e52\\slop-exp\\tmp2ky9ihmu\\ro\\t.json'
+copymode stub called: 1  listdir: ['t.json']

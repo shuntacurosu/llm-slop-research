@@ -1,0 +1,11 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\slop-exp\old\src\sionna\sys\phy_abstraction.py
+  (variant: OLD HEAD~1 )
+target (mod, rate) for (cat0, idx2, MCS5): (4, 0.369141)
+returned OK
+sim calls: [(2, 24, 0.300781), (2, 100, 0.300781), (4, 24, 0.369141), (4, 100, 0.369141)]
+bler_table: {0: {1: [3, 4], 2: []}}
+interp shape after: (1, 1, 4, 85, 351)
+MCS4 get_bler RAISED ValueError `indices` are out of bounds for `shape`
+file has MCS4: True  filename appended: True
+cbs_interp_min_max_delta setter -> RAISED ValueError max() iterable argument is empty
+bler_interp_delta setter -> RAISED ValueError max() iterable argument is empty

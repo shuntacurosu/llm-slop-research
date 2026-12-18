@@ -31,6 +31,8 @@ compact の前に書いた引き継ぎ。この文書と、各実験の README�
 
 ## 4. いま進行中: PR 2（BLER 表 4 件）
 
+> 追記（2026-12-18 12:34 JST）: PR 2 は PR #20 としてマージ済み（origin/main = f88ccd70）。記録は experiments/E6-step2-dev-session/README.md の「PR 2」節。次は 5 の 2（PR 3）。
+
 - 依頼の文: experiments/E6-step2-dev-session/pr2-brief.md（2026-12-17 23:18 UTC に task_1 へ送信）。
 - task_1: tmux のセッション **3**（ペイン `3:@1.%1`）。SendMessage の宛先は `task_1 [2b85a7]`。worktree は `.claude/worktrees/fix-bler-table`（ブランチ `worktree-fix-bler-table`）。
 - 状況（23:32 UTC）: バグ 1・2・4 は修正とテスト済み。バグ 3 の扱いで質問中。案 A（内部の表はファイルに合わせる）を推奨した。task_1 の画面に `bash.exe.stackdump` ができたので、コミットしないよう添えることを勧めた。

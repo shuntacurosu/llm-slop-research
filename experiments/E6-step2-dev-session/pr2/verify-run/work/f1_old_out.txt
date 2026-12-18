@@ -1,0 +1,5 @@
+phy_abstraction imported from: D:\Workspace\tmp\slop-verify-20261218-004200-1e52\slop-exp\old\src\sionna\sys\phy_abstraction.py
+  (variant: OLD HEAD~1 )
+OLD append: file CBS keys: [24]
+OLD unsorted cb_sizes: new_bler_table returned; get_bler(27,cbs500,5dB) on same object = 1.0 (stale default interpolation)
+OLD reload of unsorted file: get_bler = inf | warnings: ['x must be strictly increasing']
