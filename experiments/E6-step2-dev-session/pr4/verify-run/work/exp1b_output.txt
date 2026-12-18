@@ -1,0 +1,5 @@
+sionna from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\src\sionna\__init__.py
+min=35.0: N=200000, KS D=0.0019, 99% crit=0.0036, frac |alpha|<10deg emp=0.2823 true=0.2831
+min=50.0: N=200000, KS D=0.0018, 99% crit=0.0036, frac |alpha|<10deg emp=0.0335 true=0.0334
+min=51.0: N=200000, KS D=0.1412, 99% crit=0.0036, frac |alpha|<10deg emp=0.0000 true=0.0000
+min=52.0: N=200000, KS D=0.5748, 99% crit=0.0036, frac |alpha|<10deg emp=0.0000 true=0.0000

@@ -1,0 +1,18 @@
+sionna from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\src\sionna\__init__.py
+uma defaults: min_bs_ut_dist=35.0 isd=500.0 bs_height=25.0 ut_height=[1.5,1.5]
+[with heights (bs=25, ut=1.5)] N=200000
+    2D dist min=25.9409, frac 2D < 35.0: 0.8365%
+    3D dist min=35.0025
+[CONTROL no heights (defaults 0, 0)] N=200000
+    2D dist min=35.0015, frac 2D < 35.0: 0.0000%
+    3D dist min=35.0015
+expected 2D min if treated as 3D: sqrt(35^2-23.5^2) = 25.9374
+generate_uts_topology call:
+ drop_uts_in_sector(
+        batch_size,
+        num_ut,
+        min_bs_ut_dist_val,
+        isd_val,
+        precision=precision,
+        device=device,
+    )

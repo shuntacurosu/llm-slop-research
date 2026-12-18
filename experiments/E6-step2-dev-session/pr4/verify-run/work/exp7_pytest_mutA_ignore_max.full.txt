@@ -1,0 +1,5 @@
+..................................................................................................................................
+[slop] sionna.sys.topology loaded from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutA_ignore_max\src\sionna\sys\topology.py
+
+130 passed, 4 deselected in 121.40s (0:02:01)
+exit=0

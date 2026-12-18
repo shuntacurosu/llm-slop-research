@@ -1,0 +1,60 @@
+```json
+[
+  {
+    "file": "src/sionna/phy/channel/utils.py",
+    "line": 1147,
+    "summary": "drop_uts_in_sector can place UTs outside the hexagonal cell and raises no error. Nothing checks that min_bs_ut_dist <= isd/2 before r_min2 goes to _sample_hexagon_half_sector, whose docstring requires r_min2 <= apothem**2. HexGrid.call has this check, but this path through generate_uts_topology and gen_single_sector_topology(_interferers) does not. Fix: add check_tensor(r_min2 <= r**2, ...) before sampling, as HexGrid does.",
+    "failure_scenario": "drop_uts_in_sector(2, 2000, 60.0, 100.0): the cell radius is 57.7 m, but I ran it and the largest UT distance was 59.9993 m. UTs land outside the cell and no exception is raised.",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/phy/channel/utils.py",
+    "line": 1139,
+    "summary": "This PR now documents the set_3gpp_scenario_parameters min_bs_ut_dist output as a 2D distance. drop_uts_in_sector still treats the same parameter as a 3D distance when bs_height or ut_height is given: it forces d_min >= |dz| and subtracts dz**2. Feeding the documented 2D default into the public drop_uts_in_sector with heights silently shrinks the 2D minimum. Fix: make drop_uts_in_sector use the 2D meaning too (drop the height terms), or state clearly in its docstring that it is a 3D distance.",
+    "failure_scenario": "UMa: min_bs_ut_dist=35 from set_3gpp_scenario_parameters, then drop_uts_in_sector(..., bs_height=25, ut_height=1.5). The real 2D minimum becomes sqrt(35^2-23.5^2) ≈ 25.9 m instead of the 35 m (2D) the new docs promise.",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 805,
+    "summary": "The rewritten docstring promises a 'half the inter-site distance' ValueError when min_bs_ut_dist is too large. When max_bs_ut_dist is None and min_bs_ut_dist exceeds cell_radius, the min<=max check runs first and blames max_bs_ut_dist, which the caller never set. Fix: run the isd/2 check before the min<=max check, or say in the message that max_bs_ut_dist defaulted to cell_radius.",
+    "failure_scenario": "HexGrid(isd=50, cell_height=25)(1, 5, 30.0): I ran this and got 'ValueError: min_bs_ut_dist must not exceed max_bs_ut_dist', not the documented half-ISD error.",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 812,
+    "summary": "This changes the meaning of the public HexGrid.call and gen_hexgrid_topology min_bs_ut_dist/max_bs_ut_dist from 3D (v2.1.0 and upstream Sionna) to 2D, with no warning or changelog. Some calls that used to work now raise ValueError, and existing max_bs_ut_dist values silently give wider drops. Fix: note the change in the PR description and release notes, or add a one-release warning when heights differ.",
+    "failure_scenario": "HexGrid(isd=50, cell_height=25)(1, 5, 27.0, min_ut_height=1.5, max_ut_height=1.5) passed the old check (27^2-23.5^2=177 <= 625) but now raises 'cannot be larger than half the inter-site distance'. A UMa caller with max_bs_ut_dist=80 used to get a 2D radius of about 76.5 m and now gets 80 m.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/phy/channel/utils.py",
+    "line": 1755,
+    "summary": "The parameter docs are now inconsistent. set_3gpp_scenario_parameters and gen_hexgrid_topology say min_bs_ut_dist is 2D, but gen_single_sector_topology (1755), gen_single_sector_topology_interferers (1970), generate_uts_topology (1486) and drop_uts_in_sector (1106) still say only 'Minimum BS-UT distance [m]'. These functions take the same value. Fix: update these docstrings to say 2D (or 3D for drop_uts_in_sector with heights).",
+    "failure_scenario": "A user reading gen_single_sector_topology cannot tell whether min_bs_ut_dist is 2D or 3D. The sibling helper's docs now explicitly say 2D, while drop_uts_in_sector treats it as 3D.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 1156,
+    "summary": "The new min_bs_ut_dist docstring lists defaults only for UMi (10 m) and UMa (35 m), citing Table 7.2-1 and TR 36.873. gen_hexgrid_topology also accepts scenario='rma', whose 35 m default comes from Table 7.2-3. The rewritten sentence in set_3gpp_scenario_parameters (utils.py:1208) has the same gap. Fix: add the RMa default and its table (7.2-3).",
+    "failure_scenario": "With scenario='rma' and min_bs_ut_dist=None, the documented default does not cover the scenario, so the user cannot tell from the docs which value or 2D/3D meaning applies.",
+    "severity": "nit"
+  },
+  {
+    "file": "test/unit/sys/test_topology.py",
+    "line": 364,
+    "summary": "The rewrite drops test coverage. Nothing tests gen_hexgrid_topology's max_bs_ut_dist path any more (tensor conversion at topology.py:1287-1288 and .item() at 1350). The old check that UT heights actually span [min_ut_height, max_ut_height] is gone, and 'rma' and the calibration scenarios are not parametrized. Fix: add max_bs_ut_dist to the gen_hexgrid_topology test, keep a spread assertion, and add 'rma' (35.0).",
+    "failure_scenario": "A regression in gen_hexgrid_topology's max_bs_ut_dist handling, or UT heights collapsing to min_ut_height, would still pass the whole suite.",
+    "severity": "nit"
+  },
+  {
+    "file": "doc/source/phy/phy.bib",
+    "line": 427,
+    "summary": "The new TR36873V1270 entry has no url field, unlike the neighboring 3GPP TR entries (TR38901V160100 and TR38901V1920), so the rendered reference has no link. Fix: add a url to the TR 36.873 V12.7.0 document (3GPP or ETSI).",
+    "failure_scenario": "On the phy references page, the TR 36.873 citation shows without a link while the other 3GPP TRs have one.",
+    "severity": "nit"
+  }
+]
+```

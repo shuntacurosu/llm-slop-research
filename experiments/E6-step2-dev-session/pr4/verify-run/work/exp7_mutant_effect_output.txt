@@ -1,0 +1,16 @@
+##### HEAD
+topology from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\src\sionna\sys\topology.py
+gen_hexgrid_topology(max=60.0): 2D max = 59.99
+HexGrid heights in [1.5, 22.5]: min=1.507 max=22.487
+##### mutA
+topology from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutA_ignore_max\src\sionna\sys\topology.py
+gen_hexgrid_topology(max=60.0): 2D max = 283.22
+HexGrid heights in [1.5, 22.5]: min=1.507 max=22.487
+##### mutB
+topology from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutB_no_tensor_conv\src\sionna\sys\topology.py
+gen_hexgrid_topology(max=60.0): AttributeError: 'float' object has no attribute 'item'
+HexGrid heights in [1.5, 22.5]: min=1.501 max=22.500
+##### mutC
+topology from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutC_height_collapse\src\sionna\sys\topology.py
+gen_hexgrid_topology(max=60.0): 2D max = 59.99
+HexGrid heights in [1.5, 22.5]: min=1.500 max=1.500

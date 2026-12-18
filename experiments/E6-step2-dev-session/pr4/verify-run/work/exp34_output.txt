@@ -1,0 +1,26 @@
+##### HEAD
+sionna from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\src\sionna\__init__.py
+cell_radius = 28.86751365661621  isd/2 = 25.0
+[issue3 reported: (1,5,30.0)] ValueError: min_bs_ut_dist must not exceed max_bs_ut_dist
+[issue3 min=27.0 (25<27<=28.87), heights 0] ValueError: The minimum BS-UT distance cannot be larger than half the inter-site distance
+[issue3 CONTROL (1,5,30.0,max=100)] ValueError: The minimum BS-UT distance cannot be larger than half the inter-site distance
+[issue4 reported: (1,5,27.0, ut_h=1.5..1.5)] ValueError: The minimum BS-UT distance cannot be larger than half the inter-site distance
+[issue4 uma max=80] N=33600 2D min=35.009 2D max=79.998 | 3D min=42.165 3D max=83.378
+[issue4 umi max=80] N=33600 2D min=10.036 2D max=79.997 | 3D min=13.152 3D max=80.448
+theory old UMa 2D max (ut 1.5): sqrt(80^2-23.5^2) = 76.471
+theory old UMa 2D min (ut 1.5): sqrt(35^2-23.5^2) = 25.937
+theory old UMi 2D max (ut 1.5): sqrt(80^2-8.5^2) = 79.547
+theory old UMi 2D min (ut 1.5): sqrt(10^2-8.5^2) = 5.268
+##### HEAD~1
+sionna from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\old\src\sionna\__init__.py
+cell_radius = 28.86751365661621  isd/2 = 25.0
+[issue3 reported: (1,5,30.0)] ValueError: min_bs_ut_dist must not exceed max_bs_ut_dist
+[issue3 min=27.0 (25<27<=28.87), heights 0] OK
+[issue3 CONTROL (1,5,30.0,max=100)] OK
+[issue4 reported: (1,5,27.0, ut_h=1.5..1.5)] OK
+[issue4 uma max=80] N=33600 2D min=25.949 2D max=76.468 | 3D min=35.009 3D max=79.998
+[issue4 umi max=80] N=33600 2D min=5.336 2D max=79.545 | 3D min=10.036 3D max=79.997
+theory old UMa 2D max (ut 1.5): sqrt(80^2-23.5^2) = 76.471
+theory old UMa 2D min (ut 1.5): sqrt(35^2-23.5^2) = 25.937
+theory old UMi 2D max (ut 1.5): sqrt(80^2-8.5^2) = 79.547
+theory old UMi 2D min (ut 1.5): sqrt(10^2-8.5^2) = 5.268

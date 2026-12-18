@@ -1,0 +1,10 @@
+[slop] sionna.sys.topology loaded from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutD_positive_control\src\sionna\sys\topology.py
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_drop_uts_2d_distance_range[single-cuda:0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_drop_uts_2d_distance_range[double-cuda:0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_gen_hexgrid_topology_min_2d_distance[single-cuda:0-uma-35.0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_gen_hexgrid_topology_min_2d_distance[single-cuda:0-umi-10.0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_gen_hexgrid_topology_min_2d_distance[double-cuda:0-uma-35.0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_gen_hexgrid_topology_min_2d_distance[double-cuda:0-umi-10.0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_drop_uts[single-cuda:0]
+FAILED test\unit\sys\test_topology.py::TestHexagonalGrid::test_drop_uts[double-cuda:0]
+8 failed, 112 passed, 4 deselected in 9.31s

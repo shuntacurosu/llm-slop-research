@@ -1,0 +1,12 @@
+== mutA_ignore_max
+[slop] sionna.sys.topology loaded from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutA_ignore_max\src\sionna\sys\topology.py
+130 passed, 4 deselected in 121.40s (0:02:01)
+exit=0
+== mutB_no_tensor_conv
+[slop] sionna.sys.topology loaded from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutB_no_tensor_conv\src\sionna\sys\topology.py
+130 passed, 4 deselected in 121.42s (0:02:01)
+exit=0
+== mutC_height_collapse
+[slop] sionna.sys.topology loaded from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutC_height_collapse\src\sionna\sys\topology.py
+130 passed, 4 deselected in 121.41s (0:02:01)
+exit=0

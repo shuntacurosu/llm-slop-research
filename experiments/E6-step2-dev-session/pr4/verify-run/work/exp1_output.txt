@@ -1,0 +1,70 @@
+sionna from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\src\sionna\__init__.py
+utils from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\src\sionna\phy\channel\utils.py
+[reported drop_uts_in_sector(2,2000,60,100)] isd=100.0 apothem=50.0000 radius=57.7350 min_d=60.0  N=4000
+    dist: min=50.0376 max=59.9993
+    outside hexagon (excess>1e-6): 4000 (100.00%), max excess=9.9452 m
+    dist < min_d - 1e-6: 4000
+    dist > radius + 1e-6: 1412
+[drop_uts_in_sector min=50.0] isd=100.0 apothem=50.0000 radius=57.7350 min_d=50.0  N=4000
+    dist: min=50.0009 max=57.6479
+    outside hexagon (excess>1e-6): 0 (0.00%), max excess=-0.0022 m
+    dist < min_d - 1e-6: 0
+    dist > radius + 1e-6: 0
+[drop_uts_in_sector min=50.5] isd=100.0 apothem=50.0000 radius=57.7350 min_d=50.5  N=4000
+    dist: min=50.5003 max=57.5660
+    outside hexagon (excess>1e-6): 0 (0.00%), max excess=-0.0002 m
+    dist < min_d - 1e-6: 0
+    dist > radius + 1e-6: 0
+[drop_uts_in_sector min=52.0] isd=100.0 apothem=50.0000 radius=57.7350 min_d=52.0  N=4000
+    dist: min=52.0011 max=57.7128
+    outside hexagon (excess>1e-6): 0 (0.00%), max excess=-0.0012 m
+    dist < min_d - 1e-6: 0
+    dist > radius + 1e-6: 0
+[drop_uts_in_sector min=55.0] isd=100.0 apothem=50.0000 radius=57.7350 min_d=55.0  N=4000
+    dist: min=50.0122 max=57.4503
+    outside hexagon (excess>1e-6): 3252 (81.30%), max excess=4.9585 m
+    dist < min_d - 1e-6: 3252
+    dist > radius + 1e-6: 0
+[drop_uts_in_sector min=57.7] isd=100.0 apothem=50.0000 radius=57.7350 min_d=57.7  N=4000
+    dist: min=50.0018 max=57.7244
+    outside hexagon (excess>1e-6): 3990 (99.75%), max excess=7.6761 m
+    dist < min_d - 1e-6: 3990
+    dist > radius + 1e-6: 0
+[float32 reported example] isd=100.0 apothem=50.0000 radius=57.7350 min_d=60.0  N=4000
+    dist: min=50.0328 max=59.9987
+    outside hexagon (excess>1e-6): 4000 (100.00%), max excess=9.9573 m
+    dist < min_d - 1e-6: 4000
+    dist > radius + 1e-6: 1433
+[gen_single_sector_topology(uma, min=60, isd=100)] isd=100.0 apothem=50.0000 radius=57.7350 min_d=60.0  N=4000
+    dist: min=50.0172 max=59.9995
+    outside hexagon (excess>1e-6): 4000 (100.00%), max excess=9.9777 m
+    dist < min_d - 1e-6: 4000
+    dist > radius + 1e-6: 1385
+[gen_single_sector_topology(uma, min=55, isd=100)] isd=100.0 apothem=50.0000 radius=57.7350 min_d=55.0  N=4000
+    dist: min=50.0290 max=57.6119
+    outside hexagon (excess>1e-6): 3335 (83.38%), max excess=4.9819 m
+    dist < min_d - 1e-6: 3335
+    dist > radius + 1e-6: 0
+interferers: ut_loc shape (2, 1000, 3)
+[gen_single_sector_topology_interferers served (first 500)] isd=100.0 apothem=50.0000 radius=57.7350 min_d=60.0  N=1000
+    dist: min=50.0904 max=59.9951
+    outside hexagon (excess>1e-6): 1000 (100.00%), max excess=9.7781 m
+    dist < min_d - 1e-6: 1000
+    dist > radius + 1e-6: 365
+default umi: min=10.0 isd/2=100.0 -> min<=isd/2: True
+default uma: min=35.0 isd/2=250.0 -> min<=isd/2: True
+default rma: min=35.0 isd/2=2500.0 -> min<=isd/2: True
+default umi-calibration: min=10.0 isd/2=100.0 -> min<=isd/2: True
+default uma-calibration: min=35.0 isd/2=250.0 -> min<=isd/2: True
+[CONTROL(patched) min=35.0] isd=100.0 apothem=50.0000 radius=57.7350 min_d=35.0  N=4000
+    dist: min=35.0092 max=57.5953
+    outside hexagon (excess>1e-6): 0 (0.00%), max excess=-0.0020 m
+    dist < min_d - 1e-6: 0
+    dist > radius + 1e-6: 0
+[CONTROL(patched) min=50.0] isd=100.0 apothem=50.0000 radius=57.7350 min_d=50.0  N=4000
+    dist: min=50.0001 max=57.5404
+    outside hexagon (excess>1e-6): 0 (0.00%), max excess=-0.0002 m
+    dist < min_d - 1e-6: 0
+    dist > radius + 1e-6: 0
+CONTROL min=60: ValueError: The minimum BS-UT distance cannot be larger than half the inter-site distance
+patched sampler calls: 3

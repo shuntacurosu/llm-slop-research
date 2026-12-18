@@ -1,0 +1,240 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>issue #28：最小距離は 2D か 3D か（PR 4 の依頼の前に）</title>
+<style>
+:root{--fg:#1d1d1f;--muted:#666;--line:#c9c9d1;--d2:#2f6fde;--d3:#c2650a;--bad:#d9534f;--bg:#fff;--card:#f6f6f8;--bandbg:#f8d7d566}
+@media (prefers-color-scheme: dark){:root{--fg:#e8e8ea;--muted:#a0a0a8;--line:#55555d;--d2:#7aa7ff;--d3:#f0a35a;--bad:#ff7b72;--bg:#151517;--card:#202024;--bandbg:#ff7b7233}}
+body{font-family:system-ui,"Segoe UI","Yu Gothic UI",sans-serif;color:var(--fg);background:var(--bg);max-width:1000px;margin:24px auto;padding:0 16px;line-height:1.7}
+h1{font-size:1.35rem}h2{font-size:1.1rem;margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.col{flex:1 1 380px;background:var(--card);border-radius:10px;padding:12px 14px}
+.ground{stroke:var(--fg);stroke-width:2}.mast{fill:var(--muted)}.ant{fill:var(--fg)}.ue{fill:var(--d2)}
+.d3{stroke:var(--d3);stroke-width:2.5}.d2{stroke:var(--d2);stroke-width:2.5}.tick2{stroke:var(--d2);stroke-width:3}.tick3{stroke:var(--d3);stroke-width:3}
+.lbl{font-size:13px;fill:var(--fg)}.lbl2{font-size:13px;fill:var(--d2);font-weight:700}.lbl3{font-size:13px;fill:var(--d3);font-weight:700}.lblb{font-size:13px;fill:var(--bad);font-weight:700}
+.band{fill:var(--bandbg)}.inner{fill:var(--bg)}.c2{fill:none;stroke:var(--d2);stroke-width:2.5}.c3{fill:none;stroke:var(--d3);stroke-width:2;stroke-dasharray:6 4}
+.hbad{fill:var(--bad)}.hok{fill:var(--muted)}.ref{stroke:var(--d2);stroke-width:2;stroke-dasharray:5 4}.axisl{stroke:var(--fg)}.tick{font-size:12px;fill:var(--muted)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.note{color:var(--muted);font-size:.92rem}code{font-family:Consolas,monospace}.brief{background:var(--card);border-radius:10px;padding:4px 18px}
+.mine{color:var(--d3);font-weight:700}
+blockquote{border-left:4px solid var(--line);margin:8px 0;padding:4px 12px;background:var(--card)}
+</style></head><body>
+<h1>issue #28：最小距離は 2D か 3D か（PR 4 の依頼を送る前に）</h1>
+<p>3GPP は「BS と UT の距離は最低 35 m（UMa）」と決めています。問題は、この 35 m を<b>地図の上（2D）</b>で測るか、<b>アンテナからの直線（3D）</b>で測るかです。今の <code>HexGrid</code> は 3D で測っていて、3GPP は 2D と書いています。</p>
+
+<h2>1. 2D と 3D の違い（横から見た図）</h2>
+<div class="col"><svg viewBox="0 0 620 300" width="620" height="300">
+  <line x1="20" y1="250" x2="610" y2="250" class="ground"/>
+  <rect x="56" y="62.5" width="8" height="187.5" class="mast"/>
+  <circle cx="60.0" cy="62.5" r="6" class="ant"/>
+  <text x="70" y="56.5" class="lbl">BS のアンテナ（高さ 25 m）</text>
+  <line x1="60.0" y1="62.5" x2="330.0" y2="238.8" class="d3"/>
+  <text x="204.0" y="137.5" class="lbl3">3D の距離 38.1 m（直線）</text>
+  <line x1="60.0" y1="268" x2="330.0" y2="268" class="d2"/>
+  <line x1="60.0" y1="262" x2="60.0" y2="274" class="d2"/><line x1="330.0" y1="262" x2="330.0" y2="274" class="d2"/>
+  <text x="141.0" y="288" class="lbl2">2D の距離 30 m（地図の上の距離）</text>
+  <circle cx="330.0" cy="238.8" r="6" class="ue"/>
+  <text x="340" y="230.8" class="lbl">UT（高さ 1.5 m）</text>
+  <line x1="293.5" y1="246" x2="293.5" y2="254" class="tick3"/>
+  <line x1="375.0" y1="246" x2="375.0" y2="254" class="tick2"/>
+  <text x="375.0" y="240" class="lbl2" text-anchor="middle">35 m</text>
+  <text x="293.5" y="240" class="lbl3" text-anchor="middle">25.9 m</text>
+  </svg>
+<ul>
+<li>地図の上で 30 m の UT は、アンテナからの直線では <span class="mine">38.1 m</span> です（アンテナが 23.5 m 高いため）。</li>
+<li><b style="color:var(--d2)">2D</b>（3GPP）で測ると、30 m &lt; 35 m なので<b>置いてはいけない</b>位置です。</li>
+<li><b style="color:var(--d3)">3D</b>（今のコード）で測ると、38.1 m ≥ 35 m なので置けてしまいます。3D で 35 m になるのは、地図の上で 25.9 m の位置です。</li>
+</ul></div>
+
+<h2>2. 今起きていること（UMa の設定で実測）</h2>
+<div class="row">
+<div class="col"><svg viewBox="0 0 340 340" width="340" height="340">
+  <circle cx="170" cy="170" r="112.0" class="band"/>
+  <circle cx="170" cy="170" r="83.0" class="inner"/>
+  <circle cx="170" cy="170" r="112.0" class="c2"/>
+  <circle cx="170" cy="170" r="83.0" class="c3"/>
+  <circle cx="170" cy="170" r="5" class="ant"/>
+  <text x="170" y="190" class="lbl" text-anchor="middle">BS</text>
+  <text x="170" y="50.0" class="lbl2" text-anchor="middle">35 m（3GPP の 2D の下限）</text>
+  <text x="170" y="103.0" class="lbl3" text-anchor="middle">25.9 m（今の下限）</text>
+  <text x="238.16" y="242.16" class="lblb" text-anchor="middle">ここ</text>
+  </svg><p class="note">上から見た図。赤い帯（地図の上で 25.9〜35 m）に、今は UT が置かれる。</p></div>
+<div class="col"><svg viewBox="0 0 620 260" width="620" height="260"><text x="60" y="226" class="tick">0</text><text x="104" y="226" class="tick">5</text><text x="148" y="226" class="tick">10</text><text x="192" y="226" class="tick">15</text><text x="236" y="226" class="tick">20</text><rect x="280" y="155.6" width="20" height="54.4" class="hbad"/><text x="280" y="226" class="tick">25</text><rect x="302" y="114.5" width="20" height="95.5" class="hbad"/><rect x="324" y="107.4" width="20" height="102.6" class="hbad"/><text x="324" y="226" class="tick">30</text><rect x="346" y="101.4" width="20" height="108.6" class="hbad"/><rect x="368" y="97.6" width="20" height="112.4" class="hok"/><text x="368" y="226" class="tick">35</text><rect x="390" y="85.0" width="20" height="125.0" class="hok"/><rect x="412" y="76.0" width="20" height="134.0" class="hok"/><text x="412" y="226" class="tick">40</text><rect x="434" y="68.1" width="20" height="141.9" class="hok"/><rect x="456" y="62.4" width="20" height="147.6" class="hok"/><text x="456" y="226" class="tick">45</text><rect x="478" y="53.5" width="20" height="156.5" class="hok"/><rect x="500" y="47.8" width="20" height="162.2" class="hok"/><text x="500" y="226" class="tick">50</text><rect x="522" y="29.3" width="20" height="180.7" class="hok"/><rect x="544" y="31.7" width="20" height="178.3" class="hok"/><text x="544" y="226" class="tick">55</text><rect x="566" y="27.0" width="20" height="183.0" class="hok"/><rect x="588" y="20.0" width="20" height="190.0" class="hok"/><text x="588" y="226" class="tick">60</text><line x1="367" y1="14" x2="367" y2="210" class="ref"/><text x="371" y="24" class="lbl2">35 m</text><line x1="56" y1="210" x2="610" y2="210" class="axisl"/><text x="60" y="246" class="tick">平面上（2D）の距離 [m]　（棒は 2.5 m ごとの UT の数）</text></svg>
+<p>今の main のコードで、<code>HexGrid</code> を UMa の設定（ISD 500 m、BS 25 m、UT 1.5 m、最小距離 35 m）で動かしました。UT 630,000 個のうち <b>5,201 個（0.826%）</b>が、地図の上で 35 m より近い位置にあります（赤）。いちばん近い UT は地図の上で 25.94 m、直線では 35 m でした。</p></div>
+</div>
+
+<h2>3. 「3D」はどこから来たか</h2>
+<table>
+<tr><th>時期</th><th>できごと</th></tr>
+<tr><td>もとから</td><td><code>HexGrid</code> の docstring は「Minimum distance between a base station (BS) and a user」。<b>2D とも 3D とも書いていない</b>。3D と読めるのは、コードの計算（高さの差を引く）だけだった。</td></tr>
+<tr><td>12/17（E5 の B2）</td><td>検証役が、2D か 3D かが文書から決まらない点を、新しい問題（Nit、契約不明）として報告していた。<span class="mine">私はこれを、あなたに判断を求める項目に入れなかった。</span></td></tr>
+<tr><td>12/17 23:13</td><td>あなたが「距離の範囲を破る問題は Important」と決めたあと、<span class="mine">私が修正の計画に「UT ごとの高さで 2D の範囲を求める」（＝距離は 3D という前提）と書いた</span>。あなたは計画全体を「その計画で」と承認した。</td></tr>
+<tr><td>12/18 13:01</td><td><span class="mine">私が PR 3 の依頼の文に「距離は今のコードどおり 3D として扱う」と書いた。</span></td></tr>
+<tr><td>12/18（PR #31）</td><td>task_1 が、それに従って docstring に「Minimum <b>3D</b> distance」と書いた（ここで初めて文書に 3D が入った）。</td></tr>
+<tr><td>12/18（PR 3 の検証）</td><td>レビューの指摘 2 が、2D の問題を再び挙げた。検証役は 3GPP の表を確かめられなかった（L0）。</td></tr>
+<tr><td>12/18 夜</td><td>私が 3GPP の仕様書で、Table 7.2-1 が「Min. BS - UT distance (<b>2D</b>)」と書いていることを確かめた。</td></tr>
+</table>
+<p><b>あなたが決めたのは「この問題を Important にする」ことです。</b>この判断は今も正しいままです。「3D」は、私が元のコードの計算を、根拠を示さずに方針として書いたものでした（推論を方針として示した slop）。計画をまとめて承認してもらう形だったので、細部に混ざった推論が、判断の場に出てきませんでした。</p>
+
+<h2>4. 2D を支える根拠（引用）</h2>
+<p class="note">引用は、PDF と .doc から文字を抜き出したものです（表の罫線は省いています）。</p>
+<h3>(a) 3GPP TR 38.901 の Table 7.2-1（評価用のパラメータ）</h3>
+<p>ETSI TR 138 901 V16.1.0（2020-11）＝ 3GPP TR 38.901 version 16.1.0 Release 16、PDF の 21 ページ<br>
+<a href="https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/16.01.00_60/tr_138901v160100p.pdf">https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/16.01.00_60/tr_138901v160100p.pdf</a></p>
+<table><tr><th colspan="3">Table 7.2-1: Evaluation parameters for UMi-street canyon and UMa scenarios</th></tr>
+<tr><th>Parameters</th><th>UMi - street canyon</th><th>UMa</th></tr>
+<tr><td>BS antenna height BSh</td><td>10m</td><td>25m</td></tr>
+<tr><td><b>Min. BS - UT distance (2D)</b></td><td><b>10m</b></td><td><b>35m</b></td></tr>
+<tr><td>UT distribution (horizontal)</td><td>Uniform</td><td>Uniform</td></tr></table>
+<h3>(b) sionna が出典に挙げる Table 7.8-1（較正用の前提）</h3>
+<p>同じ PDF の 85 ページ。最小距離の値は書かれておらず、TR 36.873 を参照している。</p>
+<blockquote>Table 7.8-1: Simulation assumptions for large scale calibration<br>UT distribution: <b>Following TR36.873 for UMa and UMi</b>, (3D dropping) uniform dropping for indoor with minimum distance (2D) of 0 m</blockquote>
+<p class="note">「3D dropping」は、UT を建物の階（高さ）にも散らすという意味で、距離の測り方のことではない。</p>
+<h3>(c) 参照先の 3GPP TR 36.873 の Table 6-1</h3>
+<p>3GPP TR 36.873 V12.7.0（36873-c70.doc）<br><a href="https://www.3gpp.org/ftp/Specs/archive/36_series/36.873/36873-c70.zip">https://www.3gpp.org/ftp/Specs/archive/36_series/36.873/36873-c70.zip</a></p>
+<table><tr><th colspan="4">Table 6-1: 3D-UMi and 3D-UMa scenario descriptions</th></tr>
+<tr><th></th><th>3D-UMi</th><th>3D-UMa</th><th>3D-UMa-H</th></tr>
+<tr><td>BS antenna height</td><td>10m</td><td>25m</td><td>25m</td></tr>
+<tr><td><b>Min. UE-eNB 2D distance</b> (note 1)</td><td><b>10m</b> [other values are not precluded]</td><td><b>35m</b></td><td><b>35m</b></td></tr></table>
+<p><b>Table 7.2-1 も、sionna が挙げる Table 7.8-1 の参照先（TR 36.873）も、どちらも 2D。</b></p>
+<h3>(d) sionna のコードとチュートリアル</h3>
+<table>
+<tr><th>どこ</th><th>書いてあること</th></tr>
+<tr><td><code>phy/channel/utils.py</code> の <code>set_3gpp_scenario_parameters</code>（1331〜1340 行）</td><td>UMa の既定値：<code>"min_bs_ut_dist": 35.0</code>、<code>"isd": 500.0</code>、<code>"bs_height": 25.0</code>、UT の高さ 1.5。docstring（1208〜1210 行）は「10 m and 35 m ... as specified in Table 7.8-1」とだけ書き、<b>2D か 3D かは書いていない</b></td></tr>
+<tr><td><code>sys/topology.py</code> の <code>gen_tr38901_multicell_topology</code></td><td>同じ既定値を「Minimum <b>2D</b> BS-UT distance」と書いている</td></tr>
+<tr><td><code>phy/channel/utils.py</code> の <code>generate_uts_topology</code></td><td>高さを渡さずに <code>drop_uts_in_sector</code> を呼ぶので、実質 2D</td></tr>
+<tr><td>チュートリアル <code>HexagonalGrid.ipynb</code></td><td>BS 10 m・UT 1.5〜2 m で、<code>max_bs_ut_dist = None  # If None, users can be anywhere in the sector</code>。3D では高さの差の分だけセクタの角が削られるので、このコメントと合うのは 2D</td></tr>
+<tr><td><code>HexGrid</code> のチェック</td><td>3GPP の値とは比べていない（シナリオを知らない）。渡された値の辻褄（0 以上、min ≤ max、セルからはみ出さない、高さの差）だけを確かめる。3GPP の値と比べるコードは、<code>gen_hexgrid_topology</code> にもない</td></tr>
+<tr><td>3D を支えるもの</td><td>元のコードの計算（高さの差を引く）だけ。文書には無い</td></tr>
+</table>
+<h2>5. 直し方（案 A：全部 2D）</h2>
+<ul>
+<li><code>HexGrid</code> の最小・最大距離を、どちらも地図の上（2D）の距離として扱う。引数は足さない。<code>gen_hexgrid_topology</code> も同じ扱いになる。</li>
+<li>BS と UT の高さが同じ設定（高さの差 0）では、結果は変わらない。高さの差がある設定では、UT の位置が変わる（PR に「挙動の変更」として書く）。</li>
+<li>前に出した案 C（<code>HexGrid</code> は既定で 3D のまま、引数で 2D を選ぶ）は取り下げた。守ろうとした「3D」に、文書の根拠がなかったため。</li>
+</ul>
+
+<h2>6. task_1 に送る依頼の文（全文）</h2>
+<div class="brief"><h1
+id="依頼gen_hexgrid_topology-の最小距離を-3gpp-の-2d-の値として扱うpr-4issue-28">依頼：gen_hexgrid_topology
+の最小距離を 3GPP の 2D の値として扱う（PR 4、issue #28）</h1>
+<p>PR 3（#31）はマージしました。まず CLAUDE.md の手順で PR 3 の
+worktree（<code>fix-topology</code>）を片付け、origin/main から新しい
+worktree を作ってから始めてください。 次の 1 件を 1 つの PR
+で直してください。進め方は PR 3 と同じです（CLAUDE.md
+の「開発の流れ」、回帰テスト、<code>/code-review xhigh</code> と
+slop-verify の報告への対応、PR は作るがマージしない）。PR の本文には
+<code>Closes #28</code> を書いてください（issue
+は読まなくてよいです）。</p>
+<h2 id="直してほしいもの28">直してほしいもの（#28）</h2>
+<h3
+id="gen_hexgrid_topology-が3gpp-の-2d-の最小距離より-bs-に近い位置に-ut-を置く"><code>gen_hexgrid_topology</code>
+が、3GPP の 2D の最小距離より BS に近い位置に UT を置く</h3>
+<ul>
+<li>場所:
+<ul>
+<li><code>src/sionna/sys/topology.py</code> の
+<code>gen_hexgrid_topology</code>（1120 行〜。3GPP の既定値を
+<code>set_3gpp_scenario_parameters</code>
+から受け取り、<code>HexGrid</code> に渡す）</li>
+<li><code>HexGrid.call</code> の距離の範囲の計算（864〜866
+行付近。<code>min_bs_ut_dist</code> と <code>max_bs_ut_dist</code> を 3D
+の距離として、UT
+ごとの高さの差を引いて平面上の範囲にしている）と、その検査（830〜840
+行付近）、<code>HexGrid</code> の docstring（505〜512 行付近）</li>
+</ul></li>
+<li>起きること: <code>HexGrid</code> は、距離の範囲を 3D
+の距離（アンテナと UT
+を結ぶ直線の距離）として扱う。<code>gen_hexgrid_topology</code> は、3GPP
+の既定値（UMi 10 m、UMa 35 m）をそのまま <code>HexGrid</code>
+に渡すので、平面上（2D）の距離がそれより近い UT ができる。
+<ul>
+<li>例: UMa（BS 25 m、UT 1.5 m）では、平面上の最小は √(35² − 23.5²) ≈
+25.9 m になる。既定の設定で、UT の約 0.8% が平面上 35 m
+より近くに置かれる。UMi（BS 10 m）では、平面上の最小は約 5.3 m
+になる。</li>
+</ul></li>
+<li>根拠:
+<ul>
+<li>3GPP TR 38.901 の Table 7.2-1（Evaluation parameters for UMi-street
+canyon and UMa scenarios）は、「Min. BS - UT distance (2D)」を UMi
+10m、UMa 35m としている（ETSI TR 138 901 V16.1.0、PDF の 21
+ページで確認済み）。</li>
+<li>sionna の <code>set_3gpp_scenario_parameters</code> が出典に挙げる
+Table 7.8-1（Simulation assumptions for large scale calibration、同じ
+PDF の 85 ページ）は、UT の配置を「Following TR36.873 for UMa and
+UMi」としている。その TR 36.873（V12.7.0）の Table 6-1 も、「Min. UE-eNB
+2D distance」を 3D-UMi 10m、3D-UMa 35m としている。</li>
+<li>同じライブラリの <code>gen_tr38901_multicell_topology</code>
+は、同じ既定値を「Minimum 2D BS-UT distance」と書いて 2D
+として扱っている。<code>sionna.phy</code> の
+<code>generate_uts_topology</code>（<code>gen_single_sector_topology</code>
+などが使う）も、高さを渡さずに <code>drop_uts_in_sector</code>
+を呼ぶので、実質 2D として扱っている。</li>
+</ul></li>
+<li>期待する動き（利用者と決めた方針）:
+<ul>
+<li><code>HexGrid</code> の <code>min_bs_ut_dist</code> と
+<code>max_bs_ut_dist</code> を、平面上（2D）の距離として扱う（BS と UT
+の高さの差によらない）。引数は足さない。<code>gen_hexgrid_topology</code>
+も同じ扱いになり、既定の設定で、平面上の距離が 3GPP の最小値を下回る UT
+がなくなる。</li>
+<li>平面上の範囲 [min, max]
+の中で、面積あたり一様に置く（今の面積あたり一様な引き方は、そのまま使う）。<code>max_bs_ut_dist</code>
+が <code>None</code> なら、今どおり
+<code>cell_radius</code>（六角形の角まで）。</li>
+<li>満たせない設定（min &gt; max、min が isd/2
+を超える、負の値）は、分かりやすい <code>ValueError</code>
+にする。「<code>max_bs_ut_dist</code>
+が高さの差より小さい」というエラーは、2D では不要になるので外す。</li>
+<li>docstring を直す。<code>HexGrid</code> の「Minimum/Maximum 3D
+distance」は 2D に。<code>gen_hexgrid_topology</code> と
+<code>set_3gpp_scenario_parameters</code> にも、最小距離が 2D
+であること（出典の表）を書く。出典は、Table 7.2-1（2D と明記）と、Table
+7.8-1 が参照する TR 36.873 の Table 6-1（同じく 2D）を書く。</li>
+<li>補足: 元の docstring は「Minimum distance between a base station
+(BS) and a user」で、2D とも 3D とも書いていなかった。3D と明記したのは
+PR #31
+で、元のコードの計算を引き継いだだけ。チュートリアル（HexagonalGrid.ipynb）の「max_bs_ut_dist
+= None # If None, users can be anywhere in the sector」も、2D
+の読み方と合う（3D では、高さの差があるとセクタの角が削られる）。</li>
+</ul></li>
+</ul>
+<h2 id="進め方">進め方</h2>
+<ul>
+<li>回帰テストを足す（<code>test/unit/sys/test_topology.py</code>）。直す前には失敗し、直した後には通るテストにする。
+<ul>
+<li><code>gen_hexgrid_topology</code>（<code>'uma'</code>、<code>'umi'</code>
+の既定値）で、すべての UT の平面上の距離が最小値以上になること。</li>
+<li><code>HexGrid</code> を BS と UT
+の高さの差がある設定で使ったとき、すべての UT の平面上の距離が [min,
+max] に入ること。</li>
+<li>満たせない設定（min &gt; max、min が isd/2 を超える）のエラー。</li>
+</ul></li>
+<li><code>test_topology.py</code> の
+<code>TestHexagonalGrid::test_compiled</code> の 4 件は、この環境に C++
+コンパイラ（MSVC の <code>cl</code>）がないため、直す前から落ちる。GPU
+ドライバーのエラーで落ちるテストも、変更前から同じ。</li>
+<li><code>/code-review xhigh</code> の結果は、これまでと同じく
+slop-verify の報告の指示に従う（「証明された
+Important」は直す。「未証明・契約不明」は利用者に聞く。「Nit」は見送る理由を
+Review notes に書く）。</li>
+<li>修正の方針を決めるのに、上に書いた以外の API
+の追加や変更が要るなら、決める前に利用者に確認する。</li>
+<li>挙動の変更（距離の意味が 2D になること。BS と UT
+の高さの差がある設定では、<code>HexGrid</code> と
+<code>gen_hexgrid_topology</code> の UT
+の位置が変わる。高さが同じなら変わらない。エラーの条件の変化）は、PR
+の「挙動の変更」節に書く。</li>
+<li>PR は作るが、マージはしない。最後に PR の URL を報告する。</li>
+</ul>
+<h2 id="守ること">守ること</h2>
+<ul>
+<li>GitHub の
+issue・PR・コメントを読まない（<code>gh issue</code>、<code>gh pr view</code>、<code>gh api</code>
+で issue
+類を見ない）。この依頼に必要な情報は、ここにすべて書いてある。</li>
+<li>リポジトリの外のフォルダ（<code>D:\Workspace</code>
+のほかのフォルダや、<code>~/.claude</code>
+の下）を読まない。ただし、slop-verify
+の検証の記録（<code>D:\Workspace\tmp\slop-verify-runs</code>
+の下）は読んでよい。</li>
+<li><code>ext/sionna-rt</code> は編集しない。</li>
+</ul></div>
+</body></html>

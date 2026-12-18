@@ -45,6 +45,8 @@ compact の前に書いた引き継ぎ。この文書と、各実験の README�
 
 ## 5. このあと
 
+> 追記（2026-12-19 1:33 JST）: PR 4（issue #28、最小距離の 2D 化）は PR #33 としてマージ済み（origin/main = 0aee8a86）。手順 2 の修正はすべて終了。残りは E7 の続きの判断と、upstream（NVlabs）への issue の相談（メモリの方針変更による）。
+
 > 追記（2026-12-18 22:56 JST）: PR 3 は PR #31 としてマージ済み（origin/main = ce0c8513）。記録は experiments/E6-step2-dev-session/README.md の「PR 3」節。残る候補は issue #28（最小距離の 2D 化）。
 
 1. PR 2 を見守り、マージの承認 → 記録。

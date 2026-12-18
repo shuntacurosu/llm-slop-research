@@ -1,0 +1,5 @@
+..................................................................................................................................
+[slop] sionna.sys.topology loaded from: D:\Workspace\tmp\slop-verify-20261218-145750-1af9\slop-exp\mutC_height_collapse\src\sionna\sys\topology.py
+
+130 passed, 4 deselected in 121.41s (0:02:01)
+exit=0

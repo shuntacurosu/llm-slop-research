@@ -1,0 +1,15 @@
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:convert_frame.py:2148 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2363 
+DEBUG    torch.__trace:utils.py:2022 
+DEBUG    torch.__trace:utils.py:2363
+=========================== short test summary info ===========================
+FAILED test/unit/sys/test_topology.py::TestHexagonalGrid::test_compiled[single-cuda:0-default]
+FAILED test/unit/sys/test_topology.py::TestHexagonalGrid::test_compiled[single-cuda:0-reduce-overhead]
+FAILED test/unit/sys/test_topology.py::TestHexagonalGrid::test_compiled[double-cuda:0-default]
+FAILED test/unit/sys/test_topology.py::TestHexagonalGrid::test_compiled[double-cuda:0-reduce-overhead]
+4 failed, 130 passed in 166.44s (0:02:46)
