@@ -1,0 +1,60 @@
+```json
+[
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 904,
+    "summary": "With `torch.set_default_dtype(torch.float64)`, a single-precision HexGrid now returns float64 `ut_loc` and `wraparound_dist`, while `mirror_cell_per_ut_loc` stays float32. `sign = torch.where(cond, -1.0, 1.0)` takes the global default dtype, and `sign * alpha_abs` and the later `torch.cat` promote the whole UT drop to float64. `gen_hexgrid_topology` therefore returns mixed dtypes (float64 ut_loc, float32 bs_loc and bs_virtual_loc). Fix: build the sign in `self.dtype`, e.g. `torch.where(cond, -torch.ones_like(alpha_abs), torch.ones_like(alpha_abs))` or `2.0 * (u < 0.5).to(self.dtype) - 1.0`.",
+    "failure_scenario": "torch.set_default_dtype(torch.float64); HexGrid(isd=200, num_rings=1, precision='single')(2, 3, 10.0) → ut_loc float64, mirror float32, wrap float64. HEAD returns float32 for all three (measured).",
+    "severity": "important"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 847,
+    "summary": "`gen_hexgrid_topology` places UMa UTs closer than the 3GPP minimum 2D distance of 35 m, down to about 26 m. HexGrid treats `min_bs_ut_dist` as a 3D distance (`r_min2 = clamp(min_bs_ut_dist**2 - dist_z2, 0)`), but `gen_hexgrid_topology` (line 1404) passes the Table 7.8-1 defaults, which are 2D distances, as `set_3gpp_scenario_parameters` says. The PR rewrites this block and now documents the 3D meaning, so the mismatch stays. Fix: give `gen_hexgrid_topology` a 2D minimum (for example a flag on `HexGrid.call`), or document clearly that its defaults become 3D minima.",
+    "failure_scenario": "gen_hexgrid_topology(batch_size=20, num_rings=1, num_ut_per_sector=50, scenario='uma') → smallest 2D UT-BS distance 25.98 m, and 0.8% of UTs are under 35 m 2D. TR 38.901 Table 7.8-1 requires at least 35 m 2D.",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/phy/channel/utils.py",
+    "line": 1073,
+    "summary": "`drop_uts_in_sector`, which `generate_uts_topology(drop_area='sector')` uses, still drops UTs non-uniformly by area. It has the same uniform-angle sampler that this PR replaces in HexGrid: alpha uniform in [-pi/6, pi/6], then r^2 uniform up to `(r / cos(alpha))**2`, so the sector corners get too few UTs. Its docstring still claims 'uniformly at random within a sector'. Fix: apply the same area-weighted alpha draw here (closed form `alpha = atan(u * tan(pi/6) ...)` when r_min = 0, or the same inversion with r_min).",
+    "failure_scenario": "drop_uts_in_sector(200, 1000, 0.0, 2.0, precision='double') → 49.97% of UTs within 15 degrees of an edge normal. Uniform by area needs tan(15°)/tan(30°) = 46.4% (measured).",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 1071,
+    "summary": "`HexGrid.show(show_mirrors=True)` draws the mirror grids in the wrong place unless the center is offset (0,0). It adds the offset mirror displacements to `_center_loc` and always passes `center_loc_type='offset'`. Offset coordinates do not add for odd columns, and axial or Euclidean centers get read as offset indices. Fix: build each mirror grid from the Euclidean center `self._grid[0].coord_euclid + self._mirror_displacements_euclid[rr+1]` with `center_loc_type='euclid'`.",
+    "failure_scenario": "HexGrid(num_rings=1, cell_radius=10, center_loc=(1,0)).show(show_mirrors=True) → 4 of the 6 mirror grids are drawn 17.3 m off their real `mirror_cell_loc`. With center_loc=(30.0,0.0) and center_loc_type='euclid', all mirrors are 420 m off.",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 785,
+    "summary": "A negative `min_bs_ut_dist` is accepted without error and acts like the same positive distance. `HexGrid.call` only checks `min_bs_ut_dist <= max_bs_ut_dist`, and both the new check at line 820 and `r_min2` at line 847 use `min_bs_ut_dist**2`. Fix: add `check_tensor(min_bs_ut_dist >= 0, ...)`, or use `clamp(min_bs_ut_dist, min=0)` before squaring.",
+    "failure_scenario": "grid(1, 10, -30.0) with cell_height=0 → no error, and every UT is at least 30 m from its BS instead of having no minimum.",
+    "severity": "pre_existing"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 881,
+    "summary": "UT drops are now several times slower at small and medium sizes. The bisection always runs 50 iterations, each with tan, compare and two `where` calls over the whole [B, cells, 3, U] tensor, which is about 400 extra kernel launches per call. Fix: use the closed form `alpha = atan(area_target / apothem2)` when `r_min2 == 0` (the common case), use a few Newton steps otherwise (f' = apothem2/cos^2(alpha) - r_min2), or cap iterations by dtype (about 25 for float32).",
+    "failure_scenario": "HexGrid(isd=200, num_rings=2), batch 64, 10 UTs per sector: CUDA goes from 3.5 ms to 23.4 ms per call, CPU from 30 ms to 139 ms (HEAD vs this change, measured).",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 1216,
+    "summary": "The public `gen_hexgrid_topology` docs still say only 'Minimum/Maximum BS-UT distance [m]'. HexGrid now documents 3D semantics and raises a new `ValueError` when `max_bs_ut_dist` is below the largest height difference. That error can also fire when the user never set `max_bs_ut_dist` (it defaults to `cell_radius`), and the message then names an argument they did not pass. Fix: update the `gen_hexgrid_topology` docstring (3D, and the ValueError when cell_radius or max_bs_ut_dist is below the BS-UT height gap), and make the message cover the default case.",
+    "failure_scenario": "gen_hexgrid_topology(scenario='uma', isd=40, ...) without max_bs_ut_dist → ValueError 'max_bs_ut_dist cannot be smaller than the largest height difference', with nothing in the public docs about it.",
+    "severity": "nit"
+  },
+  {
+    "file": "src/sionna/sys/topology.py",
+    "line": 701,
+    "summary": "Changing `cell_radius` or `isd` now replaces every `Hexagon` in `grid.grid` instead of updating its radius in place. Code that kept a reference to `grid.grid[k]` keeps the old radius and coordinates without any warning. For `center_loc_type='euclid'` the grid can also jump to a different center hexagon, and only the private `_update_grid` docstring says so. Fix: mention in the `cell_radius`/`isd` property docs that the grid is rebuilt (and re-snapped for Euclidean centers), or update existing Hexagon objects where the offset coordinates do not change.",
+    "failure_scenario": "h = grid.grid[3]; grid.cell_radius = 20 → h.radius is still 10 and h.coord_euclid still shows the old position, while grid.grid[3] is a new object.",
+    "severity": "nit"
+  }
+]
+```

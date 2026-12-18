@@ -45,6 +45,8 @@ compact の前に書いた引き継ぎ。この文書と、各実験の README�
 
 ## 5. このあと
 
+> 追記（2026-12-18 22:56 JST）: PR 3 は PR #31 としてマージ済み（origin/main = ce0c8513）。記録は experiments/E6-step2-dev-session/README.md の「PR 3」節。残る候補は issue #28（最小距離の 2D 化）。
+
 1. PR 2 を見守り、マージの承認 → 記録。
 2. PR 3（topology.py）の依頼の文を書いて task_1 へ。対象: 項目 1（wraparound を格子ベクトルに）、項目 6（euclid2offset を最も近い六角形に丸める）、UT 配置を面積あたり一様に、距離の範囲（UT ごとの高さで 2D の範囲を求め、満たせない設定はエラー。NaN の項目 7 もついでに直る）、候補 B2 #14（center_loc_type='euclid' で cell_radius・isd を変えるとグリッドが動く。直す前に再現を確かめる）。
 3. E7 の続き（未決定）: サブエージェント版の検証役を作るか。残る確認は、長い検証の完走、worktree での Python の実行、Bash から main の checkout に届く経路、片付けのフック（`vcs.status`・`vcs.release`）。

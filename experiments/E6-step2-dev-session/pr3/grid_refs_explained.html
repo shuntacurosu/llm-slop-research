@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>#8 の説明：grid.grid の「3」と、参照（名札）の問題</title>
+<style>
+:root { --fg:#1d1d1f; --muted:#666; --line:#c9c9d1; --hl:#2f6fde; --hlbg:#dfe9fb; --old:#b45309; --oldbg:#fdf0e1; --bg:#fff; --card:#f6f6f8; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e8e8ea; --muted:#a0a0a8; --line:#55555d; --hl:#7aa7ff; --hlbg:#1f3157; --old:#f0a35a; --oldbg:#3b2a17; --bg:#151517; --card:#202024; } }
+body { font-family: system-ui, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; color: var(--fg); background: var(--bg); max-width: 980px; margin: 24px auto; padding: 0 16px; line-height: 1.7; }
+h1 { font-size: 1.35rem; } h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+code, pre { font-family: Consolas, "Cascadia Mono", monospace; } pre { background: var(--card); padding: 10px 12px; border-radius: 8px; overflow-x: auto; }
+.row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.col { flex: 1 1 420px; background: var(--card); border-radius: 10px; padding: 12px 14px; }
+.axis { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.hex { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.hex.hl { fill: var(--hlbg); stroke: var(--hl); stroke-width: 2.5; }
+.num { font-size: 15px; text-anchor: middle; fill: var(--muted); } .hlnum { fill: var(--hl); font-weight: 700; }
+.ghost { fill: var(--oldbg); stroke: var(--old); stroke-width: 2.5; stroke-dasharray: 6 4; } .ghostnum { font-size: 15px; text-anchor: middle; fill: var(--old); font-weight: 700; }
+.obj { display: grid; grid-template-columns: 110px 30px 1fr; gap: 8px 6px; align-items: center; margin: 10px 0; }
+.name { font-family: Consolas, monospace; text-align: right; } .arrow { text-align: center; color: var(--muted); }
+.box { border: 2px solid var(--hl); background: var(--hlbg); border-radius: 8px; padding: 6px 10px; }
+.box.old { border-color: var(--old); background: var(--oldbg); }
+.span2 { grid-row: span 2; }
+.out { font-family: Consolas, monospace; font-size: .92rem; }
+.ok { color: var(--hl); font-weight: 700; } .bad { color: var(--old); font-weight: 700; }
+table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+.note { color: var(--muted); font-size: .92rem; }
+</style></head><body>
+<h1>#8 の説明：<code>grid.grid</code> の「3」と、参照（名札）の問題</h1>
+<p class="note">図と出力は、変更前のコード（origin/main）と PR 3 のコード（task_1 の worktree）で、同じスクリプトを実際に動かした結果です。</p>
+
+<h2>1. 「3」はセルの番号</h2>
+<div class="row">
+<div class="col"><svg viewBox="0 0 360 360" width="360" height="360" role="img"><line x1="0" y1="180" x2="360" y2="180" class="axis"/><line x1="180" y1="0" x2="180" y2="360" class="axis"/><polygon points="212.0,180.0 196.0,152.3 164.0,152.3 148.0,180.0 164.0,207.7 196.0,207.7" class="hex"/><text x="180.0" y="185.0" class="num">0</text><polygon points="164.0,152.3 148.0,124.6 116.0,124.6 100.0,152.3 116.0,180.0 148.0,180.0" class="hex"/><text x="132.0" y="157.3" class="num">1</text><polygon points="212.0,124.6 196.0,96.9 164.0,96.9 148.0,124.6 164.0,152.3 196.0,152.3" class="hex"/><text x="180.0" y="129.6" class="num">2</text><polygon points="260.0,152.3 244.0,124.6 212.0,124.6 196.0,152.3 212.0,180.0 244.0,180.0" class="hex hl"/><text x="228.0" y="157.3" class="num hlnum">3</text><polygon points="260.0,207.7 244.0,180.0 212.0,180.0 196.0,207.7 212.0,235.4 244.0,235.4" class="hex"/><text x="228.0" y="212.7" class="num">4</text><polygon points="212.0,235.4 196.0,207.7 164.0,207.7 148.0,235.4 164.0,263.1 196.0,263.1" class="hex"/><text x="180.0" y="240.4" class="num">5</text><polygon points="164.0,207.7 148.0,180.0 116.0,180.0 100.0,207.7 116.0,235.4 148.0,235.4" class="hex"/><text x="132.0" y="212.7" class="num">6</text></svg>
+<p class="note">HexGrid(num_rings=1, cell_radius=10)。真ん中がセル 0、そのまわりの 6 つがセル 1〜6。</p></div>
+<div class="col">
+<p><code>HexGrid</code> は、六角形のセルを 1 つずつ <code>Hexagon</code> という物（オブジェクト）として持っています。<br><code>grid.grid</code> は「セル番号 → その Hexagon」の辞書です。</p>
+<pre>grid.grid = {
+  0: Hexagon(半径 10, 中心 (0, 0)),
+  1: Hexagon(半径 10, 中心 (-15, 8.66)),
+  2: Hexagon(半径 10, 中心 (0, 17.32)),
+  <b>3: Hexagon(半径 10, 中心 (15, 8.66))</b>,   ← これがセル 3
+  4: …, 5: …, 6: …
+}</pre>
+<p>「3」に特別な意味はありません。<b>例として選んだ 1 つのセル</b>（図の青いセル）の番号です。</p>
+</div></div>
+
+<h2>2. 問題になるコード</h2>
+<pre>grid = HexGrid(num_rings=1, cell_radius=10)
+h = grid.grid[3]        # セル 3 の Hexagon に「h」という名札を付けておく（コピーではない）
+grid.cell_radius = 20   # セルを 2 倍の大きさにする
+h.radius, h.coord_euclid   # h はどうなっている？</pre>
+<p>Python の <code>h = grid.grid[3]</code> は、セル 3 の物を<b>コピーせず、名札を付けるだけ</b>です。h を通して見えるのは、名札が付いている物そのものです。</p>
+
+<h2>3. 変更前と変更後の違い</h2>
+<div class="row">
+<div class="col">
+<h3>変更前：同じ物を書き換える</h3>
+<svg viewBox="0 0 360 360" width="360" height="360" role="img"><line x1="0" y1="180" x2="360" y2="180" class="axis"/><line x1="180" y1="0" x2="180" y2="360" class="axis"/><polygon points="244.0,180.0 212.0,124.6 148.0,124.6 116.0,180.0 148.0,235.4 212.0,235.4" class="hex"/><text x="180.0" y="185.0" class="num">0</text><polygon points="148.0,124.6 116.0,69.2 52.0,69.2 20.0,124.6 52.0,180.0 116.0,180.0" class="hex"/><text x="84.0" y="129.6" class="num">1</text><polygon points="244.0,69.2 212.0,13.7 148.0,13.7 116.0,69.2 148.0,124.6 212.0,124.6" class="hex"/><text x="180.0" y="74.2" class="num">2</text><polygon points="340.0,124.6 308.0,69.2 244.0,69.2 212.0,124.6 244.0,180.0 308.0,180.0" class="hex hl"/><text x="276.0" y="129.6" class="num hlnum">3</text><polygon points="340.0,235.4 308.0,180.0 244.0,180.0 212.0,235.4 244.0,290.8 308.0,290.8" class="hex"/><text x="276.0" y="240.4" class="num">4</text><polygon points="244.0,290.8 212.0,235.4 148.0,235.4 116.0,290.8 148.0,346.3 212.0,346.3" class="hex"/><text x="180.0" y="295.8" class="num">5</text><polygon points="148.0,235.4 116.0,180.0 52.0,180.0 20.0,235.4 52.0,290.8 116.0,290.8" class="hex"/><text x="84.0" y="240.4" class="num">6</text></svg>
+<div class="obj">
+  <div class="name">grid.grid[3]</div><div class="arrow">→</div><div class="box span2">Hexagon（<b>同じ 1 つの物</b>）<br>半径 10 → <b>20</b> に書き換え<br>中心 (15, 8.66) → <b>(30, 17.32)</b></div>
+  <div class="name">h</div><div class="arrow">→</div>
+</div>
+<p class="out">grid.grid[3] is h → <span class="ok">True</span>（同じ物）<br>h.radius → <span class="ok">20.0</span><br>h.coord_euclid → <span class="ok">(30.0, 17.32)</span></p>
+<p>名札 h も辞書も同じ物を指しているので、h からも新しい値が見えます。</p>
+</div>
+<div class="col">
+<h3>変更後（PR 3）：新しく作って差し替える</h3>
+<svg viewBox="0 0 360 360" width="360" height="360" role="img"><line x1="0" y1="180" x2="360" y2="180" class="axis"/><line x1="180" y1="0" x2="180" y2="360" class="axis"/><polygon points="244.0,180.0 212.0,124.6 148.0,124.6 116.0,180.0 148.0,235.4 212.0,235.4" class="hex"/><text x="180.0" y="185.0" class="num">0</text><polygon points="148.0,124.6 116.0,69.2 52.0,69.2 20.0,124.6 52.0,180.0 116.0,180.0" class="hex"/><text x="84.0" y="129.6" class="num">1</text><polygon points="244.0,69.2 212.0,13.7 148.0,13.7 116.0,69.2 148.0,124.6 212.0,124.6" class="hex"/><text x="180.0" y="74.2" class="num">2</text><polygon points="340.0,124.6 308.0,69.2 244.0,69.2 212.0,124.6 244.0,180.0 308.0,180.0" class="hex hl"/><text x="276.0" y="129.6" class="num hlnum">3</text><polygon points="340.0,235.4 308.0,180.0 244.0,180.0 212.0,235.4 244.0,290.8 308.0,290.8" class="hex"/><text x="276.0" y="240.4" class="num">4</text><polygon points="244.0,290.8 212.0,235.4 148.0,235.4 116.0,290.8 148.0,346.3 212.0,346.3" class="hex"/><text x="180.0" y="295.8" class="num">5</text><polygon points="148.0,235.4 116.0,180.0 52.0,180.0 20.0,235.4 52.0,290.8 116.0,290.8" class="hex"/><text x="84.0" y="240.4" class="num">6</text><polygon points="260.0,152.3 244.0,124.6 212.0,124.6 196.0,152.3 212.0,180.0 244.0,180.0" class="ghost"/><text x="228.0" y="157.3" class="ghostnum">h</text></svg>
+<div class="obj">
+  <div class="name">grid.grid[3]</div><div class="arrow">→</div><div class="box">Hexagon（<b>新しく作った物</b>）<br>半径 20、中心 (30, 17.32)</div>
+  <div class="name">h</div><div class="arrow">→</div><div class="box old">Hexagon（<b>古い物</b>。もう辞書には入っていない）<br>半径 10、中心 (15, 8.66) のまま</div>
+</div>
+<p class="out">grid.grid[3] is h → <span class="bad">False</span>（別の物）<br>h.radius → <span class="bad">10.0</span>　／　grid.grid[3].radius → 20.0<br>h.coord_euclid → <span class="bad">(15.0, 8.66)</span>（図の橙の点線）</p>
+<p>辞書の中身は新しい物に差し替わりますが、h は古い物に付いたままです。h を見続けると、<b>古い大きさ・古い位置</b>が見えます。</p>
+</div></div>
+
+<h2>4. なぜ作り直すようにしたのか</h2>
+<p>#23（中心を euclid 座標で指定したグリッドで、半径を変えるとグリッドが動いてしまう不具合）を直すためです。euclid の中心では、半径を変えると「どの六角形が中心か」そのものが変わります。例えば中心 (30, 0) は、半径 10 では offset [2, 0] の六角形、半径 20 では [1, 0] の六角形です。既存の物を書き換えるだけでは直せないので、グリッドを作り直すようにしました。<code>center_loc</code>（中心の位置）を変えたときは、もともと作り直しています。</p>
+
+<h2>5. だれが困るのか</h2>
+<ul>
+<li>困るのは、<b>名札（h）を持ったまま半径を変え、その後も h を読むコード</b>だけです。</li>
+<li>辞書から毎回読み直す（<code>grid.grid[3]</code> と書く）コードは、変更後も正しい値を読めます。</li>
+<li>リポジトリの中で <code>grid.grid</code> を使っているのはテストの 1 か所（<code>test/unit/sys/sys_utils.py</code>）で、毎回読み直しているので影響はありません。チュートリアルにも、名札を持ち続ける使い方はありません。</li>
+<li>名札を持ち続けてよいかは、文書に書かれていません（契約不明）。実害は見つかっておらず、「変更前と動きが変わった」ことを PR に書いておくべき、という性質の指摘です。</li>
+</ul>
+
+<h2>6. 施策</h2>
+<table>
+<tr><th>案</th><th>中身</th><th>長所</th><th>短所</th></tr>
+<tr><td><b>A（推奨）</b></td><td>見送る。PR の「挙動の変更」に「<code>cell_radius</code>・<code>isd</code> を変えると、<code>grid.grid</code> の Hexagon は新しい物になる（古い参照は更新されない）」と書く</td><td>単純。<code>center_loc</code> を変えたときと同じ動きにそろう</td><td>名札を持ち続けるコードがあれば、古い値を読む（そういうコードは見つかっていない）</td></tr>
+<tr><td>B</td><td>中心が offset・axial のときだけ、今までどおり同じ物を書き換える。euclid のときは作り直す</td><td>offset・axial では、変更前と同じ動きを保つ</td><td>中心の指定のしかたで動きが変わり、分かりにくい。euclid では名札の問題が残る</td></tr>
+</table>
+</body></html>
