@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "durationMin": 1.5,
+  "costUsd": 0.3345,
+  "policy": "検証基準 v0.5\r",
+  "wrapper": "検証の外枠 v0.5（slop-verify）",
+  "sandbox": {
+    "available": true,
+    "methods": [
+      "processcontainer",
+      "isolation_session"
+    ],
+    "install": {
+      "ms": 1804,
+      "exit": 0
+    }
+  },
+  "checks": {
+    "worktree": true,
+    "head": true,
+    "changedOutsideOutdir": [],
+    "verdictProblems": [],
+    "missingIds": [],
+    "original": {
+      "unchanged": true,
+      "headMoved": false,
+      "refChanged": false,
+      "changed": []
+    }
+  },
+  "copiedIgnored": [],
+  "setup": {
+    "pythonpath": "src",
+    "submodules": false,
+    "config": null
+  }
+}

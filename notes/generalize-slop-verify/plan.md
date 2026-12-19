@@ -48,4 +48,10 @@ RepoSetup = {
 | 7 | マーケットプレイスの PR を開き、CI を見守る | CI が通る |
 | 8 | 研究リポジトリから外す PR（7 の merge のあと） | リンクの確認 |
 
-判断の記録: [decisions.tsv](decisions.tsv)
+判断の記録: [decisions.tsv](decisions.tsv)。実物のインストールの試験の記録: [live-test/](live-test/)（`sandbox.json` は、ユーザー名を含むパスがあるので除いた）。
+
+## 進み具合（2026-12-19）
+
+- 段階 0〜6 は済んだ。マーケットプレイスのブランチ `feat/slop-verify` に 6 つの commit がある。
+- 段階 7（マーケットプレイスの PR）は止まっている。git の認証のアカウント（shuntacurosu-bot）に shuntacurosu-plugins への書き込みの権限がなく、push が 403 で拒否された。
+- 段階 6 は、GitHub のブランチではなく、手元の worktree をマーケットプレイスとして足して確かめた。push のあとで、GitHub から入れ直して確かめる。
