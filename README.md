@@ -23,7 +23,7 @@ LLM の出力に含まれる **slop** を調べ、それを取り除けるか（
 | [E2](experiments/E2-review-md/) | 検証基準を REVIEW.md として入れ、`/code-review` を再実行して #1 と比べる | 完了 |
 | [E3](experiments/E3-loop-rule/) | CLAUDE.md の「重大な指摘がなくなるまで繰り返す」規則が、指摘の数に与える影響 | 完了 |
 | [E4](experiments/E4-verify-stage/) | `/code-review`（見つける係）と、実行できる検証の段階を組み合わせる | 完了 |
-| [E5](experiments/E5-verify-runner/) | 検証の本体（[plugins/slop-verify](plugins/slop-verify/)）を作り、E4 と同じ入力で試す | 進行中 |
+| [E5](experiments/E5-verify-runner/) | 検証の本体（slop-verify。今は [shuntacurosu-plugins](https://github.com/shuntacurosu/shuntacurosu-plugins/tree/main/plugins/slop-verify) にある）を作り、E4 と同じ入力で試す | 進行中 |
 | [E6](experiments/E6-step2-dev-session/) | 手順 2（sionna の修正）を、slop-verify を読み込んだ別の開発セッションで行う | 完了（PR 1〜4 マージ済み） |
 | [E7](experiments/E7-subagent-verifier-probe/) | `claude -p` の代わりに、mod のサブエージェントで検証役を動かせるか（worktree とメモリ） | 完了（2 点とも満たせた） |
 

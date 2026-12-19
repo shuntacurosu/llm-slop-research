@@ -45,7 +45,7 @@
 
 ## 方法（試験 A）
 
-- **部品**: [plugins/slop-verify/](../../plugins/slop-verify/)
+- **部品**: 当時は `plugins/slop-verify/`（cli 版のランナー）。今は [shuntacurosu-plugins の slop-verify](https://github.com/shuntacurosu/shuntacurosu-plugins/tree/main/plugins/slop-verify) に移り、サブエージェント版になった。当時のコードは、この研究リポジトリの git の履歴にある。
   - `bin/verify-findings.mjs`: ランナー
   - `templates/wrapper.md`: 外枠 v0.3
   - `policy/REVIEW.md`: 検証基準 v0.3
