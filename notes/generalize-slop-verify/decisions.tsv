@@ -10,3 +10,5 @@ ts	phase	decision	why	evidence	result
 2026-12-19T16:29:40Z	sdk	MXC の SDK を、初回にデータのフォルダへ npm install するようにした	node_modules は 93 MB で、プラグインに入れられない	shuntacurosu-plugins@3968d7e	初回 2.3 秒で入り MXC が使える。2 回目は入れ直さない。元の checkout への書き込みは拒否
 2026-12-19T16:34:50Z	live	まっさらな設定フォルダの Claude Code に手元のマーケットプレイスから入れ、仕込んだバグ 1 件と誤った指摘 1 件を検証した	完了の判定 2。push が拒否されたので、GitHub のブランチの代わりに worktree を使った	cc-fresh/plugins/data/slop-verify-shuntacurosu-plugins/runs/20261219-163249-13a5	ok、MXC（SDK は自動で 1.8 秒）、仕込んだバグは証明された Important、誤った指摘は Nit、1.5 分・0.33 USD
 2026-12-19T16:35:30Z	live	届く文の検証基準の版名に \\r が入る不具合を直した	CRLF の checkout で、先頭の行を \\n だけで分けていた	shuntacurosu-plugins@2a4e0f7	見出しに \\r が出ないことを prepare・finish で確かめた
+2026-12-19T16:40:10Z	review	コメントの点検（Comment Sicko）で 33 件を消し、エンジンの振る舞いの 2 件を証拠つきで戻した。指摘のうち小さい 3 件を直した	no-comments の手順。戻した 2 件は E8 で確かめた、変えられないエンジンの振る舞い	shuntacurosu-plugins@2ec0893, @517a954	試験 5 件・tsc・validate --strict が通る。3 件の直しを実際に動かして確かめた
+2026-12-19T16:48:40Z	ship	bot の招待を受け入れ、push して PR を開いた。GitHub のブランチから入れ直して試験した	完了の判定 1・2。手元の worktree ではなく、公開されたブランチで確かめるため	shuntacurosu/shuntacurosu-plugins#2, live-test-github/	CI validate pass（13 秒）。ok、MXC、仕込んだバグは Important、2.3 分・0.45 USD
