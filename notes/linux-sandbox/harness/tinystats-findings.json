@@ -1,0 +1,14 @@
+[
+  {
+    "file": "src/tinystats/__init__.py",
+    "line": 21,
+    "severity": "important",
+    "summary": "偶数の長さのとき、median は中央の 2 つの平均ではなく、上側の値を返す。median([1, 2, 3, 4]) が 2.5 ではなく 3 になる。"
+  },
+  {
+    "file": "src/tinystats/__init__.py",
+    "line": 6,
+    "severity": "nit",
+    "summary": "mean([]) は ValueError を出さずに 0 を返す。"
+  }
+]
