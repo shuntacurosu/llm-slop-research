@@ -1,0 +1,5 @@
+{
+  "name": "e8-probe",
+  "version": "0.1.0",
+  "description": "E8 probes: slop-verify verifier as a mod-registered subagent (worktree, Python, escape, cleanup, report, robustness)"
+}

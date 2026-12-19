@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-19T16:25:00Z	frame	v0.5 を採る	利用者の指示。あとで直された 6 件がすべて Important で、Important のうち直された割合は v0.4 と同じ	experiments/E8-subagent-engine/README.md	adopted
+2026-12-19T16:25:00Z	frame	playbook は figure-it-out	2 つのリポジトリにまたがる多段の仕事で、当てはまる playbook がない	notes/generalize-slop-verify/plan.md	open
+2026-12-19T16:25:00Z	frame	profile をやめ、リポジトリごとに自動で決め、任意の .claude/slop-verify.json で上書きする	profile の既定 sionna と決め打ちのパスが、ほかのリポジトリで動かない原因	plugins/slop-verify/hooks/register.ts:283	open
+2026-12-19T16:25:00Z	frame	MXC の SDK はリポジトリに入れず、実行時にデータのフォルダへ npm install する	node_modules は 93 MB（node-pty と x64・arm64 のバイナリ）	du -sh node_modules	open
+2026-12-19T16:25:00Z	frame	Linux・macOS のサンドボックスと英訳は範囲の外	最小の変更で載せる。Linux は verify_linux の試作を次の段階で入れる	D:/Workspace/tmp/e8/linux/README.md	open
