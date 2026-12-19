@@ -12,3 +12,5 @@ ts	phase	decision	why	evidence	result
 2026-12-19T16:35:30Z	live	届く文の検証基準の版名に \\r が入る不具合を直した	CRLF の checkout で、先頭の行を \\n だけで分けていた	shuntacurosu-plugins@2a4e0f7	見出しに \\r が出ないことを prepare・finish で確かめた
 2026-12-19T16:40:10Z	review	コメントの点検（Comment Sicko）で 33 件を消し、エンジンの振る舞いの 2 件を証拠つきで戻した。指摘のうち小さい 3 件を直した	no-comments の手順。戻した 2 件は E8 で確かめた、変えられないエンジンの振る舞い	shuntacurosu-plugins@2ec0893, @517a954	試験 5 件・tsc・validate --strict が通る。3 件の直しを実際に動かして確かめた
 2026-12-19T16:48:40Z	ship	bot の招待を受け入れ、push して PR を開いた。GitHub のブランチから入れ直して試験した	完了の判定 1・2。手元の worktree ではなく、公開されたブランチで確かめるため	shuntacurosu/shuntacurosu-plugins#2, live-test-github/	CI validate pass（13 秒）。ok、MXC、仕込んだバグは Important、2.3 分・0.45 USD
+2026-12-19T16:50:00Z	cleanup	研究リポジトリから plugins/slop-verify を外す PR を、PR #1 の上に重ねて開いた	古い写しが 2 か所で別々に変わらないように。今の案内のリンク 2 か所だけを直し、過去の記録は残した	shuntacurosu/llm-slop-research#2	opened
+2026-12-19T16:50:10Z	handback	手元の研究リポジトリの checkout を PR #1 のブランチに戻した	merge の前に、--plugin-dir で読み込むセッションが壊れないように	e8/subagent-engine-v05	done
