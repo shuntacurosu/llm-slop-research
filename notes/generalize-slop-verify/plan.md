@@ -53,5 +53,5 @@ RepoSetup = {
 ## 進み具合（2026-12-19）
 
 - 段階 0〜6 は済んだ。マーケットプレイスのブランチ `feat/slop-verify` に 6 つの commit がある。
-- 段階 7（マーケットプレイスの PR）は止まっている。git の認証のアカウント（shuntacurosu-bot）に shuntacurosu-plugins への書き込みの権限がなく、push が 403 で拒否された。
-- 段階 6 は、GitHub のブランチではなく、手元の worktree をマーケットプレイスとして足して確かめた。push のあとで、GitHub から入れ直して確かめる。
+- 段階 7: 利用者が shuntacurosu-bot を招待し、PR shuntacurosu/shuntacurosu-plugins#2 を開いた。CI は通った。GitHub のブランチから入れ直した試験も通った（live-test-github/）。
+- 段階 8: この研究リポジトリから `plugins/slop-verify` を外す PR を、PR #1 の上に重ねて開いた。
