@@ -1,0 +1,45 @@
+{
+  "platform": "win32",
+  "rows": [
+    {
+      "check": "inside: writes in the worktree reach the host",
+      "verdict": "VERIFIED",
+      "detail": "code 0"
+    },
+    {
+      "check": "outside: writes outside the worktree do not reach the host",
+      "verdict": "VERIFIED",
+      "detail": "code 1 Set-Content: <scratch>\\sv-work\\worktrees\\base-win\\slop-exp\\_cmd\\mxuojyiv-b958.ps1:6 Line | 6 | Se"
+    },
+    {
+      "check": "network: blocked inside (control: reachable outside)",
+      "verdict": "VERIFIED",
+      "detail": "control slop-net-open / inside code 1"
+    },
+    {
+      "check": "exit: the code comes back",
+      "verdict": "VERIFIED",
+      "detail": "code 7"
+    },
+    {
+      "check": "timeout control: the child writes late.txt when not stopped",
+      "verdict": "VERIFIED",
+      "detail": "code 0"
+    },
+    {
+      "check": "timeout: stops the command and its children",
+      "verdict": "VERIFIED",
+      "detail": "timedOut true, 3469 ms, late.txt false, leftovers 0, code 4294967295"
+    },
+    {
+      "check": "env: a secret in the parent env does not get in",
+      "verdict": "VERIFIED",
+      "detail": "code 0, 3920 chars"
+    },
+    {
+      "check": "python: imports the package from the worktree",
+      "verdict": "VERIFIED",
+      "detail": "<scratch>/sv-work/worktrees/base-win/src/tinystats/__init__.py"
+    }
+  ]
+}

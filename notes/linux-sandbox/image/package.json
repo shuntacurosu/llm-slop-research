@@ -1,0 +1,8 @@
+{
+  "name": "mxc-linux-probe",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@microsoft/mxc-sdk": "0.8.0"
+  }
+}
