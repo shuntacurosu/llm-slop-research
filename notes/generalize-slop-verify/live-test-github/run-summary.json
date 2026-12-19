@@ -1,0 +1,27 @@
+{
+  "source": "shuntacurosu/shuntacurosu-plugins#feat/slop-verify @ 517a954",
+  "status": "ok",
+  "durationMin": 2.3,
+  "costUsd": 0.4475,
+  "policy": "検証基準 v0.5",
+  "sandbox": {
+    "available": true,
+    "install": {
+      "ms": 2333,
+      "exit": 0
+    }
+  },
+  "checks": {
+    "worktree": true,
+    "head": true,
+    "changedOutsideOutdir": [],
+    "verdictProblems": [],
+    "missingIds": [],
+    "original": {
+      "unchanged": true,
+      "headMoved": false,
+      "refChanged": false,
+      "changed": []
+    }
+  }
+}

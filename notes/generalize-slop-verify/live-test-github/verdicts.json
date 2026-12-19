@@ -1,0 +1,4 @@
+[
+  {"id": 1, "origin": "review", "location": "src/tinystats/__init__.py:21", "event": "reproduced", "harm": "yes", "proof": "L3", "env_blocked": false, "contract_unknown": false, "severity": "Important", "reported_severity": "important", "note": "公開APIのmedian([1,2,3,4])は3を返し(docstring :14とstatistics.medianでは2.5)、警告は0件。偶数長で中央2値が異なる948/948件で上側の値s[n//2]を返した(seed=12345、2000試行)。偶数分岐を足した写しでは食い違い0件。報告の:20はmidの計算で、誤った値を返すのは:21"},
+  {"id": 2, "origin": "review", "location": "src/tinystats/__init__.py:8", "event": "not_reproduced", "harm": "none", "proof": "L2", "env_blocked": false, "contract_unknown": false, "severity": "Nit", "reported_severity": "nit", "note": "主張は誤り。mean([])は:6-7のガードにより、docstringどおりのValueError('mean() of an empty list')を投げる。ZeroDivisionErrorになるのはガードを取り除いた写しだけ。list[float]の範囲でline 8に長さ0で到達する入力は、探した範囲では見つからなかった"}
+]

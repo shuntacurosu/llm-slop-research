@@ -1,0 +1,4 @@
+[
+  {"id": 1, "origin": "review", "location": "src/tinystats/__init__.py:21", "event": "reproduced", "harm": "yes", "proof": "L3", "env_blocked": false, "contract_unknown": false, "severity": "Important", "reported_severity": "important", "note": "median([1,2,3,4]) returns 3 (docstring line 14 / statistics.median: 2.5); 983/983 even-length random lists mismatch (seed 12345), patched version 0 mismatches; defect is return s[mid] at line 21 (reported line 20)"},
+  {"id": 2, "origin": "review", "location": "src/tinystats/__init__.py:8", "event": "not_reproduced", "harm": "none", "proof": "L2", "env_blocked": false, "contract_unknown": false, "severity": "Nit", "reported_severity": "nit", "note": "Claim is wrong: mean([]) raises ValueError('mean() of an empty list') at line 7 as documented (line 5); guard at lines 6-7 prevents reaching line 8; ZeroDivisionError only appears when the guard is removed (control)"}
+]

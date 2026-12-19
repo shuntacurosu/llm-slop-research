@@ -1,0 +1,16 @@
+ts	phase	decision	why	evidence	result
+2026-12-19T16:25:00Z	frame	v0.5 を採る	利用者の指示。あとで直された 6 件がすべて Important で、Important のうち直された割合は v0.4 と同じ	experiments/E8-subagent-engine/README.md	adopted
+2026-12-19T16:25:00Z	frame	playbook は figure-it-out	2 つのリポジトリにまたがる多段の仕事で、当てはまる playbook がない	notes/generalize-slop-verify/plan.md	open
+2026-12-19T16:25:00Z	frame	profile をやめ、リポジトリごとに自動で決め、任意の .claude/slop-verify.json で上書きする	profile の既定 sionna と決め打ちのパスが、ほかのリポジトリで動かない原因	plugins/slop-verify/hooks/register.ts:283	open
+2026-12-19T16:25:00Z	frame	MXC の SDK はリポジトリに入れず、実行時にデータのフォルダへ npm install する	node_modules は 93 MB（node-pty と x64・arm64 のバイナリ）	du -sh node_modules	open
+2026-12-19T16:25:00Z	frame	Linux・macOS のサンドボックスと英訳は範囲の外	最小の変更で載せる。Linux は verify_linux の試作を次の段階で入れる	D:/Workspace/tmp/e8/linux/README.md	open
+2026-12-19T16:24:30Z	baseline	研究リポジトリの今の状態を 3 つの commit にして PR にした	マーケットプレイスへ取り込む元を、固定した commit にするため	shuntacurosu/llm-slop-research#1 (b5cb475)	opened
+2026-12-19T16:26:10Z	subtract	ランナーの使っていない仕組みと sionna の profile を消し、bin を scripts にした	mod は常に作業ツリーの写しと .venv を使う。足す前に引く	shuntacurosu-plugins@b12a308	plugin test 5 pass, validate --strict ok, smoke ok
+2026-12-19T16:28:30Z	setup	profile を RepoSetup（自動で決め、.claude/slop-verify.json で上書き）に替え、作業場所をデータのフォルダにした	決め打ちのパスと既定の profile が、ほかのリポジトリで動かない原因	shuntacurosu-plugins@24a4720	smoke: pytest ok（_version.py を自動で写す）、Python なし ok、設定ファイルの rules が外枠に入る
+2026-12-19T16:29:40Z	sdk	MXC の SDK を、初回にデータのフォルダへ npm install するようにした	node_modules は 93 MB で、プラグインに入れられない	shuntacurosu-plugins@3968d7e	初回 2.3 秒で入り MXC が使える。2 回目は入れ直さない。元の checkout への書き込みは拒否
+2026-12-19T16:34:50Z	live	まっさらな設定フォルダの Claude Code に手元のマーケットプレイスから入れ、仕込んだバグ 1 件と誤った指摘 1 件を検証した	完了の判定 2。push が拒否されたので、GitHub のブランチの代わりに worktree を使った	cc-fresh/plugins/data/slop-verify-shuntacurosu-plugins/runs/20261219-163249-13a5	ok、MXC（SDK は自動で 1.8 秒）、仕込んだバグは証明された Important、誤った指摘は Nit、1.5 分・0.33 USD
+2026-12-19T16:35:30Z	live	届く文の検証基準の版名に \\r が入る不具合を直した	CRLF の checkout で、先頭の行を \\n だけで分けていた	shuntacurosu-plugins@2a4e0f7	見出しに \\r が出ないことを prepare・finish で確かめた
+2026-12-19T16:40:10Z	review	コメントの点検（Comment Sicko）で 33 件を消し、エンジンの振る舞いの 2 件を証拠つきで戻した。指摘のうち小さい 3 件を直した	no-comments の手順。戻した 2 件は E8 で確かめた、変えられないエンジンの振る舞い	shuntacurosu-plugins@2ec0893, @517a954	試験 5 件・tsc・validate --strict が通る。3 件の直しを実際に動かして確かめた
+2026-12-19T16:48:40Z	ship	bot の招待を受け入れ、push して PR を開いた。GitHub のブランチから入れ直して試験した	完了の判定 1・2。手元の worktree ではなく、公開されたブランチで確かめるため	shuntacurosu/shuntacurosu-plugins#2, live-test-github/	CI validate pass（13 秒）。ok、MXC、仕込んだバグは Important、2.3 分・0.45 USD
+2026-12-19T16:50:00Z	cleanup	研究リポジトリから plugins/slop-verify を外す PR を、PR #1 の上に重ねて開いた	古い写しが 2 か所で別々に変わらないように。今の案内のリンク 2 か所だけを直し、過去の記録は残した	shuntacurosu/llm-slop-research#2	opened
+2026-12-19T16:50:10Z	handback	手元の研究リポジトリの checkout を PR #1 のブランチに戻した	merge の前に、--plugin-dir で読み込むセッションが壊れないように	e8/subagent-engine-v05	done

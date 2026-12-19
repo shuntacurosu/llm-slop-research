@@ -1,22 +1,22 @@
 #!/usr/bin/env node
-// slop-verify: hand code-review findings to an execution-capable verifier
-// (claude -p in a throwaway git worktree) and collect report.md + verdicts.json.
+// slop-verify runner: the steps around the verifier subagent that the mod
+// (hooks/register.ts) runs for each /code-review.
 //
-// Usage:
-//   node verify-findings.mjs --repo <path> --findings <file|-> --scope <text>
+//   node verify-findings.mjs prepare --repo <path> --findings <file|-> --scope <text>
 //        [--rev <commit>] [--snapshot] [--profile <name|path>] [--out <dir>]
-//        [--venv auto|reuse|sync] [--policy <path>] [--budget <usd>] [--model opus] [--effort xhigh]
-//        [--keep] [--dry-run] [--run-id <id>] [--idle-min <min>] [--max-min <min>]
+//        [--venv auto|reuse|sync] [--policy <path>] [--run-id <id>]
+//     -> <out>/run.json status "prepared": a throwaway worktree, prompt.md,
+//        sandbox.json (MXC policy for sandbox-exec.mjs) and the original
+//        checkout's state before the run
 //
-// Watchdog: the verifier is stopped when verdicts.json and report.md have sat
-// unchanged for --idle-min minutes (it has finished but its process has not
-// exited), or when the run passes --max-min minutes.
+//   node verify-findings.mjs finish --out <dir> [--agent-status completed|failed|stopped]
+//        [--cost-usd <usd>] [--reason <text>] [--keep]
+//     -> checks, collection of report.md / verdicts.json, <out>/delivery.md (the
+//        text handed back to the session), removal of the worktree
 //
-// --findings -: read the findings from standard input. The run writes
-// <out>/run.json as it goes and, at the end, <out>/delivery.md (the text to hand
-// back to the session).
+// --findings -: read the findings from standard input.
 
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,8 +26,8 @@ const ROOT = path.resolve(path.dirname(SELF), '..');
 const slash = p => p.replace(/\\/g, '/');
 
 function parseArgs(argv) {
-  const a = { rev: 'HEAD', profile: 'sionna', budget: '40', model: 'opus', effort: 'xhigh', venv: 'auto', 'idle-min': '10', 'max-min': '120' };
-  const flags = new Set(['snapshot', 'keep', 'dry-run']);
+  const a = { rev: 'HEAD', profile: 'sionna', venv: 'auto' };
+  const flags = new Set(['snapshot']);
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (!k.startsWith('--')) throw new Error('unexpected argument: ' + k);
@@ -66,22 +66,86 @@ function parseFindings(text) {
   return v.map((f, i) => haveIds ? f : { id: i + 1, ...f });
 }
 
-// Commit the working tree (tracked changes + untracked, not ignored files) without
-// touching the user's index or files: a throwaway index file builds the tree.
-function snapshotCommit(repo) {
+// The tree of the working tree (tracked changes + untracked, not ignored files), built
+// without touching the user's index or files: a throwaway index file builds it.
+function snapshotTree(repo) {
   const gitDir = git(repo, ['rev-parse', '--absolute-git-dir']);
-  const idx = path.join(gitDir, 'slop-verify-index-' + process.pid);
+  const idx = path.join(gitDir, 'slop-verify-index-' + process.pid + '-' + Math.random().toString(16).slice(2, 6));
   const env = { GIT_INDEX_FILE: idx };
   try {
     git(repo, ['read-tree', 'HEAD'], { env });
     git(repo, ['add', '-A'], { env });
-    const tree = git(repo, ['write-tree'], { env });
-    const who = { GIT_AUTHOR_NAME: 'slop-verify', GIT_AUTHOR_EMAIL: 'slop-verify@localhost',
-      GIT_COMMITTER_NAME: 'slop-verify', GIT_COMMITTER_EMAIL: 'slop-verify@localhost' };
-    return git(repo, ['commit-tree', tree, '-p', 'HEAD', '-m', 'slop-verify snapshot'], { env: who });
+    return git(repo, ['write-tree'], { env });
   } finally {
     fs.rmSync(idx, { force: true });
   }
+}
+
+// Commit the working tree on top of HEAD.
+function snapshotCommit(repo) {
+  const tree = snapshotTree(repo);
+  const who = { GIT_AUTHOR_NAME: 'slop-verify', GIT_AUTHOR_EMAIL: 'slop-verify@localhost',
+    GIT_COMMITTER_NAME: 'slop-verify', GIT_COMMITTER_EMAIL: 'slop-verify@localhost' };
+  return git(repo, ['commit-tree', tree, '-p', 'HEAD', '-m', 'slop-verify snapshot'], { env: who });
+}
+
+// The original checkout's state, to tell after the run whether anything wrote to it.
+// Ignored files (.venv, caches) are not covered.
+function originalState(repo) {
+  const ref = git(repo, ['symbolic-ref', '-q', 'HEAD'], { allowFail: true });
+  return { head: git(repo, ['rev-parse', 'HEAD']), ref: ref.status === 0 ? ref.stdout.trim() : null, tree: snapshotTree(repo) };
+}
+
+function compareOriginal(repo, before) {
+  const after = originalState(repo);
+  const changed = before.tree === after.tree ? []
+    : git(repo, ['diff-tree', '-r', '--name-only', before.tree, after.tree]).split('\n').filter(Boolean);
+  const headMoved = before.head !== after.head;
+  const refChanged = before.ref !== after.ref;
+  return { unchanged: !headMoved && !refChanged && changed.length === 0, headMoved, refChanged, changed: changed.slice(0, 50), after };
+}
+
+// Files git ignores but the code needs (a version file generated at install time):
+// copied from the repo into the worktree, as the profile's copyIgnored lists them.
+function copyIgnored(profile, repo, wt) {
+  const copied = [];
+  for (const rel of profile.copyIgnored || []) {
+    const src = path.join(repo, rel);
+    const dst = path.join(wt, rel);
+    if (!fs.existsSync(src) || fs.existsSync(dst)) continue;
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.cpSync(src, dst, { recursive: true });
+    copied.push(rel);
+  }
+  return copied;
+}
+
+// Python environment for the worktree: reuse the repo's .venv or uv sync in the worktree.
+function setupPython(a, profile, repo, wt, commit, out) {
+  const lock = profile.python.lockFiles || [];
+  const lockDiff = lock.length ? git(repo, ['diff', '--stat', commit, '--', ...lock]) : '';
+  let venv = a.venv;
+  if (venv === 'auto') {
+    if (lockDiff) throw new Error('the lock files differ between the code under test and ' + repo
+      + ' (whose .venv would be reused):\n' + lockDiff + '\nrerun with --venv reuse or --venv sync');
+    venv = 'reuse';
+  }
+  if (venv === 'sync') {
+    const r = spawnSync('uv', ['sync'], { cwd: wt, windowsHide: true, encoding: 'utf8', maxBuffer: 1 << 28 });
+    fs.writeFileSync(path.join(out, 'raw', 'uv-sync.txt'), (r.stdout || '') + (r.stderr || ''));
+    if (r.status !== 0) throw new Error('uv sync failed; see raw/uv-sync.txt');
+  }
+  const vars = { repo, worktree: wt };
+  let python = slash(fill(profile.python[venv], vars));
+  const pythonpath = slash(fill(profile.python.pythonpath, vars));
+  const py = { venv, python, pythonpath, lockDiff };
+  if (!fs.existsSync(python) && venv === 'reuse' && profile.python.fallback) {
+    python = slash(profile.python.fallback);
+    Object.assign(py, { python, fallback: true,
+      warning: 'no .venv in ' + repo + '; used the fallback interpreter, whose packages were not checked against this lock file' });
+  }
+  if (!fs.existsSync(python)) throw new Error('python not found: ' + python);
+  return py;
 }
 
 function loadProfile(nameOrPath) {
@@ -127,13 +191,14 @@ const firstSentence = s => String(s || '').split(/(?<=[.。])\s/)[0].slice(0, 30
 function composeDelivery(run, findings, verdicts) {
   const L = [];
   const meta = '検証基準: ' + (run.policy || '?') + '、' + (run.durationMin ?? '?') + ' 分、'
-    + (typeof run.costUsd === 'number' ? run.costUsd.toFixed(2) + ' USD' : '費用不明');
+    + (typeof run.costUsd === 'number' ? run.costUsd.toFixed(2) + ' USD（セッション全体の増分）' : '費用不明')
+    + '、サンドボックス: ' + (run.sandbox && run.sandbox.available ? 'MXC' : 'なし');
   if (Array.isArray(verdicts)) {
     L.push('[slop-verify] 直前の /code-review の指摘 ' + findings.length + ' 件を、実行できる検証役が検証しました（' + meta + '）。');
     if (run.status !== 'ok') {
       L.push('注意: 検証の点検を通っていません（状態: ' + run.status + '）。' + JSON.stringify(run.checks || {}));
     }
-    if (run.watchdog) L.push('注意: ' + run.watchdog.reason);
+    for (const n of run.notes || []) L.push('注意: ' + n);
     L.push('「証明された Important」と「Important（実害未証明・実行環境）」は直す対象です。',
       '「未証明・契約不明」は、自分で直すか見送るかを決めず、利用者に判断を求めてください（未証明は、誤りの証拠ではありません）。',
       '「Nit」は見送ってよく、根拠を見送る理由（Review notes）に使えます。', '');
@@ -161,30 +226,85 @@ function composeDelivery(run, findings, verdicts) {
   } else {
     L.push('[slop-verify] 直前の /code-review の指摘 ' + findings.length + ' 件の検証は、完了しませんでした（状態: ' + run.status
       + (run.error ? '、' + String(run.error).split('\n')[0] : '') + '）。');
+    for (const n of run.notes || []) L.push('注意: ' + n);
     L.push('以下はレビューの指摘そのもので、未検証です。', '', '```json', JSON.stringify(findings, null, 2), '```', '');
   }
   L.push('検証の記録: ' + run.out + '/report.md');
   return L.join('\n') + '\n';
 }
 
-async function main() {
-  const a = parseArgs(process.argv.slice(2));
+function sandboxProbe() {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'bin', 'sandbox-exec.mjs'), '--probe'],
+    { windowsHide: true, encoding: 'utf8' });
+  const line = (r.stdout || '').trim().split('\n').filter(l => l.startsWith('{')).pop();
+  try { return JSON.parse(line); } catch { return { available: false, reason: 'probe failed: ' + (r.stderr || r.stdout || r.status) }; }
+}
+
+function findShell() {
+  for (const name of ['pwsh', 'powershell']) {
+    const r = spawnSync('where', [name], { windowsHide: true, encoding: 'utf8' });
+    const hit = r.status === 0 && r.stdout.split(/\r?\n/).find(Boolean);
+    if (hit) return slash(hit.trim());
+  }
+  throw new Error('neither pwsh nor powershell was found on PATH');
+}
+
+// MXC policy for sandbox-exec.mjs: write only to the worktree; read the tools the
+// verifier needs (Python, Git, the shell, the repository's .git for git log/diff).
+function sandboxSpec(profile, repo, wt, py) {
+  const ro = new Set();
+  const add = p => { if (p) ro.add(slash(path.resolve(p)).replace(/\/$/, '')); };
+  const venvCfg = path.join(path.dirname(py.python), '..', 'pyvenv.cfg');
+  if (fs.existsSync(venvCfg)) {
+    add(path.dirname(venvCfg));
+    const home = (fs.readFileSync(venvCfg, 'utf8').match(/^home\s*=\s*(.+)$/m) || [])[1];
+    add(home && home.trim());
+  } else add(path.dirname(py.python));
+  add(path.resolve(git(repo, ['--exec-path']), '..', '..', '..'));
+  add(git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']));
+  const shell = findShell();
+  add(path.dirname(shell));
+  for (const p of (profile.sandbox && profile.sandbox.readonly) || []) add(fill(p, { repo, worktree: wt }));
+  return {
+    cwd: wt, shell, rw: [wt], ro: [...ro], deny: [],
+    env: { PYTHONPATH: py.pythonpath, PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1', SLOP_VERIFY_CHILD: '1' },
+    cmdDir: wt + '/slop-exp/_cmd',
+  };
+}
+
+function sandboxText(sandbox, wt) {
+  if (sandbox.available) {
+    return [
+      '- コマンドは PowerShell ツールで実行する（Bash ツールは使えない）。コマンドは Microsoft MXC のサンドボックスの中で実行される。',
+      '  - 毎回 ' + wt + ' を作業フォルダとして始まる。Set-Location（cd）は次の呼び出しに残らない。',
+      '  - 書けるのは ' + wt + ' の中だけ。ネットワークは使えない。作業場所の外は、許された道具（Python 環境・Git・PowerShell）を除いて読めない。',
+      '  - Git Bash（bash.exe・sh.exe）は起動できない。git は読み取り（log・show・diff・status・grep）だけ使える。',
+      '  - PYTHONPATH などの環境変数は、あらかじめ設定してある。',
+    ].join('\n');
+  }
+  return [
+    '- コマンドは PowerShell ツールで実行する（Bash ツールは使えない）。この機械ではサンドボックスが使えない（' + (sandbox.reason || '理由不明') + '）。',
+    '  - 作業場所の外に書き込まない。書き込むと、検証の点検を通らない。',
+  ].join('\n');
+}
+
+function printRun(run) {
+  console.log(JSON.stringify({ status: run.status, out: run.out, worktree: run.worktree, commit: run.commit,
+    sandbox: run.sandbox, summary: run.summary, checks: run.checks, error: run.error, keptWorktree: run.keptWorktree }, null, 2));
+}
+
+async function prepare(argv) {
+  const a = parseArgs(argv);
   const repo = slash(git(path.resolve(a.repo), ['rev-parse', '--show-toplevel']));
   const profile = loadProfile(a.profile);
   const id = a['run-id'] || newRunId();
   const out = slash(path.resolve(a.out || path.join(profile.tmpRoot, 'slop-verify-runs', id)));
   const wt = slash(path.join(profile.tmpRoot, 'slop-verify-' + id));
-  const outRel = 'slop-exp';
-  const run = { runId: id, startedAt: new Date().toISOString(), repo, worktree: wt, out, args: a, status: 'started', checks: {} };
+  const run = { runId: id, startedAt: new Date().toISOString(), repo, worktree: wt, out, args: a, status: 'preparing', checks: {} };
   const saveRun = () => fs.writeFileSync(path.join(out, 'run.json'), JSON.stringify(run, null, 2) + '\n');
   fs.mkdirSync(path.join(out, 'raw'), { recursive: true });
   let findings = [];
-  let verdicts = null;
-  let keep = !!a.keep;
-  let wtMade = false;
-  const t0 = Date.now();
   try {
-    // 1. Findings.
     let input;
     if (a.findings === '-') {
       input = fs.readFileSync(0, 'utf8');
@@ -194,150 +314,166 @@ async function main() {
     const reviewIds = findings.map(f => f.id);
     fs.writeFileSync(path.join(out, 'findings.json'), JSON.stringify(findings, null, 2) + '\n');
 
-    // 2. Code state.
     run.baseCommit = git(repo, ['rev-parse', a.rev + '^{commit}']);
     run.commit = a.snapshot ? snapshotCommit(repo) : run.baseCommit;
     run.snapshot = !!a.snapshot;
+    run.original = { before: originalState(repo) };
     saveRun();
 
-    // 3. Throwaway worktree (detached, outside the repo).
     git(repo, ['worktree', 'add', '--detach', wt, run.commit]);
-    wtMade = true;
     if (profile.submodules) git(wt, ['submodule', 'update', '--init']);
+    run.copiedIgnored = copyIgnored(profile, repo, wt);
+    run.python = setupPython(a, profile, repo, wt, run.commit, out);
 
-    // 4. Python environment.
-    const lock = profile.python.lockFiles || [];
-    const lockDiff = lock.length ? git(repo, ['diff', '--stat', run.commit, '--', ...lock]) : '';
-    let venv = a.venv;
-    if (venv === 'auto') {
-      if (lockDiff) throw new Error('the lock files differ between the code under test and ' + repo
-        + ' (whose .venv would be reused):\n' + lockDiff + '\nrerun with --venv reuse or --venv sync');
-      venv = 'reuse';
-    }
-    if (venv === 'sync') {
-      const r = spawnSync('uv', ['sync'], { cwd: wt, windowsHide: true, encoding: 'utf8', maxBuffer: 1 << 28 });
-      fs.writeFileSync(path.join(out, 'raw', 'uv-sync.txt'), (r.stdout || '') + (r.stderr || ''));
-      if (r.status !== 0) throw new Error('uv sync failed; see raw/uv-sync.txt');
-    }
-    const vars = { repo, worktree: wt };
-    let python = slash(fill(profile.python[venv], vars));
-    const pythonpath = slash(fill(profile.python.pythonpath, vars));
-    run.python = { venv, python, pythonpath, lockDiff };
-    if (!fs.existsSync(python) && venv === 'reuse' && profile.python.fallback) {
-      python = slash(profile.python.fallback);
-      Object.assign(run.python, { python, fallback: true,
-        warning: 'no .venv in ' + repo + '; used the fallback interpreter, whose packages were not checked against this lock file' });
-    }
-    if (!fs.existsSync(python)) throw new Error('python not found: ' + python);
+    run.sandbox = sandboxProbe();
+    const spec = sandboxSpec(profile, repo, wt, run.python);
+    fs.writeFileSync(path.join(out, 'sandbox.json'), JSON.stringify(spec, null, 2) + '\n');
 
-    // 5. Prompt.
     run.policyPath = slash(a.policy ? path.resolve(a.policy) : path.join(ROOT, 'policy', 'REVIEW.md'));
     const policy = fs.readFileSync(run.policyPath, 'utf8');
     run.policy = policy.split('\n')[0].replace(/^#\s*/, '');
     const template = fs.readFileSync(path.join(ROOT, 'templates', 'wrapper.md'), 'utf8');
     run.wrapper = template.split('\n')[0].replace(/^#\s*/, '');
     const vals = {
-      WORKTREE: wt, OUTDIR: wt + '/' + outRel, COMMIT: run.commit, PYTHON: python, PYTHONPATH: pythonpath,
-      PROFILE_RULES: (profile.rules || []).map(r => '- ' + r).join('\n'),
+      WORKTREE: wt, OUTDIR: wt + '/slop-exp', COMMIT: run.commit, PYTHON: run.python.python, PYTHONPATH: run.python.pythonpath,
+      SANDBOX: sandboxText(run.sandbox, wt), PROFILE_RULES: (profile.rules || []).map(r => '- ' + r).join('\n'),
       NEXT_ID: String(Math.max(...reviewIds) + 1), POLICY: policy.trim(), SCOPE: a.scope,
       FINDINGS: JSON.stringify(findings, null, 2),
     };
-    const prompt = template.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : m));
-    fs.writeFileSync(path.join(out, 'prompt.md'), prompt);
-    run.status = 'verifying';
+    fs.writeFileSync(path.join(out, 'prompt.md'), template.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vals ? vals[k] : m)));
+    run.status = 'prepared';
+  } catch (e) {
+    run.status = 'failed';
+    run.error = String(e && e.stack || e);
+    run.durationMin = 0;
+    if (fs.existsSync(wt)) run.keptWorktree = wt;
+    try { fs.writeFileSync(path.join(out, 'delivery.md'), composeDelivery(run, findings, null)); }
+    catch (e2) { run.deliveryError = String(e2 && e2.stack || e2); }
+  } finally {
     saveRun();
+    printRun(run);
+  }
+}
 
-    if (a['dry-run']) { run.status = 'dry-run'; return; }
+// The verdicts array from the verifier's final answer, when it wrote no verdicts.json:
+// a bare array, an object holding one under "verdicts" or "findings", or a JSON block.
+function verdictsFromText(text) {
+  const tryParse = s => { try { return JSON.parse(s); } catch { return undefined; } };
+  const pick = v => (Array.isArray(v) ? v : v && (Array.isArray(v.verdicts) ? v.verdicts : Array.isArray(v.findings) ? v.findings : undefined));
+  const whole = pick(tryParse(text.trim()));
+  if (whole) return whole;
+  for (const m of text.matchAll(/```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```/g)) {
+    const v = pick(tryParse(m[1]));
+    if (v) return v;
+  }
+  // last resort: the outermost [...] (an answer whose wrapping object is cut short)
+  const i = text.indexOf('['), j = text.lastIndexOf(']');
+  return i >= 0 && j > i ? pick(tryParse(text.slice(i, j + 1))) || null : null;
+}
 
-    // 6. Verifier.
-    const env = { ...process.env, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', SLOP_VERIFY_CHILD: '1', PYTHONDONTWRITEBYTECODE: '1' };
-    delete env.CLAUDECODE;
-    const args = ['-p', '--model', a.model, '--effort', a.effort, '--permission-mode', 'auto',
-      '--output-format', 'json', '--max-budget-usd', String(a.budget)];
-    run.claudeArgs = args;
-    const outFd = fs.openSync(path.join(out, 'raw', 'claude.json'), 'w');
-    const errFd = fs.openSync(path.join(out, 'raw', 'claude.stderr.txt'), 'w');
-    const cmd = process.env.SLOP_VERIFY_CLAUDE_CMD ? JSON.parse(process.env.SLOP_VERIFY_CLAUDE_CMD) : ['claude'];
-    const child = spawn(cmd[0], [...cmd.slice(1), ...args], { cwd: wt, env, stdio: ['pipe', outFd, errFd], windowsHide: true });
-    child.stdin.end(prompt);
-    const vStart = Date.now();
-    const idleMs = Number(a['idle-min']) * 60000;
-    const maxMs = Number(a['max-min']) * 60000;
-    const work0 = path.join(wt, outRel);
-    const stopTree = () => {
-      if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
-      else child.kill('SIGKILL');
-    };
-    const dog = setInterval(() => {
-      const now = Date.now();
-      if (now - vStart > maxMs) {
-        run.watchdog = { kind: 'max', reason: '検証役が ' + a['max-min'] + ' 分を過ぎても終わらなかったので止めた。' };
-        clearInterval(dog); stopTree(); return;
+function parseFinishArgs(argv) {
+  const a = { 'agent-status': 'completed' };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    if (k === '--keep') { a.keep = true; continue; }
+    if (!k.startsWith('--') || argv[i + 1] === undefined) throw new Error('bad argument: ' + k);
+    a[k.slice(2)] = argv[++i];
+  }
+  if (!a.out) throw new Error('--out is required');
+  if (!['completed', 'failed', 'stopped'].includes(a['agent-status'])) throw new Error('--agent-status must be completed, failed or stopped');
+  return a;
+}
+
+async function finish(argv) {
+  const a = parseFinishArgs(argv);
+  const out = slash(path.resolve(a.out));
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'));
+  const saveRun = () => fs.writeFileSync(path.join(out, 'run.json'), JSON.stringify(run, null, 2) + '\n');
+  const outRel = 'slop-exp';
+  const wt = run.worktree;
+  let findings = [];
+  let verdicts = null;
+  let keep = !!a.keep;
+  run.agentStatus = a['agent-status'];
+  if (a['cost-usd'] !== undefined) run.costUsd = Number(a['cost-usd']);
+  if (a.reason) (run.notes ||= []).push(a.reason);
+  run.checks ||= {};
+  try {
+    findings = JSON.parse(fs.readFileSync(path.join(out, 'findings.json'), 'utf8'));
+    const reviewIds = findings.map(f => f.id);
+    const finalPath = path.join(out, 'raw', 'final.txt');
+    if (fs.existsSync(finalPath)) run.finalText = fs.readFileSync(finalPath, 'utf8');
+
+    run.checks.worktree = fs.existsSync(wt);
+    if (run.checks.worktree) {
+      run.checks.head = git(wt, ['rev-parse', 'HEAD']) === run.commit;
+      const status = git(wt, ['status', '--porcelain', '--untracked-files=all']).split('\n').filter(Boolean);
+      run.checks.changedOutsideOutdir = status.filter(l => !l.slice(3).startsWith(outRel + '/'));
+      const work = path.join(wt, outRel);
+      if (fs.existsSync(work)) fs.cpSync(work, path.join(out, 'work'), { recursive: true });
+      for (const f of ['report.md', 'verdicts.json']) {
+        if (fs.existsSync(path.join(work, f))) fs.copyFileSync(path.join(work, f), path.join(out, f));
       }
-      const files = ['verdicts.json', 'report.md'].map(f => path.join(work0, f));
-      if (!files.every(f => fs.existsSync(f))) return;
-      const last = Math.max(...files.map(f => fs.statSync(f).mtimeMs));
-      if (now - last > idleMs) {
-        run.watchdog = { kind: 'idle', reason: '検証役は判定と報告書を書き終えたが、' + a['idle-min'] + ' 分たってもプロセスが終わらなかったので止めた（費用の記録は取れていない）。' };
-        clearInterval(dog); stopTree();
-      }
-    }, Math.min(30000, Math.max(1000, idleMs / 4)));
-    run.claudeExit = await new Promise((res, rej) => { child.on('error', rej); child.on('close', res); });
-    clearInterval(dog);
-    fs.closeSync(outFd); fs.closeSync(errFd);
-    try {
-      const r = JSON.parse(fs.readFileSync(path.join(out, 'raw', 'claude.json'), 'utf8'));
-      Object.assign(run, { costUsd: r.total_cost_usd, numTurns: r.num_turns, isError: r.is_error, subtype: r.subtype, sessionId: r.session_id });
-      run.finalText = r.result;
-    } catch (e) { run.checks.claudeJson = 'unreadable: ' + e.message; }
-
-    // 7. Checks and collection.
-    run.checks.head = git(wt, ['rev-parse', 'HEAD']) === run.commit;
-    const status = git(wt, ['status', '--porcelain', '--untracked-files=all']).split('\n').filter(Boolean);
-    run.checks.changedOutsideOutdir = status.filter(l => !l.slice(3).startsWith(outRel + '/'));
-    const work = path.join(wt, outRel);
-    if (fs.existsSync(work)) fs.cpSync(work, path.join(out, 'work'), { recursive: true });
-    for (const f of ['report.md', 'verdicts.json']) {
-      if (fs.existsSync(path.join(work, f))) fs.copyFileSync(path.join(work, f), path.join(out, f));
+    } else {
+      run.checks.head = false;
+      run.checks.changedOutsideOutdir = ['(worktree missing: ' + wt + ')'];
     }
     try { verdicts = JSON.parse(fs.readFileSync(path.join(out, 'verdicts.json'), 'utf8')); }
-    catch { try { verdicts = parseFindings(run.finalText || ''); run.checks.verdictsFrom = 'final answer'; } catch { verdicts = null; } }
+    catch { verdicts = verdictsFromText(run.finalText || ''); if (verdicts) run.checks.verdictsFrom = 'final answer'; }
     const v = validateVerdicts(verdicts, reviewIds);
     run.checks.verdictProblems = v.problems;
     run.checks.missingIds = v.missing;
-    const exitedWell = (run.claudeExit === 0 && !run.isError) || (run.watchdog && run.watchdog.kind === 'idle');
-    const ok = exitedWell && run.checks.head && run.checks.changedOutsideOutdir.length === 0
-      && verdicts && v.problems.length === 0 && v.missing.length === 0;
-    run.status = ok ? 'ok' : 'invalid';
+
+    const sandboxed = !!(run.sandbox && run.sandbox.available);
+    let originalOk = true;
+    if (run.original && run.original.before) {
+      const c = compareOriginal(run.repo, run.original.before);
+      run.original.after = c.after;
+      run.checks.original = { unchanged: c.unchanged, headMoved: c.headMoved, refChanged: c.refChanged, changed: c.changed };
+      if (!c.unchanged) {
+        const what = [c.headMoved ? 'HEAD が動いた' : '', c.refChanged ? 'ブランチが変わった' : '',
+          c.changed.length ? 'ファイル: ' + c.changed.slice(0, 10).join(', ') + (c.changed.length > 10 ? ' ほか' : '') : ''].filter(Boolean).join('、');
+        if (sandboxed) {
+          (run.notes ||= []).push('検証中に元の checkout が変わった（' + what + '）。推論: 検証役のコマンドはサンドボックスで元の checkout に書けないので、検証役以外による変更と考えられる。');
+        } else {
+          originalOk = false;
+          (run.notes ||= []).push('検証中に元の checkout が変わった（' + what + '）。サンドボックスがないため、検証役が書いた可能性を否定できない。');
+        }
+      }
+    }
+    const ok = run.agentStatus === 'completed' && run.checks.head && run.checks.changedOutsideOutdir.length === 0
+      && verdicts && v.problems.length === 0 && v.missing.length === 0 && originalOk;
+    run.status = ok ? 'ok' : (Array.isArray(verdicts) ? 'invalid' : 'failed');
     if (!ok) keep = true;
     if (Array.isArray(verdicts)) {
       const count = s => verdicts.filter(x => x.severity === s).length;
       run.summary = { Important: count('Important'), 'Important-env': count('Important-env'), Nit: count('Nit'),
         new: verdicts.filter(x => x.origin === 'new').length };
     } else verdicts = null;
+    if (run.agentStatus !== 'completed') run.error = '検証役が終わらなかった（' + run.agentStatus + '）';
   } catch (e) {
     run.status = 'failed';
     run.error = String(e && e.stack || e);
     keep = true;
   } finally {
-    run.durationMin = +((Date.now() - t0) / 60000).toFixed(1);
+    run.durationMin = +((Date.now() - Date.parse(run.startedAt)) / 60000).toFixed(1);
     run.finishedAt = new Date().toISOString();
-    if (wtMade) {
+    if (fs.existsSync(wt)) {
       if (keep) run.keptWorktree = wt;
       else {
-        git(repo, ['worktree', 'remove', '--force', wt], { allowFail: true });
-        git(repo, ['worktree', 'prune'], { allowFail: true });
+        git(run.repo, ['worktree', 'remove', '--force', wt], { allowFail: true });
+        git(run.repo, ['worktree', 'prune'], { allowFail: true });
       }
     }
-    // delivery.md first: a reader that sees a finished run.json finds it in place.
-    if (run.status !== 'dry-run') {
-      try { fs.writeFileSync(path.join(out, 'delivery.md'), composeDelivery(run, findings, verdicts)); }
-      catch (e) { run.deliveryError = String(e && e.stack || e); }
-    }
+    try { fs.writeFileSync(path.join(out, 'delivery.md'), composeDelivery(run, findings, verdicts)); }
+    catch (e) { run.deliveryError = String(e && e.stack || e); }
     saveRun();
-    console.log(JSON.stringify({ status: run.status, out, summary: run.summary, costUsd: run.costUsd,
-      durationMin: run.durationMin, checks: run.checks, error: run.error, keptWorktree: run.keptWorktree }, null, 2));
+    printRun(run);
   }
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+const sub = process.argv[2];
+const entry = sub === 'prepare' ? () => prepare(process.argv.slice(3))
+  : sub === 'finish' ? () => finish(process.argv.slice(3))
+  : () => { throw new Error('usage: verify-findings.mjs prepare|finish ... (see the header of this file)'); };
+entry().catch(e => { console.error(e); process.exit(1); });
