@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>スロップの体系 v2（2026-12-20）</title>
+<style>
+body{font-family:system-ui,"Segoe UI","Yu Gothic UI",sans-serif;margin:24px;color:#1f2328}
+h1{font-size:20px;margin:0 0 4px} h2{font-size:15px;margin:20px 0 6px} p{margin:4px 0 12px;color:#57606a;font-size:13px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border:1px solid #d0d7de;padding:7px 9px;vertical-align:top;font-size:12.5px;line-height:1.5}
+thead th{background:#f6f8fa;text-align:left} th.row{width:200px;text-align:left}
+.how{display:block;font-weight:normal;font-size:12px;margin-top:3px}
+.new{display:inline-block;margin-top:4px;padding:0 6px;border-radius:9px;background:#0969da;color:#fff;font-size:11px;font-weight:normal}
+.v th.row{background:#dafbe1}.g th.row{background:#fbefff}.d th.row{background:#ddf4ff}.h th.row{background:#ffebe9}.t th.row{background:#fff8c5}
+td.e{background:#f6f8fa}
+table.a th{width:160px;background:#f6f8fa;text-align:left}
+</style>
+<h1>スロップの体系 v2: 欠陥 × 媒体（2026-12-20）</h1>
+<p>行 = 何が悪いか（測り方が決まる）。列 = どこに出るか。青いタグ = v1 からの変更。[ ] は出典（arXiv の番号など）。</p>
+<table><thead><tr><th class="row">欠陥 ＼ 媒体</th><th>文書</th><th>作業報告・レビュー</th><th>コード・テスト</th><th>ソフトウェア設計</th><th>UI デザイン</th></tr></thead><tbody>
+<tr class="v"><th class="row">偽りの主張<span class="how">検証する<br>正解 = 実物・実行（文書・コード）／作業記録（報告）</span><span class="new">定義を広げた（未確認 ＋ 誤り）</span></th><td>測っていない数値、存在しない API の説明</td><td>「完了」「テストが通った」の誇張、根拠のない指摘。作業報告の 37% に偽りの主張 [2611.25760]</td><td>存在しないパッケージ（slopsquatting）、動きと違うコメント</td><td>守られていない依存規則。文脈ファイルの規則の 18% [2611.29916]</td><td>確かめていない「アクセシブル」</td></tr>
+<tr class="g"><th class="row">検査のすり抜け<span class="how">隠した検査で見る<br>正解 = 隠したテスト、テストの差分</span><span class="new">新しい行</span></th><td>測った指標に合わせた書き直し [2610.00531]</td><td>不正を自分からは書かない（52 件中 52 件）[2611.23335]</td><td>テストの書き換え、テストに合わせた特別扱い [ImpossibleBench, SpecBench]</td><td class="e"></td><td class="e"></td></tr>
+<tr class="d"><th class="row">水増し<span class="how">削って確かめる<br>正解 = テスト・質問・参照解の大きさ</span><span class="new">範囲内の冗長 ／ 範囲外の追加 に分けた</span></th><td>前置き、言い直し、締めの要約</td><td>長すぎる報告、Markdown の装飾（Linux カーネルの文書）</td><td>頼まれないテスト・文書・例外処理。参照解の 0.67〜8.20 倍 [2612.04613]</td><td>実装 1 つの interface。反復で進む劣化（erosion）[SlopCodeBench]</td><td>飾りの要素</td></tr>
+<tr class="h"><th class="row">的外れ・欠落<span class="how">要件に照らす<br>正解 = 要件・問い</span><span class="new">関連性と省略を入れた</span></th><td>問いに答えない、どこにでも当てはまる助言。関連性が最も強い予測因子 [2509.19163]</td><td>失敗や回避策の省略。報告だけでの復元 52%（全文脈 92.7%）[CTXGAP]</td><td>スタブ、期待値を確かめないテスト（80.2%）[2606.18168]</td><td>代替案のないトレードオフの節</td><td>仮の文言や画像のまま</td></tr>
+<tr class="t"><th class="row">型どおり<span class="how">検出だけ（正誤なし）<br>印 = 確かめたモデルと時期</span><span class="new">層（語彙・構造・トーン・見た目）と時期の印</span></th><td>語彙（版で入れ替わる）、構造（予告して要約で言い直す形。言い換えても残る [2609.15369]）、トーン</td><td>自信のある締めの言葉。判定器が引きずられる [2606.09863]</td><td>チュートリアル型の定型</td><td>規模を見ずに選ぶ定番の構成</td><td>紫のグラデーション → クリーム地とテラコッタ（時期で移る）</td></tr>
+</tbody></table>
+<h2>表の外に置く属性</h2>
+<table class="a"><tbody><tr><th>生じ方（定義の側）</th><td>見かけだけの有能さ、作る手間と読む手間の非対称、量産 [Kommers ら 2601.06060]</td></tr><tr><th>害（欄の外）</th><td>受け手の手間（ワークスロップ）／量による詰まり（curl、Linux カーネル、GitHub の PR 上限）／共有地の劣化（検索・推薦・学習データ、文体の均質化）</td></tr><tr><th>時間</th><td>1 回の成果物 ／ 反復での累積（SlopCodeBench の erosion と verbosity）</td></tr><tr><th>対象外</th><td>意図の軸（slopaganda、出所の偽り、釣り・扇情、slopsquatting の攻撃側）。公開メディア（画像・動画・音楽・書籍・サイト）は一般語の中心だが、成果物を直すための体系からは外す</td></tr></tbody></table>
+</html>
